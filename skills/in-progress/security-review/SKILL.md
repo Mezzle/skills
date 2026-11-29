@@ -35,6 +35,20 @@ where the catalogue exposes one, and use a fresh `delegate_task` per review or
 recheck. If the route is unavailable, report the blocker rather than
 substituting another model. Delegates review only and start no subagents.
 
+A policy refusal (`cyber_policy`, or a reply declining the review) is not an
+outage; other models from the same provider tend to refuse the same brief. On a
+Blue route, keep the brief and follow [Daybreak refusals](references/daybreak.md#refusals).
+On a standard route, retry once on the same model as a read-only review that
+still states its defensive purpose: no exploit code or reproductions; each
+defect as file:line, the input and condition under which the control fails, and
+the smallest fix. Retry findings are at most source-confirmed; name the retry
+in the result. A second refusal is `incomplete`.
+
+A delegate ends its reply with
+`SECURITY_VERDICT: <clear|findings|incomplete> blocker=<n> should=<n>`. Check it
+against the findings you parsed; on a mismatch, keep the higher count until you
+record why.
+
 ## Scope
 
 Record the base and current head, working-tree changes, relevant paths, and
@@ -79,6 +93,8 @@ required access prevent a ready verdict; budget exhaustion is not approval.
 ## Result
 
 Report `clear`, `findings`, or `incomplete`, scoped to the reviewed change.
+A refused review is `incomplete`; a parent lists it as missing coverage, never
+as a pass.
 Include base/head and any uncommitted diff, route/model, observed access status,
 findings and dispositions, checks run and limitations. `clear` means no open
 material findings in this scope, not a claim that the system is secure.
