@@ -49,10 +49,11 @@ Carry the debate in the task text; each round is a new task.
    lines removed. For every other member's point it must _concede_, _rebut_
    with a reason, or _build_ on it, then restate its position and, for code
    review, its verdict line. Ask it to mark `CHANGED` or `HELD`. In code
-   review, `HELD` means its score and blocker count are unchanged.
+   review, count it as `HELD` only when its verdict line is present and its
+   score and blocker count are unchanged.
 3. **Close.** Stop after a round where every member marks `HELD`, or after
    `mini_council.max_rounds` rounds (default 4, counting the opening). A
-   member that refused or dropped out is missing, never `HELD`.
+   member that refused twice or dropped out is missing, never `HELD`.
 
 Then summarise as `council` does: useful findings, live disagreements,
 recommended next steps. Give findings that survived rebuttal more weight than

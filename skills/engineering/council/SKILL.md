@@ -55,8 +55,8 @@ For a code review, ask each delegate for a score out of 10, and to end with
 one line, `VERDICT: score=<n>/10 blocking=<n>`, where blocking counts the
 findings it would not merge without. Check the count against what you merged
 from that delegate. If it declared more, re-read its reply for the missing
-ones. If you merged more than it declared, or rate any of its blockers lower,
-give the reason in the summary. A missing or malformed line is `no score`,
+ones. If the counts still differ, or you drop or rate lower any of its
+blockers, give the reason in the summary. A missing or malformed line is `no score`,
 never zero blockers.
 Count each full review pass as one round.
 A fresh review after fixes starts a new round.
@@ -76,7 +76,8 @@ Rounds: 2
 | Gemini Neon | 7/10 | 9/10 |
 ```
 
-If a delegate gives no score, write `no score`. Do not invent one.
+If a delegate gives no score, write `no score`, or `refused` if it refused
+twice. Do not invent one.
 If the PR is open, edit the description. Do not post a comment for this.
 If there is no PR, put the same results in the final reply only.
 
