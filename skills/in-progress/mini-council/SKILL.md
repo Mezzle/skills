@@ -51,7 +51,7 @@ Carry the debate in the task text; each round is a new task.
    review, its verdict line. Ask it to mark `CHANGED` or `HELD`. In code
    review, count it as `HELD` only when its verdict line is present and its
    score and blocker count are unchanged.
-3. **Close.** Stop after a round where every member marks `HELD`, or after
+3. **Close.** Stop after a round where every member counts as `HELD`, or after
    `mini_council.max_rounds` rounds (default 4, counting the opening). A
    member that refused twice or dropped out is missing, never `HELD`.
 
