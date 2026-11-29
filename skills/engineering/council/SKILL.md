@@ -56,9 +56,9 @@ one line, `VERDICT: score=<n>/10 blocking=<n>`, where blocking counts the
 findings it would not merge without. Check the count against the findings
 you took from that delegate. If it declared more, re-read its reply for the
 missing ones. If the counts still differ, or you drop or rate lower any of
-its blockers, give the reason in the summary. If the line is missing or
-malformed, ask that delegate once for it; still missing is `no score`, never
-zero blockers.
+its blockers, give the reason in the summary. If a delegate returned a
+review but the line is missing or malformed, ask it once for the line;
+still missing is `no score`, never zero blockers.
 Count each full review pass as one round.
 A fresh review after fixes starts a new round.
 

@@ -66,7 +66,8 @@ Discovery varies between runs, so a scan with no findings is not `clear`
 without your own pass over the changed trust boundaries. A `status: failed`
 result is `incomplete`. So is a policy refusal (`cyber_policy` in output or
 logs): report it as missing coverage with the error. Don't rerun it on
-another model or reword its prompt; the CLI writes its own. Give every in-scope `findingId` a disposition.
+another model, reword its prompt, or change the finding text you pass to
+`validate` or `verify-fix`. Give every in-scope `findingId` a disposition.
 
 ## Result
 
