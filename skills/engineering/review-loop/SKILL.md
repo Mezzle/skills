@@ -146,7 +146,8 @@ S1 [blocker|should|nit] <file>:<line> <claim>. Fix: <suggestion> (stable ids)
 
 Check each finding and severity yourself. Another path, rare case, or
 small cost is a nit, whatever label it came with. Log a severity you
-lower as `disagree:` with the reason, so the next round rechecks it.
+lower as `disagree:` with the reason. It stays open at its old severity
+until the reviewer accepts the change.
 
 - Agree: smallest fix. Prefer delete or narrow over new lock, cache,
   helper, or option. Fix the case that happened. Add one focused test
