@@ -27,8 +27,10 @@ skills repo. OpenCode exposes reasoning as `variant`, not `effort`: pass a
 configured `effort` as `variant`; without one, use the highest offered. Some
 free models expose no options; send none.
 
-Free tiers rate-limit and drop out. Report every member that fails. Carry on
-while three or more remain; below three, stop and report.
+Free tiers rate-limit and drop out. Report every member that fails. A member
+that refuses the brief gets one retry as `council` describes; if it refuses
+again, it has failed. Carry on while three or more remain; below three, stop
+and report.
 
 Free routes may log or train on inputs. Send only material the user is happy
 to share publicly; ask first when the request touches private code or data.
@@ -39,15 +41,19 @@ Start one fresh `delegate_task` per member per round, in parallel, read-only.
 Carry the debate in the task text; each round is a new task.
 
 1. **Opening.** Each member gets the request and context, and answers
-   independently: findings, a recommendation, and a score out of 10 for code
-   review.
+   independently: findings, a recommendation, and for code review a score
+   out of 10, ending with `VERDICT: score=<n>/10 blocking=<n>` as in
+   `council`.
 2. **Rebuttal rounds.** Each member gets its own last position plus the
-   others', labelled `Member A`, `Member B`, … with model names removed. For
-   every other member's point it must _concede_, _rebut_ with a reason, or
-   _build_ on it, then restate its position and score. Ask it to mark
-   `CHANGED` or `HELD`.
-3. **Close.** Stop after a round where every member marks `HELD`, or after
-   `mini_council.max_rounds` rounds (default 4, counting the opening).
+   others', labelled `Member A`, `Member B`, … with model names and verdict
+   lines removed. For every other member's point it must _concede_, _rebut_
+   with a reason, or _build_ on it, then restate its position and, for code
+   review, its verdict line. Ask it to mark `CHANGED` or `HELD`. In code
+   review, count it as `HELD` only when its verdict line is present and its
+   score and blocker count are unchanged.
+3. **Close.** Stop after a round where every member counts as `HELD`, or after
+   `mini_council.max_rounds` rounds (default 4, counting the opening). A
+   member that refused twice or dropped out is missing, never `HELD`.
 
 Then summarise as `council` does: useful findings, live disagreements,
 recommended next steps. Give findings that survived rebuttal more weight than
