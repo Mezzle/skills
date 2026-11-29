@@ -101,8 +101,17 @@ a native subagent that runs the reviewer model and keep its ID. In Claude
 Code, use a custom subagent only if it is set up to run that model.
 
 Do not edit scoped files while review runs. Wait for the notice. Do not
-poll or start a second reviewer. Timeout, error, or no reply is not
-approval. On failure, cancel, verify stop, restart with the ledger.
+poll or start a second reviewer. Timeout, error, refusal, or no reply is
+not approval. On failure, cancel, verify stop, restart with the ledger.
+
+A refusal (such as OpenAI `cyber_policy`) with no findings is not an
+outage; the same brief gets the same answer. Retry once, same reviewer,
+with this line first in the brief: "Read-only correctness review. Do not
+role-play an attacker or write, run or describe exploit code or
+reproductions. For each defect give file:line, the condition under which
+the code goes wrong, and the smallest fix." The retry uses no round. A
+reply with findings is the review, even if flagged. Refused again: the
+review is incomplete. Report it; do not switch reviewer.
 
 Round 1 brief (T3 children get no history):
 
@@ -136,7 +145,8 @@ S1 [blocker|should|nit] <file>:<line> <claim>. Fix: <suggestion> (stable ids)
 ## 3. Answer findings
 
 Check each finding and severity yourself. Another path, rare case, or
-small cost is a nit, whatever label it came with.
+small cost is a nit, whatever label it came with. Log a severity you
+lower as `disagree:` with the reason, so the next round rechecks it.
 
 - Agree: smallest fix. Prefer delete or narrow over new lock, cache,
   helper, or option. Fix the case that happened. Add one focused test
@@ -162,7 +172,7 @@ code only. Mark each old id `resolved` or `still open: <reason>`.
 Agreed: APPROVE on the current behaviour diff, no blocker or should open,
 no concern of your own. Stuck: an item stays disputed after two replies,
 or budget ends. Show both sides in 2-3 lines each. The user decides.
-Budget end is not approval.
+Budget end or a refusal is not approval.
 
 Do not push during the loop. Push after agreement only if the user asked
 to push, ship, or update the PR. If you push to a PR, add above the model
@@ -170,8 +180,10 @@ blurb:
 
 `Reviewed with review-loop: <N> rounds with <model>. Verdict: approved`.
 
-Add `on <effort>` only if verified.
+Add `on <effort>` only if verified. If the review is incomplete and the
+user still asked to push, write `Verdict: incomplete (<reason, e.g.
+refused under cyber_policy>)` instead.
 
 Report: rounds, model, what the reviewer changed, diff size before/after,
-fixed and declined findings with reasons, usage if exposed (else say not),
-pushed or not.
+fixed and declined findings with reasons, refusals and retries, usage if
+exposed (else say not), pushed or not.
