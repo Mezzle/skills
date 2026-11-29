@@ -71,6 +71,17 @@ When Blue cannot be verified:
   state the fallback and limitation. Never label it a Blue review. If the route
   cannot explicitly select standard treatment, report access as `unverified`.
 
+## Refusals
+
+Blue reduces some system-level blocks on Blue-eligible models only; model-level
+refusals and other safeguards still apply, and models that need Red keep
+standard safeguards under Blue. `cyber_policy` is a refusal, not one of the
+access errors above. On a Blue route, keep the brief and confirm the model and
+programme sent. Report `incomplete` with the model, request ID and full error,
+and name the user's fix: a Blue-eligible model, Red approval, or OpenAI support
+for an unexpected block on a provisioned model. With `require_blue: false`, a
+standard review may follow, labelled standard.
+
 ## Boundaries
 
 Do not change account settings, obtain credentials, or build a new API adapter
