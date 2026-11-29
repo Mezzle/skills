@@ -82,10 +82,13 @@ an incomplete security review rather than silently skipping it.
 Run the security pass before general review, sharing the fixed base, scope,
 ledger and round budget. Preserve the general reviewer selected above. If it
 also satisfies the security route settings, combine both briefs in one pass;
-otherwise run the passes sequentially. Include security findings in the
-general review brief and recheck material security fixes within the remaining
-budget. Readiness requires both reviews to cover the current behaviour, with
-no open material findings or incomplete required security review. An absent
+otherwise run the passes sequentially. A refused combined pass follows
+security-review's refusal rule; on a standard route, keep its retry brief
+in later rounds. That retry is the loop's one retry; a later refusal is
+incomplete. Include security findings in the general review brief and
+recheck material security fixes within the remaining budget. Readiness
+requires both reviews to cover the current behaviour, with no open material
+findings or incomplete required security review. An absent
 configuration leaves this workflow unchanged unless explicitly requested.
 
 ## 2. Start the reviewer
@@ -109,8 +112,9 @@ outage; the same brief gets the same answer. Retry once, same reviewer,
 with this line first in the brief: "Read-only correctness review. Do not
 role-play an attacker or write, run or describe exploit code or
 reproductions. For each defect give file:line, the condition under which
-the code goes wrong, and the smallest fix." The retry uses no round. A
-reply with findings is the review, even if flagged. Refused again: the
+the code goes wrong, and the smallest fix." Keep that line in every later
+brief. One retry per loop, and it uses no round. A reply with findings is
+the review, even if flagged. Refused again: the
 review is incomplete. Report it; do not switch reviewer.
 
 Round 1 brief (T3 children get no history):
@@ -176,14 +180,16 @@ or budget ends. Show both sides in 2-3 lines each. The user decides.
 Budget end or a refusal is not approval.
 
 Do not push during the loop. Push after agreement only if the user asked
-to push, ship, or update the PR. If you push to a PR, add above the model
-blurb:
+to push, ship, or update the PR. An incomplete review is not agreement:
+report it, and push or file a PR only if the user confirms after seeing
+that, even when a calling workflow asked for the push. If you push to a
+PR, add above the model blurb:
 
 `Reviewed with review-loop: <N> rounds with <model>. Verdict: approved`.
 
-Add `on <effort>` only if verified. If the review is incomplete and the
-user still asked to push, write `Verdict: incomplete (<reason, e.g.
-refused under cyber_policy>)` instead.
+Add `on <effort>` only if verified. For a confirmed incomplete push,
+write `Verdict: incomplete (<reason, e.g. refused under cyber_policy>)`
+instead.
 
 Report: rounds, model, what the reviewer changed, diff size before/after,
 fixed and declined findings with reasons, refusals and retries, usage if

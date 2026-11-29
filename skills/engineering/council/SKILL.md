@@ -53,11 +53,12 @@ findings, disagreements, and recommended next steps.
 
 For a code review, ask each delegate for a score out of 10, and to end with
 one line, `VERDICT: score=<n>/10 blocking=<n>`, where blocking counts the
-findings it would not merge without. Check the count against what you merged
-from that delegate. If it declared more, re-read its reply for the missing
-ones. If the counts still differ, or you drop or rate lower any of its
-blockers, give the reason in the summary. A missing or malformed line is `no score`,
-never zero blockers.
+findings it would not merge without. Check the count against the findings
+you took from that delegate. If it declared more, re-read its reply for the
+missing ones. If the counts still differ, or you drop or rate lower any of
+its blockers, give the reason in the summary. If a delegate returned a
+review but the line is missing or malformed, ask it once for the line;
+still missing is `no score`, never zero blockers.
 Count each full review pass as one round.
 A fresh review after fixes starts a new round.
 
@@ -84,8 +85,9 @@ If there is no PR, put the same results in the final reply only.
 If you agree with their recommendations, make the changes and request a fresh
 review after. Continue until all delegates are satisfied (for a code review,
 each reports `blocking=0` or you declined its blockers with a reason), for at
-most three
-rounds, or the number the user names. Stop early if a round only repeats
+most three rounds, or the number the user names. A `refused` delegate is
+missing coverage: name it in the summary, and don't wait on it to be
+satisfied. Stop early if a round only repeats
 findings you already declined with a reason.
 
 At the cap, stop. Do not start another round or merge. Report the findings

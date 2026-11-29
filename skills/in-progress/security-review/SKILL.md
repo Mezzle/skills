@@ -44,10 +44,11 @@ defect as file:line, the input and condition under which the control fails, and
 the smallest fix. Retry findings are at most source-confirmed; name the retry
 in the result. A second refusal is `incomplete`.
 
-A delegate ends its reply with
+Ask a delegate to end its reply with
 `SECURITY_VERDICT: <clear|findings|incomplete> blocker=<n> should=<n>`. Check it
 against the findings you parsed; on a mismatch, keep the higher count until you
-record why.
+record why. A missing line, or `clear` with a non-zero count, is `incomplete`
+until you reconcile it.
 
 ## Scope
 
