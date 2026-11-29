@@ -40,11 +40,24 @@ In T3 Code, use `orchestrator_capabilities` to resolve the models, then
 the harness's subagent tools. If you cannot reach three makers, or a named or
 configured member is unavailable, report it instead of substituting.
 
+If a delegate refuses the brief and returns no review, send it once more to
+the same model as a read-only correctness review: no attacker role-play, no
+exploit code or reproductions; each defect as file:line, the condition under
+which the code gives the wrong answer, and the smallest fix. Label its
+findings as from the reworded brief. If it refuses again, report it as missing
+coverage, never as agreeing, and write `refused` in its score cell.
+
 Give each delegate the request and relevant context. For review or feedback,
 keep their work read-only. Collect their responses and summarise the useful
 findings, disagreements, and recommended next steps.
 
-For a code review, ask each delegate for a score out of 10.
+For a code review, ask each delegate for a score out of 10, and to end with
+one line, `VERDICT: score=<n>/10 blocking=<n>`, where blocking counts the
+findings it would not merge without. Check the count against what you merged
+from that delegate. If it declared more, re-read its reply for the missing
+ones. If you merged more than it declared, or rate any of its blockers lower,
+give the reason in the summary. A missing or malformed line is `no score`,
+never zero blockers.
 Count each full review pass as one round.
 A fresh review after fixes starts a new round.
 
@@ -68,7 +81,9 @@ If the PR is open, edit the description. Do not post a comment for this.
 If there is no PR, put the same results in the final reply only.
 
 If you agree with their recommendations, make the changes and request a fresh
-review after. Continue until all delegates are satisfied, for at most three
+review after. Continue until all delegates are satisfied (for a code review,
+each reports `blocking=0` or you declined its blockers with a reason), for at
+most three
 rounds, or the number the user names. Stop early if a round only repeats
 findings you already declined with a reason.
 
