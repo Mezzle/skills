@@ -26,7 +26,7 @@ numbers as a precondition.
 
 - Round 1: every member found the planted bug and declared it as its only
   blocker. Every declared count matched the merged findings.
-- Round 2: all three raised the declined type check again, at `should`
+- Round 2: all three raised the declined type check, at `should`
   (Astra, Neon) or `nit` (Fable), never as a blocker. New findings were test
   gaps, all `should` or `nit`. Fable and Neon noted that 999p at 10% passes
   under round-to-nearest too, so the added test does not pin rounding down.
