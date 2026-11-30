@@ -7,29 +7,40 @@ description: Use when the user says "review loop" or "sol loop".
 
 This is a workflow for making your code changes more correct before (or
 sometimes after) filing a pull request. tl;dr - have a model from another
-provider review your code in a loop.
+family review your code in a loop.
 
 Make the most minimal possible changes to appease the reviewer. Be careful
 of scope creep and don't be scared to push back.
 
 ## Reviewer
 
+The reviewer comes from a different model family than the author: the
+model that wrote the change (this session's, or the PR or branch author's
+on a takeover). A family is a maker's line: Claude, GPT, Gemini. GPT Sol and
+GPT Astra are one family. A same-family reviewer is not a second opinion.
+The cross-family review is required on every loop.
+
 Pick the reviewer in this order:
 
-1. A model the user names in the request. "sol loop" names GPT Sol.
+1. A model the user names in the request. "sol loop" names GPT Sol. If it
+   shares the author's family, use it and record cross-family coverage as
+   missing.
 2. The `reviewer` entry in `.agents/config.yaml` at the repo root: a
    `provider` (the route, as the harness names it), a `model`, and an
-   optional `effort`. A model family such as `GPT Sol` means the latest model
-   in that family. An exact ID pins it.
-3. The latest GPT Sol.
+   optional `effort`. A model line such as `GPT Sol` means its latest model.
+   An exact ID pins it. Skip it if it shares the author's family.
+3. The latest model from another family: GPT Sol for a Claude author,
+   otherwise Claude Opus.
 
-Do not hardcode an ID. Do not substitute a model the user or the config
-named. If no route runs it, report the blocker.
+Do not hardcode an ID. Do not substitute a model the user named or an
+eligible config entry; if no route runs it, report the blocker. If no route
+runs any model from another family, record missing cross-family coverage.
+It is not a blocker and not approval. A same-family fallback does not count.
 
 ## Budget
 
-- Default: 3 rounds total. Round 1 is full. Later rounds check only
-  changed code and open findings.
+- Default: 3 rounds total. Round 1, and any round after a blocker fix, is
+  full. Other rounds check only changed code and open findings.
 - Extend to 5 only for security, permissions, auth, data loss, or
   state/concurrency, while a blocker or should stays open with evidence. Or when
   the user asks.
@@ -170,7 +181,7 @@ changed, or approval does not cover the current behaviour diff. Use a fresh
 `delegate_task` in T3, or follow up the saved native ID. Send the round 1 brief,
 the ledger (`fixed:` / `disagree:` / `declined:` + evidence), the same base
 diff, and the change since last round. Tell the reviewer: open ids and changed
-code only. Mark each old id `resolved` or `still open: <reason>`.
+code only, or a full review after a blocker fix. Mark each old id `resolved` or `still open: <reason>`.
 
 ## 5. Stop and ship
 
@@ -180,17 +191,19 @@ or budget ends. Show both sides in 2-3 lines each. The user decides.
 Budget end or a refusal is not approval.
 
 Do not push during the loop. Push after agreement only if the user asked
-to push, ship, or update the PR. An incomplete review is not agreement:
+to push, ship, or update the PR. An incomplete review or missing
+cross-family coverage is not agreement:
 report it, and push or file a PR only if the user confirms after seeing
 that, even when a calling workflow asked for the push. If you push to a
 PR, add above the model blurb:
 
-`Reviewed with review-loop: <N> rounds with <model>. Verdict: approved`.
+`Reviewed with review-loop: <N> rounds with <model> (<family>; author <family>). Verdict: approved`.
 
 Add `on <effort>` only if verified. For a confirmed incomplete push,
 write `Verdict: incomplete (<reason, e.g. refused under cyber_policy>)`
-instead.
+instead. Without a cross-family review, write
+`Verdict: missing cross-family coverage (<reason>)`.
 
-Report: rounds, model, what the reviewer changed, diff size before/after,
+Report: rounds, model and family, author family, what the reviewer changed, diff size before/after,
 fixed and declined findings with reasons, refusals and retries, usage if
 exposed (else say not), pushed or not.
