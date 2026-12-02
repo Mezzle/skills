@@ -23,7 +23,7 @@ class CouncilTests(unittest.TestCase):
         self.requests = [
             {'provider': 'Codex', 'model': 'GPT Sol', 'effort': 'high'},
             {'provider': 'Claude', 'model': 'Claude Opus', 'effort': 'high'},
-            {'provider': 'OpenCode', 'model': 'Gemini Pro', 'effort': 'high'},
+            {'provider': 'OpenCode', 'model': 'Gemini Neon', 'effort': 'high'},
         ]
         self.resolutions = [
             {'requested': requested, 'maker': maker,
