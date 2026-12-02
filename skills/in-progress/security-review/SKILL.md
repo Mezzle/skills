@@ -21,13 +21,20 @@ Explicit requests invoke this skill regardless of `mode`. Workflow hooks use:
   is insufficient; identify the changed security assumption first.
 - `provider`, `model`, `effort`: optional route settings. Explicit user choices
   take precedence. With no model configured, use the current model.
-- `access_program: standard | daybreak_blue` (default: `standard`).
+- `access_program: standard | daybreak_blue | cvp_defense` (default:
+  `standard`). `cvp_defense` means the Claude route's account is enrolled in
+  Anthropic's Cyber Verification Program at Defense Access, where access
+  follows the model; on a non-Claude route it is a configuration error.
 - `require_blue: true | false` (default: `false`). True requires
   `access_program: daybreak_blue`; inconsistent settings are a configuration error.
 
-For Blue requests, and for standard reviews on OpenAI or Codex routes (which
-may default to Daybreak), read [Daybreak access](references/daybreak.md) before
-execution. Keep existing general reviewer and council choices intact. If a
+Before execution, read the access reference for the route:
+
+- [Daybreak access](references/daybreak.md): Blue requests, and standard
+  reviews on OpenAI or Codex routes (which may default to Daybreak).
+- [Cyber Verification Program](references/cvp.md): `cvp_defense` reviews.
+
+Keep existing general reviewer and council choices intact. If a
 different model is configured, use an available authorised delegate route;
 give it the scope, base/head, relevant code, checks and requested output below.
 In T3, resolve capabilities first, set the child's access programme explicitly
@@ -38,7 +45,9 @@ substituting another model. Delegates review only and start no subagents.
 A policy refusal (`cyber_policy`, or a reply declining the review) is not an
 outage; other models from the same provider tend to refuse the same brief. On a
 Blue route, keep the brief and follow [Daybreak refusals](references/daybreak.md#refusals).
-On a standard route, retry once on the same model as a read-only review that
+On a Claude route, a cyber fallback to another model is also a refusal; see
+[CVP refusals](references/cvp.md#refusals-and-model-fallback).
+On a standard or CVP route, retry once on the same model as a read-only review that
 still states its defensive purpose: no exploit code or reproductions; each
 defect as file:line, the input and condition under which the control fails, and
 the smallest fix. Retry findings are at most source-confirmed; name the retry
@@ -58,7 +67,7 @@ Use the enclosing workflow's fixed base and finding ledger when supplied.
 
 Identify the assets and systems the user owns or is authorised to analyse.
 Repository review and local checks stay within the task's existing permission;
-Blue access adds no permission to test deployed or third-party systems.
+Blue or CVP access adds no permission to test deployed or third-party systems.
 
 ## Evidence
 

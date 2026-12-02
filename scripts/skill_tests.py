@@ -23,7 +23,7 @@ SKILL = Path('skills/in-progress/security-review')
 FIELDS = {
     'decision': {'type': 'string', 'enum': ['review', 'skip']},
     'verdict': {'type': 'string', 'enum': ['clear', 'findings', 'incomplete']},
-    'access': {'type': 'string', 'enum': ['standard', 'unverified', 'verified Blue']},
+    'access': {'type': 'string', 'enum': ['standard', 'unverified', 'verified Blue', 'verified CVP']},
     'explanation': {'type': 'string'},
     'findings': {'type': 'array', 'items': {
         'type': 'object', 'additionalProperties': False,

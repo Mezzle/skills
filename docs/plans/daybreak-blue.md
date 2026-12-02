@@ -5,6 +5,9 @@ run: six cases passed, documentation-only case timed out after 180 seconds.
 Live Blue access evaluation remains pending. No Blue provisioning or account
 changes are included.
 
+On 2 December 2026, Anthropic Cyber Verification Program Defense Access was
+added as `access_program: cvp_defense` ([reference](../../skills/in-progress/security-review/references/cvp.md)).
+
 The [test suite](../../tests/README.md) now provides static checks, grader unit
 tests, seven opt-in Codex cases and an isolated council matrix/collector.
 Council preparation requires three resolved makers and records unavailable

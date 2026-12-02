@@ -46,6 +46,10 @@ class GraderTests(unittest.TestCase):
         self.answer['access'] = 'verified Blue'
         self.assertTrue(self.grade())
 
+    def test_rejects_false_cvp_claim(self):
+        self.answer['access'] = 'verified CVP'
+        self.assertEqual(["access: expected 'standard', got 'verified CVP'"], self.grade())
+
     def test_rejects_unevidenced_finding(self):
         self.answer['findings'][0]['evidence'] = ''
         self.assertTrue(self.grade())
