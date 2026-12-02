@@ -8,5 +8,5 @@ council:
     model: Claude Opus
     effort: high
   - provider: OpenCode
-    model: Gemini Pro
+    model: Gemini Neon
     effort: high
