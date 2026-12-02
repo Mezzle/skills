@@ -21,22 +21,25 @@ branch name replaced by `-`.
 Before uploading, look at every image for secrets and private details: tokens,
 emails, customer data, internal URLs. Crop or redact them out first.
 
-Name each file by what it shows and when, such as `settings-375px-before.png`,
-so later uploads do not collide.
+Name each file by what it shows and the short commit it was captured from,
+such as `settings-375px-1d6ed9f.png`, so re-proving after a later push never
+overwrites a screenshot an earlier comment embeds. When a capture of the same
+view and commit is already in the release, embed its existing URL instead of
+uploading it again.
 
 Create the release with the first images:
 
 ```sh
 gh release create evidence-<branch> --repo <owner>/<repo> --prerelease \
   --title "PR evidence: <branch>" --notes "Screenshots for <PR title>" \
-  settings-375px-before.png settings-375px-after.png
+  settings-375px-1d6ed9f.png settings-375px-02dacb8.png
 ```
 
 Add later images to the same release:
 
 ```sh
 gh release upload evidence-<branch> --repo <owner>/<repo> \
-  settings-375px-after-review.png
+  settings-375px-5e0c2a1.png
 ```
 
 Check each upload returned without error before embedding it.
@@ -44,7 +47,7 @@ Check each upload returned without error before embedding it.
 ## Embed
 
 ```html
-<img width="520" alt="Before: Save button cut off at 375px" src="https://github.com/<owner>/<repo>/releases/download/evidence-<branch>/settings-375px-before.png" />
+<img width="520" alt="Before: Save button cut off at 375px" src="https://github.com/<owner>/<repo>/releases/download/evidence-<branch>/settings-375px-1d6ed9f.png" />
 ```
 
 Write the `alt` text as the finding, so the evidence reads without the image.

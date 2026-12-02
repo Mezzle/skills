@@ -51,7 +51,8 @@ you.
    Capture each state the change touches: empty, error, narrow viewport, dark
    mode.
 3. For logic, run the test that pins the behaviour against base and head. Add
-   one when none exists and the repo has a test setup.
+   one when none exists and the repo has a test setup, and copy it onto the
+   base worktree so it fails there for the expected reason.
 4. When a check needs something you lack (a device, a credential, a paid
    service), ask the user before filing it under Not verified.
 
@@ -136,8 +137,9 @@ of "Proving the change", not a recap of the session.
   for anything a person sees.
 - Test runs and command output come next. Name the test that fails without the
   change and passes with it, and show what it asserts as pseudocode.
-- For a new feature the "before" is that test, or a synth or build, failing or
-  lacking the new output.
+- For a new feature the "before" is the base view or output without it, or for
+  a non-visible feature that test, synth or build failing or lacking the new
+  output.
 
 BAD
 
@@ -147,7 +149,7 @@ GOOD
 
 > ✅ **Before:** on `main`, the settings dialog cuts off the Save button at
 > 375px wide. <screenshot>
-> **After:** the button sits fully visible at 375px and 1280px. <screenshots>
+> **After:** the button sits fully visible at 375px. <screenshot>
 > `SettingsDialog keeps actions in view` fails on `main` and passes here:
 > `render at 375px → Save button inside viewport`.
 
