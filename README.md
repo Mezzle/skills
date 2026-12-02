@@ -75,7 +75,7 @@ also read it directly. Enable it in the target repo's `.agents/config.yaml`:
 ```yaml
 security_review:
   mode: auto # manual (default) | auto for changes to trust boundaries/findings
-  access_program: daybreak_blue # standard (default) | daybreak_blue
+  access_program: daybreak_blue # standard (default) | daybreak_blue | cvp_defense
   require_blue: false # true makes missing verified Blue access a blocker
   # Optional provider, model and effort; explicit user choices take precedence.
   # Omit them to use the current model; verify its Blue eligibility separately.
@@ -90,8 +90,16 @@ incomplete security review. With no settings or request, behaviour is unchanged.
 
 Blue use requires an eligible model, approved access and an enabled request path.
 `require_blue: false` permits a disclosed standard review if Blue is unavailable;
-`true` requires `access_program: daybreak_blue` and verified access. See the
-[delivery and evaluation plan](docs/plans/daybreak-blue.md) for promotion gates
+`true` requires `access_program: daybreak_blue` and verified access.
+
+`cvp_defense` is for a Claude route whose account holds Anthropic Cyber
+Verification Program Defense Access. Access follows the model, with no
+request selector. The
+[CVP evidence rule](skills/in-progress/security-review/references/cvp.md#evidence)
+decides when a review reports `verified CVP`. Set it only in repos reviewed
+from the enrolled account.
+
+See the [delivery and evaluation plan](docs/plans/daybreak-blue.md) for promotion gates
 and planned extensions.
 
 ## Structure

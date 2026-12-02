@@ -93,10 +93,11 @@ an incomplete security review rather than silently skipping it.
 Run the security pass before general review, sharing the fixed base, scope,
 ledger and round budget. Preserve the general reviewer selected above. If it
 also satisfies the security route settings, combine both briefs in one pass;
-otherwise run the passes sequentially. A refused combined pass follows
-security-review's refusal rule; on a standard route, keep its retry brief
-in later rounds. That retry is the loop's one retry; a later refusal is
-incomplete. Include security findings in the general review brief and
+otherwise run the passes sequentially. A refused combined pass, including a
+Claude cyber fallback that returns findings, follows security-review's
+refusal rule ahead of the general one below; on a standard or CVP route,
+keep its retry brief in later rounds. That retry is the loop's one retry; a
+later refusal is incomplete. Include security findings in the general review brief and
 recheck material security fixes within the remaining budget. Readiness
 requires both reviews to cover the current behaviour, with no open material
 findings or incomplete required security review. An absent

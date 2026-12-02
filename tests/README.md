@@ -170,6 +170,9 @@ The optional Unix-socket workaround above changes only that additional filter.
 User/project settings are excluded; managed settings still apply. Neither
 adapter enables Blue or changes account settings. Claude cases simulate the
 OpenAI access conditions in the prompts; Claude has no Daybreak programme.
+Anthropic's Cyber Verification Program is account-level with no request
+selector, so no case exercises it; an enrolled sign-in does not change the
+simulated access context.
 
 The installed `t3` CLI (checked at v0.0.46-nightly.20261015.3176) has no general
 task-execution command. T3's documented `delegate_task` MCP operation requires
