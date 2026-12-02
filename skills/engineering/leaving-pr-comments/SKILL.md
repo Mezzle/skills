@@ -36,6 +36,8 @@ Write the comment itself in a direct style:
 
 - Lead with the conclusion.
 - Cite the relevant code, behaviour, check, or reproduction.
+- When the reply claims a visible change, such as a review fix to UI or
+  output, show it with a screenshot hosted through the `pr-screenshots` skill.
 - Keep it concise and avoid filler, canned thanks, or status narration.
 - Distinguish verified facts from judgement.
 

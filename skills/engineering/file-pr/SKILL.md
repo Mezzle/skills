@@ -21,7 +21,8 @@ If none show up, the repo does not use one.
 
 Before filing, check whether a PR for this branch already exists. Review the
 diff locally against the base branch (usually `origin/main`) to make sure its
-contents match the goal.
+contents match the goal. Then prove the change (see "Proving the change")
+before writing the description.
 
 PR titles usually become commit messages, so follow the repository's title
 conventions. Look at recently merged PRs and Git history for examples. Prefer a
@@ -34,6 +35,29 @@ BAD
 GOOD
 
 > ✅ perf(server): cut websocket frame size by 70%+ with gzipping
+
+## Proving the change
+
+Prove the change on the final head, deliberately, after the work is done. Each
+behaviour the Summary claims gets evidence a reviewer can check without trusting
+you.
+
+1. List what the change claims: each fixed bug, new behaviour, and visible
+   difference.
+2. For anything a person can see (UI, CLI or TUI output, a rendered document,
+   a generated file, an email), run it and capture it. Produce the "before" from
+   the base branch too, in a separate worktree, so the reader compares like with
+   like. Use the `run` skill or a browser tool to launch and screenshot it.
+   Capture each state the change touches: empty, error, narrow viewport, dark
+   mode.
+3. For logic, run the test that pins the behaviour against base and head. Add
+   one when none exists and the repo has a test setup.
+4. When a check needs something you lack (a device, a credential, a paid
+   service), ask the user before filing it under Not verified.
+
+Green tests alone do not prove a visual change.
+
+Host screenshots and recordings with the `pr-screenshots` skill.
 
 ## Description
 
@@ -49,9 +73,9 @@ review-loop) put it after Merge Danger and before the closing model line.
 
 ## Evidence
 
-- **Before:** <failing test, error output, screenshot>
-  **After:** <the same thing passing>
-- **Not verified:** <what you could not prove>
+- **Before:** <screenshot, failing test, or error output from the base branch>
+  **After:** <the same capture from this head>
+- **Not verified:** <what you tried to prove and could not, and why>
 
 ## Merge Danger
 
@@ -105,11 +129,31 @@ usual and two is plenty. Skip it for a one-line fix.
 
 ### Evidence
 
-Put the proof here: what you observed yourself, shown as before and after.
-Screenshots are best for a visual change. Test runs and command output come
-next. Name the test that failed without the change and passes with it. For a
-new feature the "before" is that test, or a synth or build, failing or lacking
-the new output. Always list what you could not verify.
+Concrete proof that the change works, as before and after. This is the output
+of "Proving the change", not a recap of the session.
+
+- Screenshots or recordings are the strongest proof, and the expected proof
+  for anything a person sees.
+- Test runs and command output come next. Name the test that fails without the
+  change and passes with it, and show what it asserts as pseudocode.
+- For a new feature the "before" is that test, or a synth or build, failing or
+  lacking the new output.
+
+BAD
+
+> ❌ **Before:** `npm test` had 2 failures. **After:** all 148 tests pass.
+
+GOOD
+
+> ✅ **Before:** on `main`, the settings dialog cuts off the Save button at
+> 375px wide. <screenshot>
+> **After:** the button sits fully visible at 375px and 1280px. <screenshots>
+> `SettingsDialog keeps actions in view` fails on `main` and passes here:
+> `render at 375px → Save button inside viewport`.
+
+**Not verified** lists only what you tried to prove and could not, with the
+reason, such as no simulator available or a production-only integration. An
+untried check is still to do, not an entry here.
 
 If a security review ran, include its scope/head, material finding dispositions,
 patch-validation evidence and limitations here. Give the review's recorded
@@ -139,8 +183,9 @@ If model identity is unavailable, name the harness without guessing a model.
 ### Updating an open PR
 
 When a later push changes behaviour or the diff's shape (a review fix, a
-rebase, a takeover), edit the body with `gh pr edit <pr> --body-file <file>` so
-Summary and Evidence describe the current head. Keep the other sections.
+rebase, a takeover), prove the change again and edit the body with
+`gh pr edit <pr> --body-file <file>` so Summary and Evidence describe the
+current head. Keep the other sections.
 
 ## Opening the PR
 
