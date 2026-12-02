@@ -82,9 +82,8 @@ here, including `CODING_STANDARDS.md`, `CONTRIBUTING.md`, `AGENTS.md` and
 `CLAUDE.md` when they exist. Add the standards that cover the repo from
 outside it: standards skills or documents your instructions name for the
 repo's owner or language (an organisation-wide TypeScript standard, say).
-Pass their paths; the reviewer cannot see your skills. Where one conflicts
-with the repo's own documented rule, the repo wins. None found:
-`Standards: none`.
+Pass their paths; the reviewer cannot see your skills. Pass on any
+precedence those instructions state. None found: `Standards: none`.
 
 ### Optional security pass
 
@@ -218,8 +217,8 @@ instead. Without a cross-family review, write
 `Verdict: missing cross-family coverage (<reason>)`.
 
 Report: rounds, model and family, author family, what the reviewer changed, diff size before/after,
-then fixed and declined findings with reasons under `Bugs`, `Spec` and
-`Standards` headings. Give each axis its own one-line state and worst
-finding; never rank across axes. With no spec, report Spec as
+then every finding (open, fixed or declined, with reasons) under `Bugs`,
+`Spec` and `Standards` headings. Give each axis its finding count, its
+state and its worst finding; never rank across axes. With no spec, report Spec as
 `intent only`, not a pass. Then refusals and retries, usage if
 exposed (else say not), pushed or not.
