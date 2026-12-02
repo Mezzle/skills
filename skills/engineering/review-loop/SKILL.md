@@ -79,7 +79,11 @@ None found: `Spec: none`, and the reviewer checks against intent.
 
 List the standards sources: every file that documents how code is written
 here, including `CODING_STANDARDS.md`, `CONTRIBUTING.md`, `AGENTS.md` and
-`CLAUDE.md` when they exist. None found: `Standards: none`.
+`CLAUDE.md` when they exist. Add the standards that cover the repo from
+outside it: standards skills or documents your instructions name for the
+repo's owner or language (an organisation-wide TypeScript standard, say).
+Pass their paths; the reviewer cannot see your skills. Pass on any
+precedence those instructions state. None found: `Standards: none`.
 
 ### Optional security pass
 
@@ -136,26 +140,33 @@ Review only. Do not edit, commit, push, comment on PRs, or start subagents.
 Repo: <abs path> Base: <sha> Intent: <intent> Out of scope: <scope> Checks: <results>
 Spec: <issue, path, or none> Standards: <files, or none>
 See: git diff <base> [-- <paths>]; git status --short (read untracked).
-Read surrounding code, the spec and the standards. Check:
+Read surrounding code, the spec and the standards. Review three separate
+axes. Judge each on its own: a clean axis never offsets a failing one.
 - Bugs: wrong behaviour, broken callers.
 - Spec: requirements missing, partial or implemented wrong. Quote the spec
-  line. Spec none: check against intent.
+  line. Also scope creep: code, tests, guards or abstractions the spec or
+  intent does not need. Spec none: check against intent and say so.
 - Standards: breaches of a documented standard (cite file and rule). Also
   these smells, each a judgement call labelled "possible <smell>": Mysterious
   Name, Duplicated Code, Feature Envy, Data Clumps, Primitive Obsession,
   Repeated Switches, Shotgun Surgery, Divergent Change, Speculative
   Generality, Message Chains, Middle Man, Refused Bequest. A documented
   standard overrides a smell. Skip what tooling enforces.
-Hold to the smallest change. Flag code, tests, guards or abstractions the
-intent does not need: scope creep. Other paths, rare cases, small perf,
-extra compat: nits.
+Hold to the smallest change. Other paths, rare cases, small perf, extra
+compat: nits.
 blocker = intended case wrong, or a spec requirement missing or wrong.
 should = real bug callers will hit, in intent, or a documented-standard breach.
 nit = smells, scope creep, the rest.
 Only nits: APPROVE, unless there are a lot of them.
-Reply:
+Reply with every axis section, in this order, "none" if it has no findings:
 VERDICT: APPROVE or CHANGES
-S1 [blocker|should|nit] <file>:<line> <claim>. Fix: <suggestion> (stable ids)
+Bugs:
+B1 [blocker|should|nit] <file>:<line> <claim>. Fix: <suggestion>
+Spec (<spec source, or "intent only: no spec">):
+SP1 [blocker|should|nit] <file>:<line> <claim>. Fix: <suggestion>
+Standards:
+ST1 [blocker|should|nit] <file>:<line> <claim>. Fix: <suggestion>
+Ids are stable across rounds; the prefix names the axis.
 ```
 
 ## 3. Answer findings
@@ -206,5 +217,8 @@ instead. Without a cross-family review, write
 `Verdict: missing cross-family coverage (<reason>)`.
 
 Report: rounds, model and family, author family, what the reviewer changed, diff size before/after,
-fixed and declined findings with reasons, refusals and retries, usage if
+then every finding (open, fixed or declined, with reasons) under `Bugs`,
+`Spec` and `Standards` headings. Give each axis its finding count, its
+state and its worst finding; never rank across axes. With no spec, report Spec as
+`intent only`, not a pass. Then refusals and retries, usage if
 exposed (else say not), pushed or not.
