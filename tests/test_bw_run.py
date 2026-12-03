@@ -83,7 +83,7 @@ class BwRunTests(unittest.TestCase):
         self.assertGreater(int(expiry), 0)
 
     def test_expired_key_without_touch_id_asks_for_the_password(self):
-        for touch in ('UNAVAILABLE', 'FAIL:-3', 'FAIL:?'):
+        for touch in ('UNAVAILABLE', 'FAIL:-3', 'FAIL:-8'):
             with self.subTest(touch):
                 (self.stub / 'log').unlink(missing_ok=True)
                 (self.stub / 'kc').write_text('0:GOODKEY\n')
@@ -113,6 +113,7 @@ class BwRunTests(unittest.TestCase):
         touch_cases = {
             'the Touch ID prompt was cancelled.': {'STUB_TOUCH': 'FAIL:-2'},
             'the Touch ID prompt timed out.': {'STUB_TOUCH': 'TIMEOUT'},
+            'the Touch ID prompt failed (FAIL:-4).': {'STUB_TOUCH': 'FAIL:-4'},
         }
         for message, env in {**cases, **touch_cases}.items():
             with self.subTest(message):

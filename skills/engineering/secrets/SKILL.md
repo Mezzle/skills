@@ -70,7 +70,8 @@ master-password dialog; each is the user approving the read. `bw-run` reuses
 the session for 8 hours (`BW_RUN_TTL`), shared by every agent on the machine.
 After that, Touch ID renews the same key for another 8 hours; the
 master-password dialog appears only when the key no longer works (after
-`bw lock` or an unlock elsewhere) or Touch ID is unavailable. When it fails
+`bw lock` or an unlock elsewhere), Touch ID is unavailable, or the user picks
+the password option on the Touch ID prompt. When it fails
 with a `bw-run:` line on stderr (prompt cancelled or timed out, wrong
 password, CLI signed out or missing), stop and pass the line to the user; run it again only when they say
 so. An unattended run has nobody to answer the dialog, so it fails the same
