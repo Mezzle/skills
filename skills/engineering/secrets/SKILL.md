@@ -46,7 +46,9 @@ op read op://dev/deploy/key | gh secret set DEPLOY_KEY
 **Bitwarden** (`bw`). Reference: the item ID. On macOS, run every `bw` call
 through `scripts/bw-run` from this skill's directory (use its absolute path).
 It sets `BW_SESSION` from a session cached in the Keychain, unlocking first
-if needed (see below), so no session key passes through the agent.
+if needed (see below), so no session key passes through the agent. A prompt
+can wait up to 5 minutes for the user, so give each `bw-run` Bash call a
+`timeout` of 600000 ms; a shorter one kills the dialog mid-typing.
 
 ```bash
 bw-run list items --search <name> | jq '.[] | {id, name}'
@@ -63,14 +65,17 @@ forms above instead.
 
 ## Locked vault or missing CLI
 
-`op` may show a biometric prompt, and `bw-run` a native master-password
-dialog; either is the user approving the read. `bw-run` reuses the session
-for 8 hours (`BW_RUN_TTL`), shared by every agent on the machine, so the
-dialog appears about once a working day. After that it asks again; the old
-key stays valid until that next unlock. When it fails with a `bw-run:` line on
-stderr (dialog cancelled or timed out, wrong password, CLI signed out or
-missing), stop and pass the line to the user; run it again only when they say
-so. An unattended run has nobody to answer the dialog, so it fails the same
+`op` may show a biometric prompt, and `bw-run` a Touch ID or companion-device
+(such as Apple Watch) prompt or a native master-password dialog; each is the
+user approving the read. `bw-run` reuses the session for 8 hours
+(`BW_RUN_TTL`), shared by every agent on the machine. After that, Touch ID or
+a companion device renews the same key for another 8 hours; the
+master-password dialog appears only when the key no longer works
+(after `bw lock` or an unlock elsewhere), neither is available, or the user picks the
+password option on that prompt. When it fails with a `bw-run:` line on stderr
+(prompt cancelled or timed out, wrong password, CLI signed out or missing),
+stop and pass the line to the user; run it again only when they say so. An
+unattended run has nobody to answer the dialog, so it fails the same
 way. Other failures are `bw`'s own (item not found and so on).
 
 `bw-run` is the only route to an unlock. `bw unlock` and `bw login` print the
