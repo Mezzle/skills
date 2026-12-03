@@ -26,8 +26,11 @@ STUBS = {
         if [ "$1" = -i ]; then sed 's/.* -w //' > "$STUB/kc"; exit 0; fi
         [ -f "$STUB/kc" ] && cat "$STUB/kc" || exit 44
     ''',
+    # `osascript -l JavaScript` is the Touch ID prompt; plain osascript is the password dialog.
     'osascript': r'''
-        cat > /dev/null; echo dialog >> "$STUB/log"; sleep "${STUB_SLEEP:-0}"
+        cat > /dev/null
+        if [ "$1" = -l ]; then echo touchid >> "$STUB/log"; echo "${STUB_TOUCH:-UNAVAILABLE}"; exit 0; fi
+        echo dialog >> "$STUB/log"; sleep "${STUB_SLEEP:-0}"
         case "$STUB_PIN" in
           CANCEL) echo "User canceled. (-128)" >&2; exit 1 ;;
           TIMEOUT) echo TIMEOUT ;;
@@ -67,10 +70,30 @@ class BwRunTests(unittest.TestCase):
         self.assertEqual(self.dialogs(), 1)
         self.assertNotIn('GOODKEY', first.stdout + first.stderr + (self.stub / 'log').read_text())
 
-    def test_expired_cache_asks_again(self):
+    def touch_prompts(self):
+        log = self.stub / 'log'
+        return log.read_text().count('touchid') if log.exists() else 0
+
+    def test_expired_working_key_renews_with_touch_id(self):
         (self.stub / 'kc').write_text('0:GOODKEY\n')
-        self.assertEqual(self.run_bw('list', 'folders').returncode, 0)
-        self.assertEqual(self.dialogs(), 1)
+        self.assertEqual(self.run_bw('list', 'folders', STUB_TOUCH='OK').returncode, 0)
+        self.assertEqual((self.touch_prompts(), self.dialogs()), (1, 0))
+        expiry, key = (self.stub / 'kc').read_text().strip().split(':')
+        self.assertEqual(key, 'GOODKEY')
+        self.assertGreater(int(expiry), 0)
+
+    def test_expired_key_without_touch_id_asks_for_the_password(self):
+        for touch in ('UNAVAILABLE', 'FAIL:-3', 'FAIL:?'):
+            with self.subTest(touch):
+                (self.stub / 'log').unlink(missing_ok=True)
+                (self.stub / 'kc').write_text('0:GOODKEY\n')
+                self.assertEqual(self.run_bw('list', 'folders', STUB_TOUCH=touch).returncode, 0)
+                self.assertEqual((self.touch_prompts(), self.dialogs()), (1, 1))
+
+    def test_dead_key_skips_touch_id(self):
+        (self.stub / 'kc').write_text('0:DEADKEY\n')
+        self.assertEqual(self.run_bw('list', 'folders', STUB_TOUCH='OK').returncode, 0)
+        self.assertEqual((self.touch_prompts(), self.dialogs()), (0, 1))
 
     def test_parallel_runs_share_one_dialog(self):
         env = {**self.env, 'STUB_SLEEP': '2'}
@@ -87,9 +110,15 @@ class BwRunTests(unittest.TestCase):
             'bw unlock failed: Invalid master password.': {'STUB_PIN': 'wrong'},
             'signed out': {'STUB_STATUS': 'unauthenticated'},
         }
-        for message, env in cases.items():
+        touch_cases = {
+            'the Touch ID prompt was cancelled.': {'STUB_TOUCH': 'FAIL:-2'},
+            'the Touch ID prompt timed out.': {'STUB_TOUCH': 'TIMEOUT'},
+        }
+        for message, env in {**cases, **touch_cases}.items():
             with self.subTest(message):
                 (self.stub / 'kc').unlink(missing_ok=True)
+                if message in touch_cases:
+                    (self.stub / 'kc').write_text('0:GOODKEY\n')
                 result = self.run_bw('get', 'password', 'item', **env)
                 self.assertEqual(result.returncode, 1)
                 self.assertIn(message, result.stderr)
