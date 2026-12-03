@@ -82,7 +82,7 @@ class BwRunTests(unittest.TestCase):
         self.assertEqual(key, 'GOODKEY')
         self.assertGreater(int(expiry), 0)
 
-    def test_expired_key_without_touch_id_asks_for_the_password(self):
+    def test_expired_key_falls_back_to_the_password_when_chosen_or_unusable(self):
         for touch in ('UNAVAILABLE', 'FAIL:-3', 'FAIL:-8', 'FAIL:-11'):
             with self.subTest(touch):
                 (self.stub / 'log').unlink(missing_ok=True)

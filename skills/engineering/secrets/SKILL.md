@@ -65,17 +65,17 @@ forms above instead.
 
 ## Locked vault or missing CLI
 
-`op` may show a biometric prompt, and `bw-run` a Touch ID or Apple Watch
-prompt or a native master-password dialog; each is the user approving the
-read. `bw-run` reuses the session for 8 hours (`BW_RUN_TTL`), shared by every
-agent on the machine. After that, Touch ID or an Apple Watch renews the same
-key for another 8 hours; the master-password dialog appears only when the key
-no longer works (after `bw lock` or an unlock elsewhere), neither is
-available, or the user picks the password option on that prompt. When it
-fails with a `bw-run:` line on stderr (prompt cancelled or timed out, wrong
-password, CLI signed out or missing), stop and pass the line to the user; run
-it again only when they say
-so. An unattended run has nobody to answer the dialog, so it fails the same
+`op` may show a biometric prompt, and `bw-run` a Touch ID or companion-device
+(such as Apple Watch) prompt or a native master-password dialog; each is the
+user approving the read. `bw-run` reuses the session for 8 hours
+(`BW_RUN_TTL`), shared by every agent on the machine. After that, Touch ID or
+a companion device renews the same key for another 8 hours; the
+master-password dialog appears only when the key no longer works
+(after `bw lock` or an unlock elsewhere), neither is available, or the user picks the
+password option on that prompt. When it fails with a `bw-run:` line on stderr
+(prompt cancelled or timed out, wrong password, CLI signed out or missing),
+stop and pass the line to the user; run it again only when they say so. An
+unattended run has nobody to answer the dialog, so it fails the same
 way. Other failures are `bw`'s own (item not found and so on).
 
 `bw-run` is the only route to an unlock. `bw unlock` and `bw login` print the
