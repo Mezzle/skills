@@ -128,6 +128,16 @@ class BwRunTests(unittest.TestCase):
     def test_zero_ttl_still_runs_the_unlocking_call(self):
         self.assertEqual(self.run_bw('get', 'password', 'item', BW_RUN_TTL='0').returncode, 0)
 
+    def test_worker_that_never_reports_does_not_skip_renewal(self):
+        perl = self.stub / 'bin' / 'perl'
+        perl.write_text('#!/usr/bin/env bash\nexit 0\n')
+        perl.chmod(0o755)
+        (self.stub / 'kc').write_text('0:GOODKEY\n')
+        result = self.run_bw('get', 'password', 'item')
+        self.assertEqual(result.returncode, 1)
+        self.assertIn('the unlock did not finish.', result.stderr)
+        self.assertNotIn('RAN', result.stdout)
+
     def test_failures_name_the_cause(self):
         cases = {
             'the password dialog was cancelled.': {'STUB_PIN': 'CANCEL'},
