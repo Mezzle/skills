@@ -48,7 +48,8 @@ through `scripts/bw-run` from this skill's directory (use its absolute path).
 It sets `BW_SESSION` from a session cached in the Keychain, unlocking first
 if needed (see below), so no session key passes through the agent. A prompt
 can wait up to 5 minutes for the user, so give each `bw-run` Bash call a
-`timeout` of 600000 ms; a shorter one kills the dialog mid-typing.
+`timeout` of 600000 ms. If the call is killed anyway, the prompt stays open
+and caches the key once answered; run the command again.
 
 ```bash
 bw-run list items --search <name> | jq '.[] | {id, name}'
