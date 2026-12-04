@@ -125,6 +125,9 @@ class BwRunTests(unittest.TestCase):
         self.assertEqual(self.run_bw('get', 'password', 'item', BW_RUN_TIMEOUT='8').returncode, 0)
         self.assertIn('dialog 120\n', (self.stub / 'log').read_text())
 
+    def test_zero_ttl_still_runs_the_unlocking_call(self):
+        self.assertEqual(self.run_bw('get', 'password', 'item', BW_RUN_TTL='0').returncode, 0)
+
     def test_failures_name_the_cause(self):
         cases = {
             'the password dialog was cancelled.': {'STUB_PIN': 'CANCEL'},
