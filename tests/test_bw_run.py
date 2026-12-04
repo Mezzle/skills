@@ -139,12 +139,18 @@ class BwRunTests(unittest.TestCase):
         self.assertNotIn('RAN', result.stdout)
 
     def test_queued_worker_skips_the_prompt_once_its_caller_has_gone(self):
-        gone = subprocess.Popen(['true'])
-        gone.wait()
-        result = self.run_bw('get', 'password', 'item', BW_RUN_RESULT=str(self.stub / 'result'),
-                             BW_RUN_CALLER=str(gone.pid))
-        self.assertEqual(result.returncode, 1)
-        self.assertEqual(self.dialogs(), 0)
+        for reaped in (True, False):
+            with self.subTest(reaped=reaped):
+                gone = subprocess.Popen(['true'])
+                if reaped:
+                    gone.wait()
+                else:
+                    self.addCleanup(gone.wait)
+                    time.sleep(0.5)  # exited, not yet reaped: a zombie
+                result = self.run_bw('get', 'password', 'item', BW_RUN_RESULT=str(self.stub / 'result'),
+                                     BW_RUN_CALLER=str(gone.pid))
+                self.assertEqual(result.returncode, 1)
+                self.assertEqual(self.dialogs(), 0)
 
     def test_failures_name_the_cause(self):
         cases = {
