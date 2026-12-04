@@ -20,7 +20,7 @@ secrets:
 ```
 
 Without it, use the user's own instructions (for example, a line in their
-global `CLAUDE.md` saying which manager covers which kind of work). Still
+global agent instructions saying which manager covers which kind of work). Still
 unknown: ask. One repo, one manager. A secret stays in the manager that owns
 it: copy nothing between managers or into a plaintext file. Setting a CI or
 runtime secret from it (`gh secret set`) is fine; if `gh secret list` already

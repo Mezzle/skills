@@ -43,6 +43,7 @@ Adapted from Theo Browne's [tstack](https://github.com/t3dotgg/tstack) (MIT, see
 - [full-stop](skills/engineering/full-stop/SKILL.md) — `full-send`, but stop when the PR is ready for a human to merge.
 - [leaving-pr-comments](skills/engineering/leaving-pr-comments/SKILL.md) — format comments an agent posts on your behalf.
 - [modernize](skills/engineering/modernize/SKILL.md) — rebase an old PR and decide whether it should still exist.
+- [portable-instructions](skills/engineering/portable-instructions/SKILL.md) — keep `AGENTS.md` and skills portable across agents from any lab, with Claude-only lines fenced off.
 - [pr-screenshots](skills/engineering/pr-screenshots/SKILL.md) — host screenshots on a prerelease so they render in PR descriptions and comments.
 - [review-loop](skills/engineering/review-loop/SKILL.md) — have a model from another family review a change for bugs, spec and standards in a loop until both agree. The spec and standards axes are adapted from Matt Pocock's [`code-review`](https://github.com/mattpocock/skills) skill (MIT, see [NOTICE](NOTICE)).
 - [secrets](skills/engineering/secrets/SKILL.md) — read credentials from 1Password or Bitwarden at runtime without leaking them.
@@ -128,7 +129,7 @@ checks run in CI. The optional council matrix exercises security-review across
 three model makers in separate fixture repositories; a Codex CLI runner remains
 available for single-model checks, alongside a standalone Claude CLI adapter.
 
-Open to PRs from teammates — see [CLAUDE.md](CLAUDE.md) for repo conventions and [CONTEXT.md](CONTEXT.md) for terminology.
+Open to PRs from teammates — see [AGENTS.md](AGENTS.md) for repo conventions and [CONTEXT.md](CONTEXT.md) for terminology.
 
 ## License
 

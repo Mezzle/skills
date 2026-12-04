@@ -117,7 +117,7 @@ class StaticTests(unittest.TestCase):
         shutil.copytree(runner.ROOT / '.claude-plugin', self.root / '.claude-plugin')
         shutil.copytree(runner.ROOT / 'examples', self.root / 'examples')
         shutil.copytree(runner.ROOT / 'docs', self.root / 'docs')
-        for name in ['README.md', 'CLAUDE.md', 'CONTEXT.md', 'NOTICE', 'LICENSE']:
+        for name in ['README.md', 'AGENTS.md', 'CLAUDE.md', 'CONTEXT.md', 'NOTICE', 'LICENSE']:
             shutil.copy2(runner.ROOT / name, self.root / name)
         # README also links to the test guide.
         (self.root / 'tests').mkdir()
