@@ -26,13 +26,14 @@ STUBS = {
     ''',
     'security': r'''
         if [ "$1" = -i ]; then sed 's/.* -w //' > "$STUB/kc"; exit 0; fi
+        [ -z "${STUB_KC_RC:-}" ] || exit "$STUB_KC_RC"
         [ -f "$STUB/kc" ] && cat "$STUB/kc" || exit 44
     ''',
     # `osascript -l JavaScript` is the Touch ID prompt; plain osascript is the password dialog.
     'osascript': r'''
         cat > /dev/null
         if [ "$1" = -l ]; then echo touchid >> "$STUB/log"; echo "${STUB_TOUCH:-UNAVAILABLE}"; exit 0; fi
-        echo "dialog $3" >> "$STUB/log"; sleep "${STUB_SLEEP:-0}"
+        echo "dialog $3" >> "$STUB/log"; printf '%s\n' "$2" > "$STUB/msg"; sleep "${STUB_SLEEP:-0}"
         case "$STUB_PIN" in
           CANCEL) echo "User canceled. (-128)" >&2; exit 1 ;;
           TIMEOUT) echo TIMEOUT ;;
@@ -96,6 +97,28 @@ class BwRunTests(unittest.TestCase):
         (self.stub / 'kc').write_text('0:DEADKEY\n')
         self.assertEqual(self.run_bw('list', 'folders', STUB_TOUCH='OK').returncode, 0)
         self.assertEqual((self.touch_prompts(), self.dialogs()), (0, 1))
+
+    def test_dialog_says_why_it_needs_the_password(self):
+        cases = [
+            (None, 'UNAVAILABLE', 'No saved session was found in Keychain.'),
+            ('junk', 'UNAVAILABLE', 'The saved session in Keychain was unreadable.'),
+            ('0:DEADKEY', 'OK', 'stopped working. A `bw lock`, `bw unlock` or `bw logout` run elsewhere ends it.'),
+            ('0:GOODKEY', 'FAIL:-3', 'over 8 hours old. You chose to use the password instead of Touch ID.'),
+            ('0:GOODKEY', 'UNAVAILABLE:-6', 'over 8 hours old. Touch ID and Apple Watch are not available'),
+            ('0:GOODKEY', 'UNAVAILABLE:-8', 'over 8 hours old. Touch ID is locked out'),
+        ]
+        cases = [(*case, None) for case in cases] + [(None, 'UNAVAILABLE', 'Keychain would not give up', '51')]
+        for cached, touch, reason, kc_rc in cases:
+            with self.subTest(cached=cached, touch=touch):
+                (self.stub / 'kc').unlink(missing_ok=True)
+                if cached:
+                    (self.stub / 'kc').write_text(cached + '\n')
+                env = {'STUB_TOUCH': touch, **({'STUB_KC_RC': kc_rc} if kc_rc else {})}
+                result = self.run_bw('list', 'folders', **env)
+                # A Keychain that keeps refusing reads cannot finish the run either.
+                self.assertEqual(result.returncode, 1 if kc_rc else 0)
+                self.assertIn('Why: ', (self.stub / 'msg').read_text())
+                self.assertIn(reason, (self.stub / 'msg').read_text())
 
     def test_parallel_runs_share_one_dialog(self):
         env = {**self.env, 'STUB_SLEEP': '2'}
