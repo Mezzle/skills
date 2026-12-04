@@ -2,9 +2,11 @@
 
 import os
 from pathlib import Path
+import signal
 import subprocess
 import tempfile
 import textwrap
+import time
 import unittest
 
 BW_RUN = Path(__file__).parents[1] / 'skills/engineering/secrets/scripts/bw-run'
@@ -30,7 +32,7 @@ STUBS = {
     'osascript': r'''
         cat > /dev/null
         if [ "$1" = -l ]; then echo touchid >> "$STUB/log"; echo "${STUB_TOUCH:-UNAVAILABLE}"; exit 0; fi
-        echo dialog >> "$STUB/log"; sleep "${STUB_SLEEP:-0}"
+        echo "dialog $3" >> "$STUB/log"; sleep "${STUB_SLEEP:-0}"
         case "$STUB_PIN" in
           CANCEL) echo "User canceled. (-128)" >&2; exit 1 ;;
           TIMEOUT) echo TIMEOUT ;;
@@ -101,6 +103,27 @@ class BwRunTests(unittest.TestCase):
                                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) for n in range(3)]
         self.assertEqual([run.wait(timeout=30) for run in runs], [0, 0, 0])
         self.assertEqual(self.dialogs(), 1)
+
+    def wait_for(self, check):
+        deadline = time.monotonic() + 15
+        while not check():
+            self.assertLess(time.monotonic(), deadline, 'timed out waiting')
+            time.sleep(0.1)
+
+    def test_prompt_outlives_a_killed_caller(self):
+        # An agent's helper or tool timeout kills the caller while the user is typing.
+        run = subprocess.Popen([str(BW_RUN), 'get', 'password', 'item'], env={**self.env, 'STUB_SLEEP': '2'},
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+        self.wait_for(lambda: self.dialogs() == 1)
+        os.killpg(run.pid, signal.SIGKILL)
+        run.wait(timeout=5)
+        self.wait_for(lambda: (self.stub / 'kc').exists())
+        self.assertEqual(self.run_bw('get', 'password', 'item').returncode, 0)
+        self.assertEqual(self.dialogs(), 1)
+
+    def test_a_short_timeout_still_gives_the_user_two_minutes(self):
+        self.assertEqual(self.run_bw('get', 'password', 'item', BW_RUN_TIMEOUT='8').returncode, 0)
+        self.assertIn('dialog 120\n', (self.stub / 'log').read_text())
 
     def test_failures_name_the_cause(self):
         cases = {
