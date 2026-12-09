@@ -11,34 +11,34 @@ The snapshot lives at `${XDG_CACHE_HOME:-$HOME/.cache}/frontier-models/snapshot.
 
 ## Steps
 
-1. **Read the snapshot.** It is **fresh** when its date is within 7 days and it covers every model or product the question names. Fresh: go to step 4.
-2. **Discover.** Run `scripts/recent.py` (beside this file; `--days N` widens the window, default 120; pass models.dev provider keys to pick labs). It lists recent releases from the major labs out of the [models.dev](https://models.dev) catalogue, newest first. A lab's provider row can resell another lab's model (GLM under `mistral`); credit the maker. For a name the list lacks, search the web for it with the lab's name.
-3. **Confirm and write.** For each lab in [Sources](#sources), open its models page and deprecations page, and record its current tiers. Rewrite the snapshot:
-   - `As of YYYY-MM-DD` on the first line.
-   - Per lab, one row per tier (flagship, mid, fast/cheap, plus coding, image or video models where the lab has them): exact API ID, release date, context window, price per million tokens in/out, status, and retirement date if announced. Cite the page each row came from.
+1. **Read the snapshot.** It has one section per lab, each headed with the date it was confirmed. Pick the labs the question touches (every lab in [Sources](#sources) when it asks for the best model overall). It is **fresh** when each of those sections is dated within 7 days and every model or product the question names is in it. Fresh: go to step 4. A missing snapshot is stale.
+2. **Discover.** Run `scripts/recent.py` from this skill's directory (use its absolute path); `--days N` widens the window (default 120), and models.dev provider keys pick labs. It lists recent releases from the major labs out of the [models.dev](https://models.dev) catalogue, newest first. A lab's provider row can resell another lab's model (GLM under `mistral`); credit the maker. For a name the list lacks, search the web for it with the lab's name.
+3. **Confirm and write.** For each stale lab the question touches, open its models and deprecations pages in [Sources](#sources) and rewrite that lab's section:
+   - `## <Lab> (as of YYYY-MM-DD)`.
+   - One row per tier as the lab names them (flagship = the model the lab calls its strongest, mid, fast/cheap, plus coding, image or video models where the lab has them): exact API ID, release date, context window, price per million tokens in/out, status, and retirement date if announced. Cite the page each row came from.
    - Consumer plans the question touched (for example what a subscription tier unlocks), with the plan page cited.
-   - `New since last snapshot`: models added, renamed or retired.
-   - Quality: each lab's flagship position on the Artificial Analysis Intelligence Index.
+   - Models added, renamed or retired since the section's last date.
+   - The flagship's position on the Artificial Analysis Intelligence Index.
 
-   Done when every lab in Sources has a confirmed row per tier and every named model is placed or marked "not found".
+   Done when every lab the question touches has a dated section with a confirmed row per tier, and every named model is placed or marked "not found".
 4. **Answer** from the snapshot: exact model IDs, "as of <date>", and the source link. Mark anything only models.dev or a third party reports as unconfirmed.
 
 ## Sources
 
 | Lab | Models | Deprecations |
 |---|---|---|
-| Anthropic | [models overview](https://docs.anthropic.com/en/docs/about-claude/models/overview) | [model deprecations](https://docs.anthropic.com/en/docs/about-claude/model-deprecations) |
-| OpenAI | [models](https://platform.openai.com/docs/models) | [deprecations](https://platform.openai.com/docs/deprecations) |
-| Google | [Gemini API models](https://ai.google.dev/gemini-api/docs/models) | [deprecations](https://ai.google.dev/gemini-api/docs/deprecations) |
-| xAI | [models](https://docs.x.ai/docs/models) | same page |
-| Meta | [Meta AI](https://ai.meta.com/) | — |
-| Mistral | [models](https://docs.mistral.ai/getting-started/models/) | same page |
-| DeepSeek | [models and pricing](https://api-docs.deepseek.com/quick_start/pricing) | same page |
+| Anthropic | [models overview](https://platform.claude.com/docs/en/models/overview) | [model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations) |
+| OpenAI | [models](https://developers.openai.com/api/docs/models) | [deprecations](https://developers.openai.com/api/docs/deprecations) |
+| Google | [Gemini models](https://aistudio.google.com/docs/models) | [deprecations](https://aistudio.google.com/docs/deprecations) |
+| xAI | [models](https://docs.grok.com/developers/models) | same page |
+| Meta | [models](https://dev.meta.ai/docs/models) | — |
+| Mistral | [models](https://docs.mistral.ai/models) | same page |
+| DeepSeek | [models and pricing](https://api-docs.deepseek.com/quick_start/pricing/) | same page |
 | Alibaba (Qwen) | [Model Studio models](https://www.alibabacloud.com/help/en/model-studio/models) | same page |
-| Moonshot (Kimi) | [pricing](https://platform.moonshot.ai/docs/pricing/chat) | — |
+| Moonshot (Kimi) | [pricing](https://platform.kimi.ai/docs/pricing/chat) | — |
 | Z.ai (GLM) | [pricing](https://docs.z.ai/guides/overview/pricing) | — |
 | MiniMax | [models](https://platform.minimax.io/docs/guides/models-intro) | — |
 
-Cross-lab: [Artificial Analysis](https://artificialanalysis.ai/) for quality, speed and price; the [OpenRouter models API](https://openrouter.ai/api/v1/models) (`created` is a Unix timestamp) as a second discovery list.
+When a models page lacks prices, use the lab's pricing page beside it. Cross-lab: [Artificial Analysis leaderboard](https://artificialanalysis.ai/leaderboards/models) for quality, speed and price; the [OpenRouter models API](https://openrouter.ai/api/v1/models) (`created` is a Unix timestamp) as a second discovery list.
 
 Add a lab when its flagship enters the Artificial Analysis top ten; drop one that leaves it for a year. A URL that moves: find the new page and fix the row here.
