@@ -20,7 +20,7 @@ The snapshot lives at `${XDG_CACHE_HOME:-$HOME/.cache}/frontier-models/snapshot.
    - Models added, renamed or retired since the section's last date.
    - The flagship's position on the Artificial Analysis Intelligence Index.
 
-   For a best-overall question with a stale leaderboard section, rewrite `## Leaderboard (as of YYYY-MM-DD)` with the Artificial Analysis top ten makers. Give each maker missing from [Sources](#sources) a section and add it to the table.
+   For a best-overall question with a stale leaderboard section, rewrite `## Leaderboard (as of YYYY-MM-DD)` with the makers of the Artificial Analysis top ten models. Give each maker missing from [Sources](#sources) a section and add it to the table.
 
    Done when every lab the question touches has a dated section with a confirmed row per tier, and every named model is placed or marked "not found".
 4. **Answer** from the snapshot: exact model IDs (a reseller route such as OpenRouter or Bedrock prefixes or renames them; check the ID on the route you will call before writing it into config), "as of <date>", and the source link. Mark anything only models.dev or a third party reports as unconfirmed.
