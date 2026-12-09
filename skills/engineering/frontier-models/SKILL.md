@@ -15,13 +15,15 @@ The snapshot lives at `${XDG_CACHE_HOME:-$HOME/.cache}/frontier-models/snapshot.
 2. **Discover.** Run `scripts/recent.py` from this skill's directory (use its absolute path); `--days N` widens the window (default 120), and models.dev provider keys pick labs. It lists recent releases from the major labs out of the [models.dev](https://models.dev) catalogue, newest first. A lab's provider row can resell another lab's model (GLM under `mistral`); credit the maker. For a name the list lacks, search the web for it with the lab's name.
 3. **Confirm and write.** For each stale lab the question touches, open its models and deprecations pages in [Sources](#sources) and rewrite that lab's section:
    - `## <Lab> (as of YYYY-MM-DD)`.
-   - One row per tier as the lab names them (flagship = the model the lab calls its strongest, mid, fast/cheap, plus coding, image or video models where the lab has them): exact API ID, release date, context window, price per million tokens in/out, status, and retirement date if announced. Cite the page each row came from.
+   - One row per tier as the lab names them (flagship = the model the lab calls its strongest, mid, fast/cheap, plus coding, image or video models where the lab has them): exact ID on the lab's own API, release date, context window, price in the lab's billing unit (per million tokens in/out, per image, per second of video), status, and retirement date if announced. Cite the page each row came from.
    - Consumer plans the question touched (for example what a subscription tier unlocks), with the plan page cited.
    - Models added, renamed or retired since the section's last date.
    - The flagship's position on the Artificial Analysis Intelligence Index.
 
+   For a best-overall question, also check the leaderboard's top ten for makers missing from [Sources](#sources); give each a section and add it to the table.
+
    Done when every lab the question touches has a dated section with a confirmed row per tier, and every named model is placed or marked "not found".
-4. **Answer** from the snapshot: exact model IDs, "as of <date>", and the source link. Mark anything only models.dev or a third party reports as unconfirmed.
+4. **Answer** from the snapshot: exact model IDs (a reseller route such as OpenRouter or Bedrock prefixes or renames them; check the ID on the route you will call before writing it into config), "as of <date>", and the source link. Mark anything only models.dev or a third party reports as unconfirmed.
 
 ## Sources
 
