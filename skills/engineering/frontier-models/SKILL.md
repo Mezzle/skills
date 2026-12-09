@@ -11,7 +11,7 @@ The snapshot lives at `${XDG_CACHE_HOME:-$HOME/.cache}/frontier-models/snapshot.
 
 ## Steps
 
-1. **Read the snapshot.** It has one section per lab, each headed with the date it was confirmed. Pick the labs the question touches (every lab in [Sources](#sources) when it asks for the best model overall). It is **fresh** when each of those sections is dated within 7 days and every model or product the question names is in it. Fresh: go to step 4. A missing snapshot is stale.
+1. **Read the snapshot.** It has one section per lab, each headed with the date it was confirmed. Pick the labs the question touches (every lab in [Sources](#sources), plus the leaderboard section, when it asks for the best model overall). It is **fresh** when each of those sections is dated within 7 days and every model or product the question names is in it. Fresh: go to step 4. A missing snapshot is stale.
 2. **Discover.** Run `scripts/recent.py` from this skill's directory (use its absolute path); `--days N` widens the window (default 120), and models.dev provider keys pick labs. It lists recent releases from the major labs out of the [models.dev](https://models.dev) catalogue, newest first. A lab's provider row can resell another lab's model (GLM under `mistral`); credit the maker. For a name the list lacks, search the web for it with the lab's name.
 3. **Confirm and write.** For each stale lab the question touches, open its models and deprecations pages in [Sources](#sources) and rewrite that lab's section:
    - `## <Lab> (as of YYYY-MM-DD)`.
@@ -20,7 +20,7 @@ The snapshot lives at `${XDG_CACHE_HOME:-$HOME/.cache}/frontier-models/snapshot.
    - Models added, renamed or retired since the section's last date.
    - The flagship's position on the Artificial Analysis Intelligence Index.
 
-   For a best-overall question, also check the leaderboard's top ten for makers missing from [Sources](#sources); give each a section and add it to the table.
+   For a best-overall question with a stale leaderboard section, rewrite `## Leaderboard (as of YYYY-MM-DD)` with the Artificial Analysis top ten makers. Give each maker missing from [Sources](#sources) a section and add it to the table.
 
    Done when every lab the question touches has a dated section with a confirmed row per tier, and every named model is placed or marked "not found".
 4. **Answer** from the snapshot: exact model IDs (a reseller route such as OpenRouter or Bedrock prefixes or renames them; check the ID on the route you will call before writing it into config), "as of <date>", and the source link. Mark anything only models.dev or a third party reports as unconfirmed.
