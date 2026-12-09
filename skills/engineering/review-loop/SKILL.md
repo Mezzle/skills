@@ -28,7 +28,9 @@ Pick the reviewer in this order:
 2. The `reviewer` entry in `.agents/config.yaml` at the repo root: a
    `provider` (the route, as the harness names it), a `model`, and an
    optional `effort`. A model line such as `GPT Sol` means its latest model.
-   An exact ID pins it. Skip it if it shares the author's family.
+   An exact ID pins it. Skip it if it shares the author's family. If
+   `reviewer` is a list, drop entries that share the author's family and
+   pick one of the rest at random. Keep it for the whole loop.
 3. The latest model from another family: GPT Sol for a Claude author,
    otherwise Claude Opus.
 
