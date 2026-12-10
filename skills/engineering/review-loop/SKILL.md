@@ -50,7 +50,8 @@ It is not a blocker and not approval. A same-family fallback does not count.
   doc, or format-only fixes need no new round.
 - One general reviewer only. An enabled security pass below may use its
   configured route sequentially. All review passes share this round budget;
-  reviewers must not start subagents or reviewers.
+  reviewers must not start subagents or reviewers. The tie-break in step 5
+  sits outside the budget.
 - Keep a ledger: id, severity, outcome, usage if returned. Never guess it.
 
 ## 1. Scope
@@ -211,6 +212,28 @@ no concern of your own. Stuck: an item stays disputed after two replies,
 or budget ends. Show both sides in 2-3 lines each. The user decides.
 Budget end or a refusal is not approval.
 
+### Tie-break
+
+Stuck with a blocker or should still open: ask one model from a third
+family, neither the author's nor the reviewer's, to rule on those ids
+only. Gemini Neon for a Claude author and a GPT reviewer. Not after a
+refusal, and not when no route runs a third family; say so in the report.
+Start it as in step 2: one pass, no retry, outside the round budget.
+
+```
+Tie-break only. Do not edit, commit, push, comment on PRs, or start subagents.
+Repo: <abs path> Base: <sha> Intent: <intent>
+<the blocker/should/nit lines from the round 1 brief>
+For each disputed id, read the code at file:line and rule on it.
+Raise no new findings.
+<id> [<severity>] <file>:<line> Reviewer: <claim>. Author: <reply, evidence>.
+Reply one line per id:
+<id> REVIEWER|AUTHOR [blocker|should|nit] <reason>
+```
+
+Put each ruling beside both sides in the stuck report. A ruling is not
+approval: it closes no id and starts no round. The user still decides.
+
 Do not push during the loop. Push after agreement only if the user asked
 to push, ship, or update the PR. An incomplete review or missing
 cross-family coverage is not agreement:
@@ -229,5 +252,6 @@ Report: rounds, model and family, author family, what the reviewer changed, diff
 then every finding (open, fixed or declined, with reasons) under `Bugs`,
 `Spec` and `Standards` headings. Give each axis its finding count, its
 state and its worst finding; never rank across axes. With no spec, report Spec as
-`intent only`, not a pass. Then refusals and retries, usage if
+`intent only`, not a pass. Then refusals and retries, any tie-break
+model and its rulings, usage if
 exposed (else say not), pushed or not.
