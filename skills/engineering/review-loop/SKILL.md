@@ -30,9 +30,15 @@ Pick the reviewer in this order:
    optional `effort`. A model line such as `GPT Sol` means its latest model.
    An exact ID pins it. Skip it if it shares the author's family. If
    `reviewer` is a list, drop entries that share the author's family and
-   pick one of the rest at random. Keep it for the whole loop.
-3. The latest model from another family: GPT Sol for a Claude author,
-   otherwise Claude Opus.
+   pick one of the rest at random.
+3. The latest model from one of the other two families, picked at random:
+   GPT Sol or Gemini Neon for a Claude author, Claude Opus or Gemini Neon
+   for a GPT author, Claude Opus or GPT Sol for a Gemini author. If no
+   route runs the pick, use the other.
+
+Pick at random with the shell (`echo $((RANDOM % <n>))`), not by choice;
+a model left to choose takes the first entry. Keep the pick for the whole
+loop.
 
 Do not hardcode an ID. Do not substitute a model the user named or an
 eligible config entry; if no route runs it, report the blocker. If no route
