@@ -36,7 +36,7 @@ Pick the reviewer in this order:
    for a GPT author, Claude Opus or GPT Sol for a Gemini author. If no
    route runs the pick, use the other.
 
-Pick at random with the shell (`echo $((RANDOM % <n>))`), not by choice;
+Pick at random with `bash -c 'echo $((RANDOM % <n>))'`, not by choice;
 a model left to choose takes the first entry. Keep the pick for the whole
 loop.
 
