@@ -31,10 +31,11 @@ secrets:
 
 # Optional draft: install security-review separately before enabling auto mode.
 # These are skill settings, not API/harness options or proof of Blue access.
+# The Chemist4U Claude account has CVP Defense Access, so Mythos is available.
 # security_review:
 #   mode: auto # manual (default) | auto for changed trust boundaries/findings
-#   access_program: daybreak_blue # standard (default) | daybreak_blue
-#   require_blue: false # true requires verified Blue access
-#   provider: <route exposed by your harness>
-#   model: <verified Blue-eligible model; not necessarily the latest>
+#   access_program: cvp_defense # standard (default) | daybreak_blue | cvp_defense
+#   require_blue: false # true requires verified Blue access; never met by CVP
+#   provider: Claude
+#   model: Claude Mythos
 #   effort: high
