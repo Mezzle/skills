@@ -16,6 +16,9 @@ reviewer:
   - provider: Codex
     model: GPT Sol
     effort: high
+  - provider: Codex
+    model: GPT Astra
+    effort: high
   - provider: Antigravity # Google One plan
     model: Gemini Neon
     effort: high # Antigravity calls this `thought_level`

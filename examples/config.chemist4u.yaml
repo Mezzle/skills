@@ -10,21 +10,28 @@ review_bots:
 
 # provider: the route, as the harness names it (T3 Code: orchestrator_capabilities).
 # model: a family means the latest in it; an exact ID pins it.
+# A list means one is picked at random per loop.
 reviewer:
-  provider: Copilot
-  model: GPT Sol
-  effort: high
+  - provider: Codex
+    model: GPT Sol
+    effort: high
+  - provider: Codex
+    model: GPT Astra
+    effort: high
+  - provider: Antigravity
+    model: Gemini Neon
+    effort: high # Antigravity calls this `thought_level`
 
 council:
   - provider: Claude
     model: Claude Opus
     effort: high
-  - provider: Copilot
+  - provider: Codex
     model: GPT Sol
     effort: high
-  - provider: Copilot
-    model: Gemini Argon
-    effort: high
+  - provider: Antigravity
+    model: Gemini Neon
+    effort: high # Antigravity calls this `thought_level`
 
 secrets:
   manager: bitwarden # work secrets

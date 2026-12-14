@@ -31,10 +31,12 @@ Pick the reviewer in this order:
    An exact ID pins it. Skip it if it shares the author's family. If
    `reviewer` is a list, drop entries that share the author's family and
    pick one of the rest at random.
-3. The latest model from one of the other two families, picked at random:
-   GPT Sol or Gemini Neon for a Claude author, Claude Opus or Gemini Neon
-   for a GPT author, Claude Opus or GPT Sol for a Gemini author. If no
-   route runs the pick, use the other.
+3. A random pick from this pool, after dropping the author's family:
+   Claude Opus, Claude Fable, Claude Mythos, GPT Astra, GPT Sol, Gemini
+   Neon. Each line means its latest model. Claude Fable requires 30-day
+   data retention: get explicit consent before sending it code, or drop
+   it. Claude Mythos needs an account with CVP Defense Access. If no route
+   runs the pick, draw again from the rest.
 
 Pick at random with `bash -c 'echo $((RANDOM % <n>))'`, not by choice;
 a model left to choose takes the first entry. Keep the pick for the whole
