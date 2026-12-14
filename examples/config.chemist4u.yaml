@@ -15,7 +15,7 @@ reviewer:
   - provider: Copilot
     model: GPT Sol
     effort: high
-  - provider: Copilot
+  - provider: Codex
     model: GPT Astra
     effort: high
 
