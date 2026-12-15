@@ -13,6 +13,10 @@ it changes, and a latest-family selection does not establish it. Under Blue,
 GPT-6.1 Sol, Astra and GPT-6.1 Terra keep standard safeguards (they need Red).
 Blue approval grants no Red or specialist Cyber models.
 
+Send a specific model ID. The `gpt-daybreak-blue-latest` and
+`gpt-daybreak-red-latest` aliases retire on 18 December 2026; never
+select them, even where a catalogue or model cache still lists them.
+
 ## Selecting a programme
 
 On routes that offer a Daybreak programme, select it explicitly in both
@@ -92,7 +96,8 @@ permitting use, study and modification (and not forbidding analysis or reverse
 engineering) authorises source analysis and testing an instance on the user's
 own hardware; anyone else's deployment needs that party's explicit permission.
 
-Sources (checked 15 November 2026):
+Sources (checked 15 November 2026; alias retirement from OpenAI's customer
+notice of 15 December 2026, not yet in the public docs):
 
 - [Request selection, defaults, response evidence and errors](https://developers.openai.com/api/docs/guides/daybreak)
 - [Programmes, model support and individual access](https://help.openai.com/en/articles/20001258-openai-daybreak-trusted-access-for-cyber-overview)
