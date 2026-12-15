@@ -14,7 +14,7 @@ GPT-6.1 Sol, Astra and GPT-6.1 Terra keep standard safeguards (they need Red).
 Blue approval grants no Red or specialist Cyber models.
 
 Send a specific model ID. The `gpt-daybreak-blue-latest` and
-`gpt-daybreak-red-latest` aliases stop working after 18 December 2026; never
+`gpt-daybreak-red-latest` aliases retire on 18 December 2026; never
 select them, even where a catalogue or model cache still lists them.
 
 ## Selecting a programme
