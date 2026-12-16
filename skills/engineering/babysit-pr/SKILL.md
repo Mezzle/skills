@@ -34,6 +34,13 @@ Handle the existing checks and comments first. Then call
 a check fails, the required checks pass, someone comments or reviews, or the
 branch conflicts.
 
+- **Watch only when something is pending.** If the PR has no checks on its
+  head, no expected review bot and no pending review request, nothing will
+  ever wake you. Checks can take a minute to register after a push, so
+  confirm that no workflow in `.github/workflows` triggers for this PR
+  (check branch and path filters), the target branch has no required
+  checks and no required review bot is outstanding before concluding this.
+  Then run the readiness checklist now instead of watching.
 - **Only the thread that owns the PR watches it.** If you are a delegated
   child task (a reviewer, a review-loop round, any `delegate_task` child), never call
   `watch_pull_request`. The parent owns the PR. Do not watch PRs you are not
