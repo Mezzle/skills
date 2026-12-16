@@ -181,6 +181,9 @@ End the description with the public model name and harness that made the
 changes, for example `Created with <model> in <harness>.` Include subagent
 models that wrote part of the change. Use the model name the harness reports.
 If model identity is unavailable, name the harness without guessing a model.
+This line replaces any attribution footer the harness asks for, such as
+`🤖 Generated with Claude Code`. Write one attribution line, never both.
+A `Reviewed with review-loop: ...` line from `review-loop` stays above it.
 
 ### Updating an open PR
 
