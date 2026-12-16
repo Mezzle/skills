@@ -28,20 +28,15 @@ cannot prevent automatic merging, report the blocker before proceeding.
 
 ## Stop at the gate
 
-Use full-send's merge gate as the readiness check. Replace its merge and
-final report steps with a handoff. Apply full-send's review coverage rules
-before each push and again at handoff. Proof and approval must cover the
-final diff, including any material conflict resolutions, CI or bot fixes.
+Replace full-send's merge and final report steps with a handoff. Apply
+full-send's review coverage rules before each push and again at handoff.
+Proof and approval must cover the final diff, including any material
+conflict resolutions, CI or bot fixes.
 
-Fetch the target branch and check the live PR's head, base, checks, reviews,
-and mergeability. Confirm it is open, not a draft, and not set to merge
-without the user. If someone else merged it, report that instead.
-
-- **Ready to merge:** the merge gate passes. Leave the PR open and unmerged.
-- **Waiting for required approval:** only human approval remains. Confirm
-  that this is the actual blocker.
-- **Blocked:** explain what prevents readiness, what you tried, and what is
-  needed. Follow full-send's rules for asking the user.
+Run the [PR readiness checklist](../babysit-pr/references/readiness.md)
+at handoff. Confirm automatic merging is still disabled and the PR is
+outside the merge queue. Even when ready, leave it open and unmerged.
+Follow full-send's rules for asking the user when blocked.
 
 In T3 Code, call `unwatch_pull_request` before the handoff or a question.
 Report the PR link, final head, verdict, proof, reviewer outcome, and remaining

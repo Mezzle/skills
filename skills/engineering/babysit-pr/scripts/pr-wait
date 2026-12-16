@@ -12,7 +12,8 @@ Progress and errors that do not end the run go to stderr.
   green       required checks passed on the current head (every CI check when
               the base branch requires none)
   ready       green, every waited-for review bot reviewed the current head, and
-              no review thread is unresolved (default)
+              no unresolved threads or known review blockers (default).
+              Run the readiness checklist before handoff or merge.
   any-change  stop after the first poll that prints an event
 
 --bot
@@ -27,7 +28,7 @@ Exit codes
   0  the --until condition is met, or the PR merged
   1  the condition cannot be met without action: a required check failed, the
      branch conflicts with its base, the PR closed, `ready` is blocked by
-     unresolved threads or a BEHIND branch, or GitHub stayed unreachable
+     threads, reviews or a BEHIND branch, or GitHub stayed unreachable
   2  bad arguments, unknown PR, or another pr-wait already watches this PR
 
 Events
@@ -95,6 +96,11 @@ query($owner: String!, $name: String!, $number: Int!) {
   repository(owner: $owner, name: $name) {
     pullRequest(number: $number) {
       url state headRefOid baseRefName mergeStateStatus
+      reviewDecision
+      latestOpinionatedReviews(first: 100) {
+        pageInfo { hasNextPage }
+        nodes { state author { login __typename } }
+      }
       author { login }
       baseRef { target { oid } }
       reviewRequests(first: 50) {
@@ -551,10 +557,22 @@ class Watcher:
             if green and not not_done:
                 if unresolved:
                     self.finish(1, [f"blocked by {len(unresolved)} unresolved threads on {short}: {' '.join(unresolved)}"])
+                opinions = pr["latestOpinionatedReviews"]
+                requests = []
+                for review in opinions["nodes"]:
+                    login, is_bot = who(review)
+                    if not is_bot and review["state"] == "CHANGES_REQUESTED":
+                        requests.append(login)
+                if requests:
+                    self.finish(1, [f"changes requested on PR by {', '.join(requests)}"])
+                if opinions["pageInfo"]["hasNextPage"]:
+                    self.finish(1, ["incomplete reviewer list: check remaining reviews manually"])
+                if pr["reviewDecision"] in ("CHANGES_REQUESTED", "REVIEW_REQUIRED"):
+                    self.finish(1, [f"review decision on {short}: {pr['reviewDecision']}"])
                 if merge_state == "BEHIND":
                     self.finish(1, [behind_line])
                 self.reported.add(checks_key)
-                self.finish(0, [f"ready on {short}: {summary}{self.behind(base, base_oid, head)}"])
+                self.finish(0, [f"watcher conditions met on {short}, run the readiness checklist: {summary}{self.behind(base, base_oid, head)}"])
         if all_done and (stable or self.baseline):
             self.emit(checks_key, f"checks finished on {short}: {summary}")
         if self.until == "any-change" and self.events:
