@@ -29,8 +29,9 @@ gh pr edit "$pr" --repo "$repo" --body-file evidence.md \
 
 Use the same flags with `gh pr create` (plus its usual PR options) or
 `gh pr comment "$pr"`. Keep the rest of an existing PR body when editing.
-`gh` rewrites the local image links and keeps their alt text. Open the
-published PR or comment to verify both images render inline.
+`gh` rewrites the local image links and keeps their alt text. Open each
+uploaded image and check it shows what its alt text claims; a status
+code or a rendered `<img>` tag can still be a blank or wrong capture.
 
 If native attachments are unsupported, use the prerelease fallback
 below and replace the local paths with asset URLs before posting. If
