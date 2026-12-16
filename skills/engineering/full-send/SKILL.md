@@ -47,15 +47,16 @@ one appears.
    that could. If you are on the default branch, create a branch first.
    Any credential the work or its proof needs goes through the `secrets`
    skill.
-2. **Prove it.** Get proof for every change you made. See "Proof".
-3. **Get feedback.** Use the `review-loop` skill to verify changes, including
-   its optional security pass when enabled. Carry its findings and access
-   limitations into proof and readiness; reuse that pass rather than starting
-   a second security loop.
-4. **File the PR** with the `file-pr` skill. Rebase onto the latest default
-   branch first. Put your proof in the description's Evidence section.
+2. **Rebase and prove it.** Fetch and rebase onto the latest default branch
+   (an existing PR's target if different). Resolve conflicts locally. Prove
+   the resulting change. See "Proof".
+3. **Review before pushing.** Run `review-loop` on the rebased diff, including
+   its security pass when enabled. Carry findings and access limitations
+   into proof and readiness. Reuse that pass for filing.
+4. **File the PR** with `file-pr`. Check review coverage before the first
+   push or publication. Put proof and the reviewed revision in Evidence.
 5. **Babysit the PR** with the `babysit-pr` skill. Fix real findings and CI
-   failures. Get proof for each fix before you push it.
+   failures. Prove each fix and check review coverage before every push.
 6. **Merge** when the merge gate passes.
 7. **Report** in your final message: the PR link, the ticket if there is one,
    the merge commit, your proof, and each decision you made for the user.
@@ -65,6 +66,19 @@ pending, the work stops, because nobody will prompt you again. Wait with the
 watcher from `babysit-pr`, so something wakes you when the PR changes. In T3
 Code that is `watch_pull_request`. If you stop before the merge, call
 `unwatch_pull_request` first.
+
+## Review coverage
+
+Before publishing, updating or merging, compare the current change with
+the revision recorded by `review-loop`. Apply its re-review rules to later
+rebases, conflict resolutions, CI fixes and bot or human feedback. Prove
+material changes and get the affected behaviour reviewed before pushing.
+Refresh the PR's Evidence and verdict with `file-pr`.
+
+Keep the same review budget. If review is incomplete or cross-family
+coverage is missing, report it and get explicit confirmation before pushing
+or filing. Full send grants no such confirmation. Permission to publish
+does not establish approval or readiness.
 
 ## Proof
 

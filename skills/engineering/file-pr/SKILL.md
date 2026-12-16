@@ -160,7 +160,7 @@ untried check is still to do, not an entry here.
 If a security review ran, include its scope/head, material finding dispositions,
 patch-validation evidence and limitations here. Give the review's recorded
 access label and the model that actually ran.
-Reuse the review result rather than launching another pass to file the PR.
+Reuse security evidence that still covers the current behaviour.
 
 ### Merge Danger
 
@@ -183,12 +183,19 @@ models that wrote part of the change. Use the model name the harness reports.
 If model identity is unavailable, name the harness without guessing a model.
 This line replaces any attribution footer the harness asks for, such as
 `🤖 Generated with Claude Code`. Write one attribution line, never both.
-A `Reviewed with review-loop: ...` line from `review-loop` stays above it.
+If `review-loop` ran, put its `Reviewed with review-loop: ...` line above
+the attribution. Before claiming approval on a new or existing PR, verify
+the proposed or live diff against the reviewed revision using `review-loop`
+step 4. Cite the reviewed revision in Evidence and explain any equivalence
+to a different head. Never copy an old approved verdict without that check.
+If coverage has lapsed, remove the stale claim and obtain the required
+re-review before pushing. For a user-confirmed incomplete publication,
+use the actual incomplete or missing-coverage verdict from step 5.
 
 ### Updating an open PR
 
 When a later push changes behaviour or the diff's shape (a review fix, a
-rebase, a takeover), prove the change again and edit the body with
+rebase, a takeover), refresh the proof and verdict and edit the body with
 `gh pr edit <pr> --body-file <file>` so Summary and Evidence describe the
 current head. Keep the other sections.
 
