@@ -70,7 +70,8 @@ def static_checks(root):
     for path in root.rglob('*.md'):
         if any(part in {'.git', 'node_modules', '.eval-results', '.venv'} for part in path.parts):
             continue
-        for target in re.findall(r'\]\(([^)\s]+)\)', path.read_text()):
+        prose = re.sub(r'^```.*?^```', '', path.read_text(), flags=re.M | re.S)
+        for target in re.findall(r'\]\(([^)\s]+)\)', prose):
             parsed = urllib.parse.urlsplit(target.strip('<>'))
             if parsed.scheme or not parsed.path or parsed.path.startswith('/'):
                 continue

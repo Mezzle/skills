@@ -140,6 +140,11 @@ class StaticTests(unittest.TestCase):
             file.write('\n[missing](missing.md)\n')
         self.assertTrue(runner.static_checks(self.root))
 
+    def test_ignores_links_in_code_fences(self):
+        with (self.root / 'README.md').open('a') as file:
+            file.write('\n```markdown\n![example](./missing.png)\n```\n')
+        self.assertEqual([], runner.static_checks(self.root))
+
     def test_invalid_frontmatter(self):
         path = self.root / runner.SKILL / 'SKILL.md'
         path.write_text(path.read_text().replace('name: security-review', 'name: wrong'))

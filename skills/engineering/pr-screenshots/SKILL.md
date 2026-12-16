@@ -5,10 +5,42 @@ description: Host screenshots or recordings so they render in a PR description o
 
 # PR Screenshots
 
-GitHub has no API for the drag-and-drop attachments in its web editor, so
-upload images as assets on a prerelease and embed them by URL.
+## Prefer inline attachments on GitHub.com
 
-## Where
+Use `gh` 2.99.0 or newer when the command's `--help` lists `--attach`
+and the authenticated account has push access to the PR's repository.
+Before uploading, check every capture for secrets and private details;
+crop or redact them. Match the before and after views and write alt text
+that states what each capture proves.
+
+In the Markdown body, reference the local files in before/after order:
+
+```markdown
+![Before: Save button clipped at 375 px](./before.png)
+![After: Save button fully visible at 375 px](./after.png)
+```
+
+Pass the same paths to the command that writes the body:
+
+```sh
+gh pr edit "$pr" --repo "$repo" --body-file evidence.md \
+  --attach ./before.png --attach ./after.png
+```
+
+Use the same flags with `gh pr create` (plus its usual PR options) or
+`gh pr comment "$pr"`. Keep the rest of an existing PR body when editing.
+`gh` rewrites the local image links and keeps their alt text. Open the
+published PR or comment to verify both images render inline.
+
+If native attachments are unsupported, use the prerelease fallback
+below and replace the local paths with asset URLs before posting. If
+a write fails, check whether GitHub accepted it before retrying; don't
+retry a permission denial via the fallback. Leave existing releases and
+asset links intact.
+
+## Prerelease fallback
+
+### Where
 
 Use the repo the branch is pushed to. When that is a shared upstream rather
 than your fork, ask before creating a release there.
@@ -16,7 +48,7 @@ than your fork, ask before creating a release there.
 Use one prerelease per branch, tagged `evidence-<branch>` with each `/` in the
 branch name replaced by `-`.
 
-## Upload
+### Upload
 
 Before uploading, look at every image for secrets and private details: tokens,
 emails, customer data, internal URLs. Crop or redact them out first.
@@ -44,7 +76,7 @@ gh release upload evidence-<branch> --repo <owner>/<repo> \
 
 Check each upload returned without error before embedding it.
 
-## Embed
+### Embed
 
 ```html
 <img width="520" alt="Before: Save button cut off at 375px" src="https://github.com/<owner>/<repo>/releases/download/evidence-<branch>/settings-375px-1d6ed9f.png" />
