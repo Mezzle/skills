@@ -45,7 +45,7 @@ Adapted from Theo Browne's [tstack](https://github.com/t3dotgg/tstack) (MIT, see
 - [leaving-pr-comments](skills/engineering/leaving-pr-comments/SKILL.md) — format comments an agent posts on your behalf.
 - [modernize](skills/engineering/modernize/SKILL.md) — rebase an old PR and decide whether it should still exist.
 - [portable-instructions](skills/engineering/portable-instructions/SKILL.md) — keep `AGENTS.md` and skills portable across agents from any lab, with Claude-only lines fenced off.
-- [pr-screenshots](skills/engineering/pr-screenshots/SKILL.md) — host screenshots on a prerelease so they render in PR descriptions and comments.
+- [pr-screenshots](skills/engineering/pr-screenshots/SKILL.md) — attach screenshots inline with `gh --attach`, falling back to a prerelease, so they render in PR descriptions and comments.
 - [review-loop](skills/engineering/review-loop/SKILL.md) — have a model from another family review a change for bugs, spec and standards in a loop until both agree. The spec and standards axes are adapted from Matt Pocock's [`code-review`](https://github.com/mattpocock/skills) skill (MIT, see [NOTICE](NOTICE)).
 - [secrets](skills/engineering/secrets/SKILL.md) — read credentials from 1Password or Bitwarden at runtime without leaking them.
 - [takeover](skills/engineering/takeover/SKILL.md) — finish someone else's PR, branch or agent thread, keeping their credit.
