@@ -29,8 +29,9 @@ cannot prevent automatic merging, report the blocker before proceeding.
 ## Stop at the gate
 
 Use full-send's merge gate as the readiness check. Replace its merge and
-final report steps with a handoff. Proof and review must cover the final diff;
-recheck behaviour changes and meaningful conflict fixes before handoff.
+final report steps with a handoff. Apply full-send's review coverage rules
+before each push and again at handoff. Proof and approval must cover the
+final diff, including any material conflict resolutions, CI or bot fixes.
 
 Fetch the target branch and check the live PR's head, base, checks, reviews,
 and mergeability. Confirm it is open, not a draft, and not set to merge

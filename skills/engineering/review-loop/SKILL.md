@@ -54,8 +54,8 @@ It is not a blocker and not approval. A same-family fallback does not count.
 - Extend to 5 only for security, permissions, auth, data loss, or
   state/concurrency, while a blocker or should stays open with evidence. Or when
   the user asks.
-- Stop early if a round returns only nits. Declined nits and comment,
-  doc, or format-only fixes need no new round.
+- Stop early if a round returns only nits. Recheck any fix that changes
+  behaviour, even if the finding was a nit.
 - One general reviewer only. An enabled security pass below may use its
   configured route sequentially. All review passes share this round budget;
   reviewers must not start subagents or reviewers. The tie-break in step 5
@@ -71,13 +71,18 @@ Otherwise stop and ask.
 Find the base after `git fetch origin`:
 
 - PR: `gh pr view <n> --json baseRefName,headRefOid`. Check out the branch
-  only if clean. Confirm `HEAD` is the PR head, or ahead only by this
-  change. Base: `git merge-base HEAD origin/<baseRefName>`.
+  only if clean. Confirm `HEAD` is the live PR head or includes only this
+  task's changes on top of it. For a local rebase, verify the live head
+  matches the recorded pre-rebase PR head and compare the old and new
+  patch series. Account for every difference before proceeding.
+  Base: `git merge-base HEAD origin/<baseRefName>`.
 - Local: `git merge-base HEAD origin/<default-branch>`. No remote: a base
   the user names, or `HEAD` for uncommitted changes only.
 
 The change is base to working tree in those paths, with untracked files.
-Use one diff command all rounds. State intent and out-of-scope in 1-2
+Keep the same diff format and paths across rounds. After a rebase,
+recompute the merge base and update both `Base:` and `git diff <base>`
+in the brief. State intent and out-of-scope in 1-2
 sentences. Run covering checks. Do not send code this change breaks. Note
 missing or pre-failing checks in the brief.
 
@@ -206,11 +211,29 @@ review grew the diff, cut first. Do not agree just to end the loop.
 
 ## 4. Next round
 
-Start one only if budget remains and a blocker or should is open, behaviour code
-changed, or approval does not cover the current behaviour diff. Use a fresh
+Record the reviewed base and head SHAs with each verdict in the ledger.
+For uncommitted work, retain the exact scoped diff including untracked
+content. Record the resulting commit as reviewed only after matching it
+to that snapshot.
+
+Before reusing approval, compare the candidate diff against its own base
+with the reviewed diff against its recorded base. Check relevant upstream
+changes too. For an equivalent rebase or purely mechanical edits such as
+formatting, record why behaviour is unchanged and reuse approval. Declined
+nits and non-functional comment or doc edits need no new round.
+
+If behaviour changed or equivalence is unclear, rerun covering checks and
+require another round on the affected code and open findings. This applies
+after publication too. Keep the reviewer, ledger and remaining budget.
+Recheck affected security findings when enabled. A blocker fix still needs
+a full round.
+
+Start a round only if budget remains and a blocker or should is open or
+approval does not cover the current behaviour. Use a fresh
 `delegate_task` in T3, or follow up the saved native ID. Send the round 1 brief,
-the ledger (`fixed:` / `disagree:` / `declined:` + evidence), the same base
-diff, and the change since last round. Tell the reviewer: open ids and changed
+the ledger (`fixed:` / `disagree:` / `declined:` + evidence), the current
+base-to-head diff including local edits, and the change since last round.
+Identify any new base. Tell the reviewer: open ids and changed
 code only, or a full review after a blocker fix. Mark each old id `resolved` or `still open: <reason>`.
 
 ## 5. Stop and ship
@@ -253,7 +276,7 @@ report it, and push or file a PR only if the user confirms after seeing
 that, even when a calling workflow asked for the push. If you push to a
 PR, add above the model blurb:
 
-`Reviewed with review-loop: <N> rounds with <model> (<family>; author <family>). Verdict: approved`.
+`Reviewed with review-loop: <N> rounds with <model> (<family>; author <family>). Verdict: approved (<reviewed base>..<reviewed head>)`.
 
 Add `on <effort>` only if verified. For a confirmed incomplete push,
 write `Verdict: incomplete (<reason, e.g. refused under cyber_policy>)`
