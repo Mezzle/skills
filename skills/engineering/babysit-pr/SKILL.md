@@ -155,8 +155,9 @@ Stay quiet while nothing changes. After either watcher signals completion,
 run the [PR readiness checklist](references/readiness.md). Exit 0 alone
 never establishes readiness. Address blockers and resume watching while
 checks or reviews are pending. If only required approval remains, wait for
-a review event or hand off with that verdict. Do not repeatedly restart
-`pr-wait` against an unchanged blocker.
+a review event with `watch_pull_request` or `pr-wait --until any-change`,
+or hand off with that verdict. Do not repeatedly restart
+`pr-wait --until ready` against an unchanged blocker.
 
 Report the verdict. Merge only when explicitly authorised and the checklist
 still passes immediately before merging.
