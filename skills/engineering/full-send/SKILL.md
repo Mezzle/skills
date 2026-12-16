@@ -68,6 +68,10 @@ watcher from `babysit-pr`, so something wakes you when the PR changes. In T3
 Code that is `watch_pull_request`. If you stop before the merge, call
 `unwatch_pull_request` first.
 
+If nothing is pending (no checks on the head, no expected review bot, no
+pending review request), no watcher will ever fire. Do not wait: run the
+merge gate straight away.
+
 ## Review coverage
 
 Before publishing, updating or merging, compare the current change with

@@ -14,7 +14,9 @@ pass.
   not count as approval.
 - Required checks are green on the current head. Every required review bot
   has finished on that head. Each finding is fixed or dismissed with a
-  written reason. No review thread remains unresolved.
+  written reason. No review thread remains unresolved. A repo with no
+  checks and no review bots passes this item once you have confirmed that
+  none are configured; their absence is known evidence, not unknown.
 - No human still requests changes. Check each reviewer's standing decision,
   including requests from before the latest push. Green CI, resolved threads
   and another reviewer's approval cannot clear a request.
