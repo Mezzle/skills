@@ -196,8 +196,8 @@ use the actual incomplete or missing-coverage verdict from step 5.
 
 When a later push changes behaviour or the diff's shape (a review fix, a
 rebase, a takeover), refresh the proof and verdict and edit the body with
-`gh pr edit <pr> --body-file <file>` so Summary and Evidence describe the
-current head. Keep the other sections.
+`gh pr edit <pr> --body-file <file>` so Summary, Evidence and any review
+verdict describe the current head. Keep the other sections.
 
 ## Opening the PR
 

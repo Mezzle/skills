@@ -47,8 +47,9 @@ one appears.
    that could. If you are on the default branch, create a branch first.
    Any credential the work or its proof needs goes through the `secrets`
    skill.
-2. **Rebase and prove it.** Fetch and rebase onto the latest default branch
-   (an existing PR's target if different). Resolve conflicts locally. Prove
+2. **Rebase and prove it.** Fetch and record any existing PR's live head
+   before rebasing onto its latest target branch. For a new PR, fetch and
+   rebase onto the latest default branch. Resolve conflicts locally. Prove
    the resulting change. See "Proof".
 3. **Review before pushing.** Run `review-loop` on the rebased diff, including
    its security pass when enabled. Carry findings and access limitations

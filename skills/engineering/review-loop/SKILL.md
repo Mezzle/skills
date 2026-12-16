@@ -71,13 +71,18 @@ Otherwise stop and ask.
 Find the base after `git fetch origin`:
 
 - PR: `gh pr view <n> --json baseRefName,headRefOid`. Check out the branch
-  only if clean. Confirm `HEAD` is the PR head, or ahead only by this
-  change. Base: `git merge-base HEAD origin/<baseRefName>`.
+  only if clean. Confirm `HEAD` is the live PR head or includes only this
+  task's changes on top of it. For a local rebase, verify the live head
+  matches the recorded pre-rebase PR head and compare the old and new
+  patch series. Account for every difference before proceeding.
+  Base: `git merge-base HEAD origin/<baseRefName>`.
 - Local: `git merge-base HEAD origin/<default-branch>`. No remote: a base
   the user names, or `HEAD` for uncommitted changes only.
 
 The change is base to working tree in those paths, with untracked files.
-Use one diff command all rounds. State intent and out-of-scope in 1-2
+Keep the same diff format and paths across rounds. After a rebase,
+recompute the merge base and update both `Base:` and `git diff <base>`
+in the brief. State intent and out-of-scope in 1-2
 sentences. Run covering checks. Do not send code this change breaks. Note
 missing or pre-failing checks in the brief.
 
