@@ -100,24 +100,14 @@ Ask the user.
 
 ## Merge gate
 
-Full confidence means all of these are true on the latest commit:
-
-- Your proof covers every change in the diff.
-- Required checks are green.
-- Review bots have finished, and each finding is fixed or dismissed with a
-  written reason.
-- No human review still requests changes.
-- Any requested or automatically triggered security review covers the current
-  behaviour, has no open material findings and is complete under its access
-  requirements.
-- The branch is up to date with the default branch, and GitHub reports it as
-  mergeable.
+Run the [PR readiness checklist](../babysit-pr/references/readiness.md)
+immediately before merging. Only **Ready to merge** passes the gate.
 
 Merge with the method the repo uses. Check the allowed methods and recent merged
 PRs. If the repo uses a merge queue or auto-merge, stay until GitHub reports the
 PR as merged. Merge through branch protection as configured. Never use `--admin`
-or other bypasses. You can ignore automated reviews that request "needs human
-review" if you have high confidence in your changes.
+or other bypasses. You may disregard an advisory bot's request for human
+review when confident. All checklist items still apply.
 
 ## Asking the user
 

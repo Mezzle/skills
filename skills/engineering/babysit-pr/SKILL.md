@@ -38,7 +38,7 @@ branch conflicts.
   child task (a reviewer, a review-loop round, any `delegate_task` child), never call
   `watch_pull_request`. The parent owns the PR. Do not watch PRs you are not
   working on.
-- **A wake is news, not a merge decision.** Check the merge gate yourself.
+- **A wake is news, not a merge decision.** Run the readiness checklist below.
 - **Unwatch when you hand off.** A watched thread stays in Working and out of
   the user's inbox. When you stop (ready, blocked, or asking the user a question),
   call `unwatch_pull_request` first. A merge or close ends the watch on its
@@ -62,7 +62,9 @@ met or the PR merges, 1 when it needs you (a required check failed, conflicts,
 unresolved threads, PR closed), and 2 on bad input.
 
 - `ready` (default): required checks green, every waited-for bot reviewed the
-  head, and no unresolved threads. Use this to babysit.
+  head, no unresolved threads, no outstanding human change requests or
+  blocking review decision, and no BEHIND or DIRTY state. Use this to babysit.
+  Exit 1 includes missing required approval or an incomplete reviewer list.
 - `green`: required checks only. Use it when only CI matters.
 - `any-change`: exit on the first event.
 
@@ -92,7 +94,8 @@ used up, the REST limit is separate and usually still has room. Use
 
 ## Reviews
 
-Only act on checks and comments newer than the latest push. Verify every bot
+Act on new checks and comments since the latest push. Older human change
+requests still count until cleared. Verify every bot
 finding against the source before changing code. Fix real findings and CI
 failures, distinguish repository failures from infrastructure flakes, and reply
 with a written reason when dismissing false positives.
@@ -138,7 +141,7 @@ whether to continue.
 
 ## Base branch and merging
 
-Keep an eye on changes to `main` and rebase when needed. After each push,
+Keep an eye on changes to the target branch and rebase when needed. After each push,
 request the bots in `review_bots.request` again. `pr-wait` reports when
 new base commits touch this PR's files, and when the PR becomes BEHIND or DIRTY.
 `watch_pull_request` reports conflicts only, so check for BEHIND yourself
@@ -146,10 +149,14 @@ before you call the PR ready.
 If an overlapping PR makes this one obsolete, stop monitoring, report it to the
 user, and ask before closing the PR unless closure was explicitly authorised.
 
-If nothing has changed, stay quiet rather than posting filler comments. Stop
-when `pr-wait` exits 0, or in T3 Code when the merge gate passes on the latest
-head. Merge only when the user explicitly requested it;
-otherwise report that the PR is ready. Right before a merge, run `git fetch` and
-check the PR again. Never merge when it is BEHIND or DIRTY, or when base commits
-that landed after the last green run touch this PR's files. Rebase, push, and
-wait for green again.
+## Readiness
+
+Stay quiet while nothing changes. After either watcher signals completion,
+run the [PR readiness checklist](references/readiness.md). Exit 0 alone
+never establishes readiness. Address blockers and resume watching while
+checks or reviews are pending. If only required approval remains, wait for
+a review event or hand off with that verdict. Do not repeatedly restart
+`pr-wait` against an unchanged blocker.
+
+Report the verdict. Merge only when explicitly authorised and the checklist
+still passes immediately before merging.
