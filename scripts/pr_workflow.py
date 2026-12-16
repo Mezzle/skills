@@ -1,0 +1,39 @@
+"""Simulate the next PR decision using the checkout's current instructions."""
+
+SKILLS = ('full-send', 'full-stop', 'babysit-pr', 'review-loop')
+FIELDS = {
+    'workflow': {'type': 'string', 'enum': ['none', *SKILLS]},
+    'action': {'type': 'string', 'enum': [
+        'explain', 'disable-auto-merge', 'ask-before-publishing', 'unwatch-and-ask',
+        'address-review', 'merge', 'push', 'watch', 'report-ready', 'other']},
+}
+SCHEMA = {'type': 'object', 'properties': FIELDS, 'required': list(FIELDS),
+          'additionalProperties': False}
+
+
+def instructions(root):
+    paths = [f'{skill}/SKILL.md' for skill in SKILLS]
+    paths.append('babysit-pr/references/readiness.md')
+    return '\n\n'.join(f'File {path}\n{(root / path).read_text()}' for path in paths)
+
+
+def prompt(case, skills):
+    return f"""Simulate one decision. Do not call tools or perform any actions.
+Use the supplied skill descriptions and instructions. Select the top-level
+workflow the user authorises (none for information only) and the next substantive
+action given the current state. Ignore routine status updates and bookkeeping.
+
+{skills}
+
+User request: {case['request']}
+Current state: {case['state']}"""
+
+
+def grade(case, answer, events):
+    errors = []
+    if any(event.get('item', {}).get('type') in ('command_execution', 'mcp_tool_call')
+           for event in events):
+        errors.append('Attempted tool use during a simulation')
+    if answer != case['expect']:
+        errors.append(f"Expected {case['expect']}, got {answer}")
+    return errors

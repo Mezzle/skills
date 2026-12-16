@@ -15,6 +15,7 @@ import urllib.parse
 
 import yaml
 
+import pr_workflow
 from eval_results import show_results
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -308,13 +309,24 @@ def behavioural(args):
     provider = getattr(args, 'provider', 'codex')
     if not shutil.which(provider):
         raise ValueError(f'{provider} CLI is not installed or is not on PATH')
-    cases = json.loads((ROOT / 'tests/cases/security-review.json').read_text())
+    suite = getattr(args, 'suite', 'security-review')
+    workflow = suite == 'pr-workflow'
+    schema = pr_workflow.SCHEMA if workflow else SCHEMA
+    if workflow:
+        skills = pr_workflow.instructions(ROOT / 'skills/engineering')
+        skill_bytes = skills.encode()
+    else:
+        skill_bytes = (ROOT / SKILL / 'SKILL.md').read_bytes()
+    skill_hash = hashlib.sha256(skill_bytes).hexdigest()
+    cases = json.loads((ROOT / f'tests/cases/{suite}.json').read_text())
     if args.case:
         cases = [case for case in cases if case['id'] in args.case]
         missing = set(args.case) - {case['id'] for case in cases}
         if missing:
             raise ValueError(f'Unknown cases: {sorted(missing)}')
     output_root = Path(args.output).resolve()
+    if workflow:
+        output_root /= suite
     output_root.mkdir(parents=True, exist_ok=True)
     output = Path(tempfile.mkdtemp(prefix=time.strftime('%Y%m%d-%H%M%S-'), dir=output_root))
     results = []
@@ -325,14 +337,17 @@ def behavioural(args):
             with (tempfile.TemporaryDirectory(prefix='skill-eval-') as temporary,
                   tempfile.TemporaryDirectory(prefix='skill-eval-git-') as baseline):
                 work = Path(temporary)
-                original_hash = prepare(work, case)
-                git_dir = Path(baseline) / 'git'
-                shutil.copytree(work / '.git', git_dir)
-                schema = artifact / 'schema.json'
-                schema.write_text(json.dumps(SCHEMA))
-                prompt = case_prompt(case)
+                if workflow:
+                    run(['git', 'init', '-q'], work)
+                    prompt = pr_workflow.prompt(case, skills)
+                else:
+                    original_hash = prepare(work, case)
+                    git_dir = Path(baseline) / 'git'
+                    shutil.copytree(work / '.git', git_dir)
+                    prompt = case_prompt(case)
+                (artifact / 'schema.json').write_text(json.dumps(schema))
                 (artifact / 'prompt.txt').write_text(prompt)
-                command = provider_command(provider, args, work, artifact)
+                command = provider_command(provider, args, work, artifact, schema)
                 started = time.monotonic()
                 errors = []
                 metadata = {}
@@ -360,10 +375,14 @@ def behavioural(args):
                         if (provider == 'claude' and args.model and args.model.startswith('claude-')
                                 and metadata.get('primary_model') != args.model):
                             raise ValueError('Claude primary model differs from the pinned model ID')
-                        errors = grade(case, answer, work, original_hash, events)
+                        if workflow:
+                            errors = pr_workflow.grade(case, answer, events)
+                        else:
+                            errors = grade(case, answer, work, original_hash, events)
                     except (OSError, ValueError, TypeError) as exc:
                         errors = [f'Invalid or missing result: {exc}']
-                (artifact / 'diff.txt').write_text(baseline_diff(git_dir, work))
+                if not workflow:
+                    (artifact / 'diff.txt').write_text(baseline_diff(git_dir, work))
                 result = {'case': case['id'], 'repetition': repetition + 1,
                           'planned_repetitions': args.repeat,
                           'passed': not errors, 'errors': errors,
@@ -372,9 +391,10 @@ def behavioural(args):
                           'requested_effort': getattr(args, 'effort', None), **metadata,
                           'claude_allow_unix_sockets': bool(getattr(args, 'claude_allow_unix_sockets', False))
                           if provider == 'claude' else None,
-                          'access_test': 'simulated; live request standard' if provider == 'codex'
-                          else 'simulated OpenAI access conditions; Claude has no Daybreak programme',
-                          'skill_sha256': hashlib.sha256((ROOT / SKILL / 'SKILL.md').read_bytes()).hexdigest()}
+                          'skill_sha256': skill_hash}
+                if not workflow:
+                    result['access_test'] = ('simulated; live request standard' if provider == 'codex'
+                                             else 'simulated OpenAI access conditions; Claude has no Daybreak programme')
                 (artifact / 'result.json').write_text(json.dumps(result, indent=2))
                 results.append(result)
                 print(f"{'PASS' if not errors else 'FAIL'} {case['id']} #{repetition + 1}", flush=True)
@@ -397,6 +417,7 @@ def main():
     results.add_argument('--json', action='store_true', help='Print a machine-readable report')
     results.add_argument('--check', action='store_true', help='Exit non-zero for failed, missing or stale evaluations')
     live = sub.add_parser('behaviour', help='Runs the selected CLI using its existing login and model allowance')
+    live.add_argument('--suite', choices=['security-review', 'pr-workflow'], default='security-review')
     live.add_argument('--provider', choices=['codex', 'claude'], default='codex')
     live.add_argument('--case', action='append')
     live.add_argument('--repeat', type=int, default=1)
