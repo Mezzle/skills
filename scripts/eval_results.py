@@ -3,6 +3,27 @@ import hashlib
 import json
 from pathlib import Path
 
+import pr_workflow
+
+BRIEF = 'skills/engineering/review-loop/references/round-1-brief.md'
+SECURITY = 'skills/in-progress/security-review/SKILL.md'
+# Suite name -> where its runs are saved under the output directory.
+SUITES = {'security-review': '.', 'pr-workflow': 'pr-workflow', 'review-loop': 'review-loop'}
+RECORD = 'docs/experiments/evals.md'
+RECORD_HEAD = ('# Eval runs\n\n'
+               'One row per saved live run, added by `./test results --record`. Raw artefacts stay\n'
+               'in the gitignored `.eval-results/` on the host that ran them. A fingerprint is the\n'
+               'first 12 characters of the SHA-256 of the instructions the suite fed the model.\n\n'
+               '| Date | Suite | Provider | Model | Effort | Fingerprint | Passed | Status |\n'
+               '| --- | --- | --- | --- | --- | --- | --- | --- |\n')
+
+
+def fingerprint(suite, repo):
+    """Hash of the instructions a suite feeds the model. Runners save it with each result."""
+    if suite == 'pr-workflow':
+        return hashlib.sha256(pr_workflow.instructions(repo / 'skills/engineering').encode()).hexdigest()
+    return hashlib.sha256((repo / (BRIEF if suite == 'review-loop' else SECURITY)).read_bytes()).hexdigest()
+
 
 def settings_key(result):
     return (result.get('provider', 'codex'), result.get('requested_model'),
@@ -21,6 +42,8 @@ def saved_results(root, expected_cases, current_skill_hash, provider=None, histo
                     or type(result.get('repetition')) is not int or result['repetition'] < 1):
                 raise ValueError('Malformed case result')
             if provider and result.get('provider', 'codex') != provider:
+                continue
+            if result.get('arm', 'current') != 'current':  # review-loop's baseline arm
                 continue
             records.append({'result': result, 'path': str(path.resolve()),
                             'run': path.parent.parent.name, 'order': path.stat().st_mtime_ns})
@@ -51,7 +74,7 @@ def saved_results(root, expected_cases, current_skill_hash, provider=None, histo
                           'planned_repetitions': planned, 'sources': [record['path'] for record in attempt],
                           'errors': [error for record in attempt for error in record['result'].get('errors', [])]})
         stale = key[4] != current_skill_hash
-        groups.append({'provider': name, 'model': key[1], 'effort': key[2],
+        groups.append({'provider': name, 'model': key[1], 'effort': key[2], 'latest_run': newest['run'],
                        'claude_allow_unix_sockets': key[3], 'skill_sha256': key[4], 'stale': stale,
                        'status': 'PASS' if not stale and all(case['status'] == 'PASS' for case in cases) else 'INCOMPLETE OR FAIL',
                        'cases': cases})
@@ -75,40 +98,78 @@ def saved_results(root, expected_cases, current_skill_hash, provider=None, histo
     return report
 
 
+def record_rows(suite, report):
+    """One Markdown row per provider group that has run at least one case."""
+    rows = []
+    for group in report['providers']:
+        total = sum(case['total'] for case in group['cases'])
+        if not total:
+            continue
+        run = group['latest_run']
+        date = f'{run[:4]}-{run[4:6]}-{run[6:8]}' if run[:8].isdigit() else run
+        passed = sum(case['passed'] for case in group['cases'])
+        rows.append(f"| {date} | {suite} | {group['provider']} | {group['model'] or 'default'} | "
+                    f"{group['effort'] or 'default'} | `{(group['skill_sha256'] or 'unknown')[:12]}` | "
+                    f"{passed}/{total} | {'STALE' if group['stale'] else group['status']} |")
+    return rows
+
+
+def record(repo, reports):
+    """Append rows not already in the committed record. Returns the rows added."""
+    path = repo / RECORD
+    text = path.read_text() if path.exists() else RECORD_HEAD
+    added = [row for suite, report in reports.items() for row in record_rows(suite, report) if row not in text]
+    if added:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text + '\n'.join(added) + '\n')
+    return added
+
+
 def show_results(args, repo):
-    expected = [case['id'] for case in json.loads((repo / 'tests/cases/security-review.json').read_text())]
-    skill_hash = hashlib.sha256((repo / 'skills/in-progress/security-review/SKILL.md').read_bytes()).hexdigest()
-    report = saved_results(args.output, expected, skill_hash, args.provider, args.history)
+    names = [args.suite] if getattr(args, 'suite', None) else list(SUITES)
+    reports = {}
+    for name in names:
+        expected = [case['id'] for case in json.loads((repo / f'tests/cases/{name}.json').read_text())]
+        reports[name] = saved_results(Path(args.output) / SUITES[name], expected, fingerprint(name, repo),
+                                      args.provider, args.history)
+    added = record(repo, reports) if getattr(args, 'record', False) else []
     if args.json:
-        print(json.dumps(report, indent=2))
+        print(json.dumps({'suites': reports}, indent=2))
     else:
         print('Saved evals: latest settings per provider, latest attempt per case')
-        for group in report['providers']:
-            print(f"\n{group['provider']} / {group['model'] or 'provider default'} / effort {group['effort'] or 'default'}")
-            if group['provider'] == 'claude':
-                print(f"  Unix-socket filtering: {'disabled by opt-in' if group['claude_allow_unix_sockets'] else 'enabled'}")
-            if group['stale']:
-                print('  STALE: skill changed since these evaluations')
-            for case in group['cases']:
-                print(f"  {case['status']:10} {case['case']:30} {case['passed']}/{case['total']}")
-                for error in case['errors']:
-                    print(f'    {error}')
-            print(f"  Overall: {group['status']}")
-        if report['council']:
-            print(f"\nCouncil: {report['council']['status']}")
-            for blocker in report['council']['blockers']:
-                print(f'  {blocker}')
-        for invalid in report['invalid_artifacts']:
-            print(f"\nInvalid artifact: {invalid['path']}: {invalid['error']}")
-        if args.history:
-            print('\nRun history:')
-            for record in report['history']:
-                print(f"  {record['run']} {record['provider']} {record['case']} #{record['repetition']} {'PASS' if record['passed'] else 'FAIL'}")
-        if not report['providers'] and not report['council']:
-            print(f'No saved evaluations found in {args.output}')
+        for name, report in reports.items():
+            print(f'\n== {name} ==')
+            for group in report['providers']:
+                print(f"{group['provider']} / {group['model'] or 'provider default'} / effort {group['effort'] or 'default'}")
+                if group['provider'] == 'claude':
+                    print(f"  Unix-socket filtering: {'disabled by opt-in' if group['claude_allow_unix_sockets'] else 'enabled'}")
+                if group['stale']:
+                    print('  STALE: instructions changed since these evaluations')
+                for case in group['cases']:
+                    print(f"  {case['status']:10} {case['case']:30} {case['passed']}/{case['total']}")
+                    for error in case['errors']:
+                        print(f'    {error}')
+                print(f"  Overall: {group['status']}")
+            if report['council']:
+                print(f"Council: {report['council']['status']}")
+                for blocker in report['council']['blockers']:
+                    print(f'  {blocker}')
+            for invalid in report['invalid_artifacts']:
+                print(f"Invalid artifact: {invalid['path']}: {invalid['error']}")
+            if args.history:
+                print('Run history:')
+                for item in report['history']:
+                    print(f"  {item['run']} {item['provider']} {item['case']} #{item['repetition']} {'PASS' if item['passed'] else 'FAIL'}")
+            if not report['providers'] and not report['council']:
+                print('No saved evaluations')
+        for row in added:
+            print(f'\nRecorded in {RECORD}: {row}')
         print(f'\nArtifacts: {Path(args.output).resolve()}')
-    exists = bool(report['providers'] or report['council'])
-    failures = (any(group['status'] != 'PASS' for group in report['providers'])
+
+    def failing(report):
+        return (not (report['providers'] or report['council'])
+                or any(group['status'] != 'PASS' for group in report['providers'])
                 or bool(report['council'] and report['council']['status'] != 'PASS')
                 or bool(report['invalid_artifacts']))
-    return int(not exists or (args.check and failures))
+    exists = any(report['providers'] or report['council'] for report in reports.values())
+    return int(not exists or (args.check and any(failing(report) for report in reports.values())))
