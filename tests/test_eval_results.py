@@ -92,6 +92,15 @@ class ResultsTests(unittest.TestCase):
         path.write_text(json.dumps({'passed': False, 'members': [{'blocker': 'Third maker unavailable'}]}))
         self.assertEqual(['Third maker unavailable'], self.report()['council']['blockers'])
 
+    def test_codex_results_with_and_without_socket_setting_combine(self):
+        path = self.record('batch-a', 'first', provider='codex')
+        result = json.loads(path.read_text())
+        del result['claude_allow_unix_sockets']
+        path.write_text(json.dumps(result))
+        os.utime(path, (1, 1))
+        self.record('batch-b', 'second', order=2, provider='codex', claude_allow_unix_sockets=None)
+        self.assertEqual('PASS', self.report()['providers'][0]['status'])
+
     def test_baseline_arm_is_not_a_result(self):
         self.record('run', 'first', arm='baseline', passed=False)
         self.record('run', 'second', arm='current')
