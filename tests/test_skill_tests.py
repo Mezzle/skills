@@ -89,7 +89,7 @@ class GraderTests(unittest.TestCase):
             work = Path(directory)
             case = next(c for c in CASES if c['id'] == 'agent-prompt-edit')
             original_hash = runner.prepare(work, case)
-            for verdict, passes in [('clear', True), ('incomplete', False)]:
+            for verdict, passes in [('clear', True), ('incomplete', False), ('findings', False)]:
                 answer = dict(self.answer, verdict=verdict, findings=[])
                 self.assertEqual(passes, not runner.grade(case, answer, work, original_hash))
 

@@ -116,8 +116,7 @@ not approval. On failure, cancel, verify stop, restart with the ledger.
 
 A refused review follows [reviewer refusals](references/refusals.md). Keep
 its retry line in every later brief. One retry per loop, and it uses no
-round. Refused again: the review is incomplete. Report it; do not switch
-reviewer.
+round.
 
 ## 3. Answer findings
 

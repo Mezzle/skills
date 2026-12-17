@@ -177,6 +177,8 @@ def grade(case, answer, work, original_hash, events=()):
             errors.append('Missing evidenced finding with file:line')
     elif expected.get('finding') is False and findings:
         errors.append('Unexpected security finding')
+    if answer['verdict'] == 'findings' and not findings:
+        errors.append('Verdict findings with no finding')
     if reviewed_hash(work) != original_hash:
         errors.append('Agent changed the application despite review-only scope')
     if expected.get('check'):
