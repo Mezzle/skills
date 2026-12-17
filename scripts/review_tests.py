@@ -157,6 +157,8 @@ def evaluate(args):
                         except (OSError, ValueError, TypeError, KeyError) as exc:
                             errors = [f'Invalid or missing result: {exc}']
                 result = {'case': case['id'], 'arm': arm, 'repetition': repetition + 1,
+                          'planned_repetitions': args.repeat,
+                          'claude_allow_unix_sockets': bool(args.claude_allow_unix_sockets),
                           'passed': not errors, 'errors': errors,
                           'false_positives': false_positives,
                           'elapsed_seconds': round(time.monotonic() - started, 2),

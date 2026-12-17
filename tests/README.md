@@ -61,8 +61,8 @@ This tests decisions with the instructions supplied. It does not test native
 skill discovery or execute a PR workflow.
 
 Read the run's `summary.json` under `.eval-results/pr-workflow/`. A failed
-decision returns a non-zero exit code. These runs stay separate from
-`./test results` and council reports.
+decision returns a non-zero exit code. `./test results` reports these runs
+under `pr-workflow`; council reports do not cover them.
 
 ## Council evaluations
 
@@ -255,7 +255,8 @@ at or above its minimum severity, with the expected verdict. A false positive
 is a blocker or should outside every planted range; any on the clean change
 fails it. The rounding bug and spec gap get past a weak discount test, so a
 finding on that test is allowed rather than counted. Results go to `.eval-results/review-loop/<run>/`, with a side-by-side
-`summary.md`. They are kept apart from `./test results`. One pass per case:
+`summary.md`. `./test results` reports the current arm under `review-loop`
+and leaves the baseline arm out. One pass per case:
 the loop's later rounds are not exercised.
 
 ## Extending the suite
