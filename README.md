@@ -17,8 +17,9 @@ git clone git@github.com:Mezzle/skills.git
 cp -r skills/skills/<bucket>/<skill-name> ~/.claude/skills/
 ```
 
-Some skills read a sibling's files (`full-send` reads `babysit-pr`, `council`
-reads `review-loop`), so copy the skills they name too.
+Install the set where you can. A skill that cannot work alone lists the
+skills it needs under `metadata.requires` in its frontmatter (`full-send`,
+`full-stop`, `council`), so a single-skill install or copy needs those too.
 
 For an editable local installation in both Codex and Claude Code:
 

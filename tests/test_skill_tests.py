@@ -163,6 +163,48 @@ class StaticTests(unittest.TestCase):
         path.write_text(path.read_text().replace('name: security-review', 'name: wrong'))
         self.assertTrue(runner.static_checks(self.root))
 
+    def edit_skill(self, name, old, new):
+        path = self.root / 'skills/engineering' / name / 'SKILL.md'
+        text = path.read_text()
+        self.assertIn(old, text)
+        path.write_text(text.replace(old, new))
+
+    def test_required_skill_must_exist(self):
+        shutil.rmtree(self.root / 'skills/engineering/review-loop')
+        errors = runner.static_checks(self.root)
+        self.assertIn('skills/engineering/council: requires unknown skill review-loop', errors)
+        self.assertIn('skills/engineering/full-send: requires unknown skill review-loop', errors)
+
+    def test_promoted_skill_cannot_require_a_draft(self):
+        self.edit_skill('council', 'requires: review-loop', 'requires: review-loop mini-council')
+        self.assertIn('skills/engineering/council: requires unpromoted skill mini-council',
+                      runner.static_checks(self.root))
+
+    def test_required_skill_must_be_named_in_the_body(self):
+        self.edit_skill('council', '`review-loop`', 'review-loop')
+        self.assertIn('skills/engineering/council: requires review-loop but the body never names it',
+                      runner.static_checks(self.root))
+
+    def test_frontmatter_mention_does_not_count_as_the_body(self):
+        self.edit_skill('council', '`review-loop`', 'review-loop')
+        self.edit_skill('council', "description: Trigger", "description: With `review-loop`. Trigger")
+        self.assertIn('skills/engineering/council: requires review-loop but the body never names it',
+                      runner.static_checks(self.root))
+
+    def test_link_to_undeclared_skill_fails(self):
+        self.edit_skill('council', '  requires: review-loop\n', '  requires: full-send\n')
+        self.assertTrue(any('missing from metadata.requires' in error
+                            for error in runner.static_checks(self.root)))
+
+    def test_link_through_a_bucket_fails(self):
+        self.edit_skill('council', '](../review-loop/', '](../../engineering/review-loop/')
+        self.assertTrue(any('flat install' in error for error in runner.static_checks(self.root)))
+
+    def test_requires_must_be_a_string(self):
+        self.edit_skill('council', 'requires: review-loop', 'requires: [review-loop]')
+        self.assertIn('skills/engineering/council/SKILL.md: metadata.requires must be a space-separated string',
+                      runner.static_checks(self.root))
+
     def test_invalid_yaml_example(self):
         (self.root / 'examples/broken.yaml').write_text('key: [')
         self.assertTrue(runner.static_checks(self.root))

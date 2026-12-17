@@ -42,9 +42,9 @@ python3 scripts/skill_tests.py static
 python3 -m unittest discover -s tests -v
 ```
 
-Static checks cover skill frontmatter, bucket registration, local Markdown
-links and YAML examples. Unit tests exercise the checker and behavioural
-grader with passing and failing inputs; they do not prove agent behaviour.
+Static checks cover skill frontmatter, bucket registration, declared skill
+requirements, local Markdown links and YAML examples. Unit tests exercise the
+checker and behavioural grader with passing and failing inputs; they do not prove agent behaviour.
 CI runs both without model credentials.
 
 ## PR workflow decisions
@@ -56,7 +56,9 @@ model allowance. The default suite remains `security-review`.
 Each simulation supplies the checkout's skill text, readiness checklist, user
 request and PR state. The grader checks the top-level workflow and next action,
 and rejects recorded command execution. Cases cover an explanation, auto-merge,
-incomplete review, the bot push limit, outstanding changes and a ready PR.
+incomplete review, the bot push limit, outstanding changes, a ready PR and a
+required skill that is not installed (`without` leaves a skill out of the
+instructions).
 This tests decisions with the instructions supplied. It does not test native
 skill discovery or execute a PR workflow.
 

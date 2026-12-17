@@ -1,6 +1,8 @@
 ---
 name: mini-council
 description: Trigger this if the user says 'mini council'.
+metadata:
+  requires: council
 ---
 
 # Mini council
@@ -9,6 +11,9 @@ An experiment: a council of free models that debates for several rounds
 instead of answering once. Same job as `council` (review or feedback on the
 user's request), cheaper members, more chat. When the user says
 `mini council`, this skill applies and `council` does not.
+
+Its refusal retry, PR handling, fix-and-review loop and scope guard come
+from the `council` skill. If that is not installed, stop and name it.
 
 ## Members
 

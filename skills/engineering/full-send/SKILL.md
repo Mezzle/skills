@@ -1,6 +1,8 @@
 ---
 name: full-send
 description: Trigger this if the user says 'full send'.
+metadata:
+  requires: babysit-pr file-pr review-loop
 ---
 
 # Full Send
@@ -12,6 +14,9 @@ its current state to a merged PR.
 
 If the user did not explicitly request "full send" in some clear way, do not
 assume full autonomy. If they did, everything below applies.
+
+This workflow runs on the `review-loop`, `file-pr` and `babysit-pr` skills.
+If one is not installed, stop before step 1 and name it.
 
 The user grants you permission to:
 
