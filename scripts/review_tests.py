@@ -2,7 +2,7 @@
 """A/B the review-loop reviewer brief: a git revision against the working tree.
 
 Each case is a small change with one planted defect, or none. Both arms get the
-same fixture, model and wrapper; only the brief rendered from SKILL.md differs.
+same fixture, model and wrapper; only the rendered round 1 brief differs.
 """
 import argparse
 import hashlib
@@ -19,6 +19,7 @@ import time
 from skill_tests import ROOT, provider_command, provider_output, run
 
 SKILL = 'skills/engineering/review-loop/SKILL.md'
+BRIEF = 'skills/engineering/review-loop/references/round-1-brief.md'
 FIXTURE = ROOT / 'tests/fixtures/review-loop'
 SEVERITY = {'nit': 0, 'should': 1, 'blocker': 2}
 INTENT = 'Add discounted_total to invoice.py for percentage discounts.'
@@ -35,16 +36,18 @@ SCHEMA = {'type': 'object', 'additionalProperties': False,
 
 
 def skill_text(ref):
+    """The file holding the round 1 brief; revisions before it moved kept it in SKILL.md."""
     if ref is None:
-        return (ROOT / SKILL).read_text()
-    return run(['git', 'show', f'{ref}:{SKILL}'], ROOT).stdout
+        return (ROOT / BRIEF).read_text()
+    shown = subprocess.run(['git', 'show', f'{ref}:{BRIEF}'], cwd=ROOT, text=True, capture_output=True)
+    return shown.stdout if shown.returncode == 0 else run(['git', 'show', f'{ref}:{SKILL}'], ROOT).stdout
 
 
 def render_brief(skill, work, base):
     """Fill the Round 1 brief with the same values for every arm."""
     match = re.search(r'Round 1 brief.*?\n```\n(.*?)\n```', skill, re.S)
     if not match:
-        raise ValueError('No Round 1 brief block in SKILL.md')
+        raise ValueError('No Round 1 brief block found')
     values = {
         '<abs path>': str(work), '<sha>': base, '<base>': base, '<intent>': INTENT,
         '<scope>': 'anything outside invoice.py and test_invoice.py',

@@ -14,6 +14,7 @@ SCHEMA = {'type': 'object', 'properties': FIELDS, 'required': list(FIELDS),
 def instructions(root):
     paths = [f'{skill}/SKILL.md' for skill in SKILLS]
     paths.append('babysit-pr/references/readiness.md')
+    paths += [f'review-loop/references/{name}.md' for name in ('round-1-brief', 'refusals', 'tie-break')]
     return '\n\n'.join(f'File {path}\n{(root / path).read_text()}' for path in paths)
 
 

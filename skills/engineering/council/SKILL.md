@@ -35,17 +35,13 @@ Claude Fable requires 30-day data retention. Get explicit consent before
 sending it code or data. If consent is declined or unavailable, use Claude
 Opus at `xhigh` and report the fallback.
 
-In T3 Code, use `orchestrator_capabilities` to resolve the models, then
-`delegate_task` to start one delegate per model in parallel. Elsewhere, use
-the harness's subagent tools. If you cannot reach three makers, or a named or
-configured member is unavailable, report it instead of substituting.
+Start one delegate per model in parallel with the harness's subagent tools.
+If you cannot reach three makers, or a named or configured member is
+unavailable, report it instead of substituting.
 
-If a delegate refuses the brief and returns no review, send it once more to
-the same model as a read-only correctness review: no attacker role-play, no
-exploit code or reproductions; each defect as file:line, the condition under
-which the code gives the wrong answer, and the smallest fix. Label its
-findings as from the reworded brief. If it refuses again, report it as missing
-coverage, never as agreeing, and write `refused` in its score cell.
+If a delegate refuses the brief and returns no review, follow
+[reviewer refusals](../review-loop/references/refusals.md). Refused twice:
+write `refused` in its score cell.
 
 Give each delegate the request and relevant context. For review or feedback,
 keep their work read-only. Collect their responses and summarise the useful
@@ -96,3 +92,8 @@ rethinking. The user decides what happens next.
 
 Do not let repeated reviews result in scope creep. It is your job to fight to
 keep scope limited.
+
+## T3 Code
+
+Resolve the models with `orchestrator_capabilities`, then start each delegate
+with `delegate_task`.

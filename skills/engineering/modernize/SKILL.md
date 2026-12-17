@@ -81,8 +81,9 @@ For a `MODERNIZE` disposition:
 4. Compare the pre-rebase and post-rebase commit series with `git range-diff`
    and inspect the final diff. Confirm that no intentional behaviour disappeared
    and no already-landed behaviour was reintroduced.
-5. Run the repository's focused checks for the touched area. Distinguish real
-   failures from pre-existing or infrastructure failures.
+5. Run the repository's focused checks for the touched area. Every red check
+   is yours: fix it, or name it and get an explicit decision. Set aside only
+   an infrastructure flake, and say so.
 6. Push with `--force-with-lease` tied to the previously observed remote head.
    If the lease fails, fetch and reassess rather than overwriting new work.
 7. If the rebase changed what the PR does, update its description with

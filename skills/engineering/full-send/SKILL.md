@@ -51,9 +51,8 @@ one appears.
    before rebasing onto its latest target branch. For a new PR, fetch and
    rebase onto the latest default branch. Resolve conflicts locally. Prove
    the resulting change. See "Proof".
-3. **Review before pushing.** Run `review-loop` on the rebased diff, including
-   its security pass when enabled. Carry findings and access limitations
-   into proof and readiness. Reuse that pass for filing.
+3. **Review before pushing.** Run `review-loop` on the rebased diff. Carry
+   its findings into proof and readiness. Reuse that pass for filing.
 4. **File the PR** with `file-pr`. Check review coverage before the first
    push or publication. Put proof and the reviewed revision in Evidence.
 5. **Babysit the PR** with the `babysit-pr` skill. Fix real findings and CI
@@ -64,9 +63,7 @@ one appears.
 
 Stay active from step 1 to step 7. If you end your turn while checks or bots are
 pending, the work stops, because nobody will prompt you again. Wait with the
-watcher from `babysit-pr`, so something wakes you when the PR changes. In T3
-Code that is `watch_pull_request`. If you stop before the merge, call
-`unwatch_pull_request` first.
+watcher from `babysit-pr`, so something wakes you when the PR changes.
 
 If nothing is pending (no checks on the head, no expected review bot, no
 pending review request), no watcher will ever fire. Do not wait: run the
@@ -117,8 +114,7 @@ review when confident. All checklist items still apply.
 
 A question in a normal message goes unseen, and the thread looks done. To ask
 the user something, use the harness's question tool so the thread shows that
-it is waiting: `AskUserQuestion` in Claude Code, `request_user_input` in Codex,
-or the question tool your harness has. Put all the context in the question:
+it is waiting. Put all the context in the question:
 the PR link, what blocks you, and the options with your recommendation first.
 
 Ask only when you cannot continue alone:
@@ -137,3 +133,16 @@ in the report.
 If no question tool is available, or the tool returns no answer, take the safe
 path: leave the PR open and unmerged, and start your final message with the
 question.
+
+## Claude Code
+
+The question tool is `AskUserQuestion`.
+
+## Codex
+
+The question tool is `request_user_input`.
+
+## T3 Code
+
+The watcher is `watch_pull_request`. If you stop before the merge, call
+`unwatch_pull_request` first.

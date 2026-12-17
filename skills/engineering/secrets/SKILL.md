@@ -88,7 +88,7 @@ agents: leave it unlocked.
 Where `bw-run` cannot run (not macOS, no GUI session), or `op` is
 missing, locked or signed out: stop and tell the user. For Bitwarden, ask them to run
 `bw unlock` in their terminal and hand over the session key through the
-harness's secret prompt (T3 Code: `request_secret`, `delivery: "file"`); use
+harness's secret prompt, delivered as a file; use
 the same route for a one-off value. Read it in the same command
 (`BW_SESSION="$(<"<session-file>")" bw ...`, never `--session`: argv shows in
 the process list) and `rm -f` the file after the task's last `bw` call. Chat
@@ -127,3 +127,7 @@ not the credentials it uses.
 A value that reached a tool result, file, commit, PR, log or message is
 compromised, even if deleted. Stop, tell the user what leaked and where, and
 recommend rotation. Rewriting history or rotating the secret is their call.
+
+## T3 Code
+
+The secret prompt is `request_secret` with `delivery: "file"`.

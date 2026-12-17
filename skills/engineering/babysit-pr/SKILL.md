@@ -24,8 +24,12 @@ guess. Let `pr-wait` work it out from the PR, and handle whatever reviews arrive
 ## Waiting
 
 Never write your own watcher, polling loop, or `sleep` loop. Use one watcher
-per PR: `watch_pull_request` in T3 Code, `pr-wait` everywhere else. Never run
-both on the same PR. Every watcher on a GitHub account shares one rate limit.
+per PR: the harness's own PR watcher where it has one, `pr-wait` everywhere
+else. Never run both on the same PR. Every watcher on a GitHub account shares
+one rate limit.
+
+With either watcher: when an event needs no action, end your turn without a
+message. Never post or say "still waiting".
 
 ### In T3 Code: `watch_pull_request`
 
@@ -80,17 +84,17 @@ unresolved threads, PR closed), and 2 on bad input.
 for Copilot only while its review request is pending. If it reports that a
 waited-for Copilot was not asked to review the head, request it.
 
-In Claude Code, run it with the Monitor tool (`timeout_ms: 3600000`), so each
-line wakes you. Without a monitor, run it as one long command. It ends on its
-own.
+Run it under the harness's monitor where there is one, so each line wakes
+you. Without a monitor, run it as one long command. It ends on its own.
 
 Start it again after you push, after you handle an exit 1, and after a resume.
 It remembers what it already reported, so nothing that arrived in between is
 lost. If it says another pid already watches the PR, do not start a second one.
 Kill the old one only if its events do not reach you.
 
-With either watcher: when an event needs no action, end your turn without a
-message. Never post or say "still waiting".
+#### Claude Code
+
+The monitor is the Monitor tool (`timeout_ms: 3600000`).
 
 ## GitHub rate limits
 
@@ -119,15 +123,6 @@ reply to a Macroscope finding. Its findings cite them.
 CodeRabbit is advisory. Treat its findings like any other finding, but never
 wait for it and never hold a merge for it.
 
-For a substantive security finding, use the available `security-review` skill
-when explicitly requested or `security_review.mode: auto` is configured.
-The source draft is [here](../../in-progress/security-review/SKILL.md);
-copied installations need it installed separately. If needed but unavailable,
-report an incomplete security review. Share the PR's finding ledger and
-recheck affected security findings after material fixes, reusing evidence that
-still covers the current code. Include unresolved material findings or an
-incomplete required security review in the readiness blockers.
-
 If a review bot leaves feedback you believe is not worth addressing, reply with
 a written reason and resolve the comment. Use the `leaving-pr-comments` skill
 for every comment posted on the user's behalf.
@@ -151,7 +146,7 @@ whether to continue.
 Keep an eye on changes to the target branch and rebase when needed. After each push,
 request the bots in `review_bots.request` again. `pr-wait` reports when
 new base commits touch this PR's files, and when the PR becomes BEHIND or DIRTY.
-`watch_pull_request` reports conflicts only, so check for BEHIND yourself
+A harness watcher may report conflicts only, so check for BEHIND yourself
 before you call the PR ready.
 If an overlapping PR makes this one obsolete, stop monitoring, report it to the
 user, and ask before closing the PR unless closure was explicitly authorised.
@@ -162,7 +157,7 @@ Stay quiet while nothing changes. After either watcher signals completion,
 run the [PR readiness checklist](references/readiness.md). Exit 0 alone
 never establishes readiness. Address blockers and resume watching while
 checks or reviews are pending. If only required approval remains, wait for
-a review event with `watch_pull_request` or `pr-wait --until any-change`,
+a review event with the harness watcher or `pr-wait --until any-change`,
 or hand off with that verdict. Do not repeatedly restart
 `pr-wait --until ready` against an unchanged blocker.
 

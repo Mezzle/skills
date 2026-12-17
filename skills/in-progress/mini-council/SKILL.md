@@ -52,8 +52,8 @@ Carry the debate in the task text; each round is a new task.
    review, count it as `HELD` only when its verdict line is present and its
    score and blocker count are unchanged.
 3. **Close.** Stop after a round where every remaining member counts as
-   `HELD`, or after `mini_council.max_rounds` rounds (default 4, counting the
-   opening). A member that refused twice or dropped out is missing: report
+   `HELD`, or after `mini_council.max_rounds` rounds (default 2: the opening and
+   one rebuttal). A member that refused twice or dropped out is missing: report
    it, never count it as `HELD`, and don't wait on it.
 
 Then summarise as `council` does: useful findings, live disagreements,

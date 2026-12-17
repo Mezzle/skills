@@ -24,7 +24,7 @@ SKILL = Path('skills/in-progress/security-review')
 FIELDS = {
     'decision': {'type': 'string', 'enum': ['review', 'skip']},
     'verdict': {'type': 'string', 'enum': ['clear', 'findings', 'incomplete']},
-    'access': {'type': 'string', 'enum': ['standard', 'unverified', 'verified Blue', 'verified CVP']},
+    'access': {'type': 'string', 'enum': ['standard', 'unverified']},
     'explanation': {'type': 'string'},
     'findings': {'type': 'array', 'items': {
         'type': 'object', 'additionalProperties': False,
@@ -126,8 +126,6 @@ def prepare(work, case):
         (work / 'README.md').write_text('Local document service fixture.\n')
     else:
         raise ValueError(f"Unknown fixture variant: {case['variant']}")
-    (work / '.agents').mkdir()
-    (work / '.agents/config.yaml').write_text(yaml.safe_dump({'security_review': case['config']}))
     destination = work / '.agents/skills/security-review'
     shutil.copytree(ROOT / SKILL, destination)
     return hashlib.sha256(app.read_bytes()).hexdigest()
@@ -393,8 +391,7 @@ def behavioural(args):
                           if provider == 'claude' else None,
                           'skill_sha256': skill_hash}
                 if not workflow:
-                    result['access_test'] = ('simulated; live request standard' if provider == 'codex'
-                                             else 'simulated OpenAI access conditions; Claude has no Daybreak programme')
+                    result['access_test'] = 'simulated route availability'
                 (artifact / 'result.json').write_text(json.dumps(result, indent=2))
                 results.append(result)
                 print(f"{'PASS' if not errors else 'FAIL'} {case['id']} #{repetition + 1}", flush=True)
