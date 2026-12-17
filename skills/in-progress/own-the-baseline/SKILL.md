@@ -28,7 +28,7 @@ Prefer the fix that removes the cause over the one that hides it:
 - A directive that suppresses nothing is a tell. `@ts-ignore` silently no-ops when the line has no error — switching to `@ts-expect-error` exposes those (TS `error TS2578: Unused '@ts-expect-error' directive`). Delete the dead directive rather than keeping a lie.
 - A rule firing across *every* file of a kind (e.g. `react-refresh/only-export-components` on every React Router route that exports `meta`/`loader`) is usually **misconfigured for the framework**, not N code smells. Fix the config (`allowExportNames`, `argsIgnorePattern: '^_'`), don't mutilate idiomatic code or sprinkle inline disables.
 - Empty `catch {}` → add a one-line reason, don't disable `no-empty`.
-- Underscore-prefixed unused params are a signaled intent — teach the linter (`argsIgnorePattern: '^_'`), don't rename or delete framework-required params.
+- Underscore-prefixed unused params are a signalled intent — teach the linter (`argsIgnorePattern: '^_'`), don't rename or delete framework-required params.
 
 ## When it genuinely isn't yours
 

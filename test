@@ -3,23 +3,35 @@ set -eu
 test_repo=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 cd "$test_repo"
 
+# Use the system Python when it has the test dependency, else borrow it via uv.
+py() {
+  if python3 -c 'import yaml' 2>/dev/null; then
+    python3 "$@"
+  elif command -v uv >/dev/null 2>&1; then
+    uv run --quiet --no-project --with-requirements tests/requirements.txt python "$@"
+  else
+    echo 'Missing PyYAML: run python3 -m pip install -r tests/requirements.txt, or install uv.' >&2
+    exit 1
+  fi
+}
+
 case "${1:-check}" in
   check)
     if [ "$#" -gt 0 ]; then shift; fi
-    python3 scripts/skill_tests.py static
-    exec python3 -m unittest discover -s tests -v "$@"
+    py scripts/skill_tests.py static
+    py -m unittest discover -s tests -v "$@"
     ;;
   claude)
     shift
-    exec python3 scripts/skill_tests.py behaviour --provider claude --model opus --effort high "$@"
+    py scripts/skill_tests.py behaviour --provider claude --model opus --effort high "$@"
     ;;
   codex)
     shift
-    exec python3 scripts/skill_tests.py behaviour --provider codex "$@"
+    py scripts/skill_tests.py behaviour --provider codex "$@"
     ;;
   review)
     shift
-    exec python3 scripts/review_tests.py "$@"
+    py scripts/review_tests.py "$@"
     ;;
-  *) exec python3 scripts/skill_tests.py "$@" ;;
+  *) py scripts/skill_tests.py "$@" ;;
 esac

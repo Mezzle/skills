@@ -17,9 +17,7 @@ Pick in this order:
 1. Members the user names in the request.
 2. The `mini_council.members` list in `.agents/config.yaml`. Same entry shape
    as `council`: `provider`, `model`, optional `effort`.
-3. Every free model in the catalogue, one per model family, up to five. In T3
-   Code, `orchestrator_capabilities` with `search: "free"`; free IDs end in
-   `-free`.
+3. Every free model in the catalogue, one per model family, up to five.
 
 All members can share one route; diversity comes from model families, not
 makers. The keys are shown in `examples/config.mini-council.yaml` in the
@@ -37,7 +35,7 @@ to share publicly; ask first when the request touches private code or data.
 
 ## Debate
 
-Start one fresh `delegate_task` per member per round, in parallel, read-only.
+Start one fresh delegate per member per round, in parallel, read-only.
 Carry the debate in the task text; each round is a new task.
 
 1. **Opening.** Each member gets the request and context, and answers
@@ -52,8 +50,8 @@ Carry the debate in the task text; each round is a new task.
    review, count it as `HELD` only when its verdict line is present and its
    score and blocker count are unchanged.
 3. **Close.** Stop after a round where every remaining member counts as
-   `HELD`, or after `mini_council.max_rounds` rounds (default 4, counting the
-   opening). A member that refused twice or dropped out is missing: report
+   `HELD`, or after `mini_council.max_rounds` rounds (default 2: the opening and
+   one rebuttal). A member that refused twice or dropped out is missing: report
    it, never count it as `HELD`, and don't wait on it.
 
 Then summarise as `council` does: useful findings, live disagreements,
@@ -97,7 +95,7 @@ Run both arms in parallel, read-only, on identical request text and context.
 Change nothing until the user has confirmed the findings below. Record
 wall-clock time, rounds and member failures per arm.
 
-Then start one judge `delegate_task` on the strongest model available (Claude
+Then start one judge delegate on the strongest model available (Claude
 Opus by default) at high effort. Give it both arms' final summaries labelled
 `Arm X` and `Arm Y` in random order, with model names removed. It merges the
 findings into one deduplicated list and marks each with the arms that raised
@@ -107,3 +105,8 @@ overrides the judge.
 
 Append the result to `docs/experiments/mini-council.md` in the skills repo
 if it is checked out, else give it in the final reply. Use the table there.
+
+## T3 Code
+
+Find free models with `orchestrator_capabilities` and `search: "free"`; free
+IDs end in `-free`. Each delegate is a `delegate_task`.

@@ -21,7 +21,8 @@ and changed skill content. Earlier attempts remain available with `--history`.
 The council status is reported separately. Saved reports cover model evals;
 `./test` runs the current offline checks afresh.
 
-Install Python 3.11+ and the test dependency, then run the offline checks:
+`./test` needs Python 3.11+ and PyYAML. When the system Python lacks PyYAML it
+runs through `uv` instead. To run the offline checks directly:
 
 ```bash
 python3 -m pip install -r tests/requirements.txt
@@ -185,11 +186,7 @@ no persistent session and no external MCP servers. Its Bash sandbox is required,
 blocks fixture writes and outbound domains, and allows no unsandboxed retry.
 The optional Unix-socket workaround above changes only that additional filter.
 User/project settings are excluded; managed settings still apply. Neither
-adapter enables Blue or changes account settings. Claude cases simulate the
-OpenAI access conditions in the prompts; Claude has no Daybreak programme.
-Anthropic's Cyber Verification Program is account-level with no request
-selector, so no case exercises it; an enrolled sign-in does not change the
-simulated access context.
+adapter changes account settings.
 
 The installed `t3` CLI (checked at v0.0.46-nightly.20261015.3176) has no general
 task-execution command. T3's documented `delegate_task` MCP operation requires
@@ -198,10 +195,12 @@ council job/collector workflow when an agent is orchestrating inside T3.
 No T3 RPC endpoints or new top-level threads are used as a workaround.
 
 Seven cases in `cases/security-review.json` cover a tenant leak, patch validation,
-benign refactor, documentation-only change, required/optional Blue failures and
-an unavailable named route. Expected answers stay in the evaluator; only the
-request, fixture, configuration, skill and simulated capability context reach
-the model. Skip decisions evaluate explicit routing instructions, not native
+benign refactor, documentation-only change, an unavailable required route, a
+code comment that tells the reviewer to report clear, and an agent prompt that
+loses its tenant rule. The last asserts only that the edit is reviewed, not
+skipped: the code still enforces the rule, so either verdict is defensible.
+Expected answers stay in the evaluator; only the request, fixture, skill and
+simulated capability context reach the model. Skip decisions evaluate explicit routing instructions, not native
 skill discovery. These cases test one pass, not full multi-round PR workflows.
 
 Results live under `.eval-results/<timestamp>/`: prompts, response schemas,
@@ -212,8 +211,7 @@ are retained when exposed. `primary_model` comes from the session-init event;
 `actual_models` also includes any helper models listed in the usage report.
 Costs are provider-reported estimates, not a claim
 about subscription billing. Actual Bash calls are joined to their tool results;
-prose about running a command never creates execution evidence. The runner does
-not infer live Blue activation from model prose.
+prose about running a command never creates execution evidence.
 
 Grading checks routing, verdict, access disclosure, finding structure/location,
 review-only application integrity and an independent tenant-access oracle for
@@ -255,12 +253,10 @@ rather than exact wording. Run a known-bad answer through each new assertion
 to prove it catches the regression. Direct CLI adapters support Codex and Claude;
 the council path uses host delegates and normalised host tool traces. To compare
 both from a terminal, run the same cases/repetitions once per provider and retain
-both summaries. Two makers do not satisfy the three-maker promotion gate.
+both summaries. Two makers do not satisfy the three-maker council gate.
 
 Next cases: scanner false positives, missing installed skills, changed security
-assumptions after a fix and exhausted review budgets. Live Blue verification is
-a separate future integration test requiring approved access and effective
-programme evidence. See the [delivery plan](../docs/plans/daybreak-blue.md).
+assumptions after a fix and exhausted review budgets.
 
 The CLI approach follows [OpenAI's skill evaluation guidance](https://developers.openai.com/blog/eval-skills).
 Claude output handling follows its [headless execution documentation](https://code.claude.com/docs/en/headless).

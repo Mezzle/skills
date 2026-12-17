@@ -38,6 +38,9 @@ at handoff. Confirm automatic merging is still disabled and the PR is
 outside the merge queue. Even when ready, leave it open and unmerged.
 Follow full-send's rules for asking the user when blocked.
 
-In T3 Code, call `unwatch_pull_request` before the handoff or a question.
 Report the PR link, final head, verdict, proof, reviewer outcome, and remaining
 risks. State whether the PR is still open and unmerged.
+
+## T3 Code
+
+Call `unwatch_pull_request` before the handoff or a question.

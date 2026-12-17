@@ -157,10 +157,8 @@ GOOD
 reason, such as no simulator available or a production-only integration. An
 untried check is still to do, not an entry here.
 
-If a security review ran, include its scope/head, material finding dispositions,
-patch-validation evidence and limitations here. Give the review's recorded
-access label and the model that actually ran.
-Reuse security evidence that still covers the current behaviour.
+If a security review ran, include its reviewed head, finding dispositions
+and limitations here.
 
 ### Merge Danger
 

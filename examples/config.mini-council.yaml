@@ -2,7 +2,7 @@
 # Read by the in-progress mini-council skill. Every key is optional.
 
 mini_council:
-  max_rounds: 4 # counts the opening round
+  max_rounds: 2 # counts the opening round
   # Without members, every free model in the catalogue is used, up to five.
   members:
     - provider: OpenCode

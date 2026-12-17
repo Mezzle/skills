@@ -144,7 +144,7 @@ def collect(run_directory):
                         'passed': not errors, 'errors': errors,
                         'decision': answer.get('decision') if isinstance(answer, dict) else None,
                         'verdict': answer.get('verdict') if isinstance(answer, dict) else None,
-                        'access_test': 'simulated; not live Blue verification'})
+                        'access_test': 'simulated route availability'})
     by_case = defaultdict(list)
     for result in results:
         by_case[(result['case'], result['repetition'])].append(result)
