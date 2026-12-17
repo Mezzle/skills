@@ -430,7 +430,7 @@ def main():
     results.add_argument('--json', action='store_true', help='Print a machine-readable report')
     results.add_argument('--check', action='store_true', help='Exit non-zero for failed, missing or stale evaluations')
     results.add_argument('--suite', choices=list(SUITES), help='Limit the report, check and record to one suite')
-    results.add_argument('--record', action='store_true', help=f'Append a row per saved run to {RECORD}')
+    results.add_argument('--record', action='store_true', help=f'Append a row per suite and provider to {RECORD}')
     live = sub.add_parser('behaviour', help='Runs the selected CLI using its existing login and model allowance')
     live.add_argument('--suite', choices=['security-review', 'pr-workflow'], default='security-review')
     live.add_argument('--provider', choices=['codex', 'claude'], default='codex')

@@ -9,7 +9,7 @@ From the repository root:
 ./test results --json             # Machine-readable report
 ./test results --check            # Non-zero exit for missing, failed or stale evals
 ./test results --suite pr-workflow --check  # One suite: security-review, pr-workflow or review-loop
-./test results --record           # Append a row per saved run to docs/experiments/evals.md
+./test results --record           # Append a row per suite and provider to docs/experiments/evals.md
 ./test                            # Run offline static checks and unit tests
 ./test claude --claude-allow-unix-sockets # Run live Claude evals on this Ubuntu host
 ./test codex                      # Run live Codex evals

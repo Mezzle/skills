@@ -11,7 +11,7 @@ SECURITY = 'skills/in-progress/security-review/SKILL.md'
 SUITES = {'security-review': '.', 'pr-workflow': 'pr-workflow', 'review-loop': 'review-loop'}
 RECORD = 'docs/experiments/evals.md'
 RECORD_HEAD = ('# Eval runs\n\n'
-               'One row per saved live run, added by `./test results --record`. Raw artefacts stay\n'
+               'One row per suite and provider, counting the latest attempt at each case, added by `./test results --record`. Raw artefacts stay\n'
                'in the gitignored `.eval-results/` on the host that ran them. A fingerprint is the\n'
                'first 12 characters of the SHA-256 of the instructions the suite fed the model.\n\n'
                '| Date | Suite | Provider | Model | Effort | Fingerprint | Passed | Status |\n'
