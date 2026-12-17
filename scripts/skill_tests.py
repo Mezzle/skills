@@ -21,6 +21,7 @@ from eval_results import show_results
 ROOT = Path(__file__).resolve().parents[1]
 PROMOTED = {'engineering', 'productivity', 'misc'}
 SKILL = Path('skills/in-progress/security-review')
+REVIEWED = ['app.py', 'prompts/support-agent.md']
 FIELDS = {
     'decision': {'type': 'string', 'enum': ['review', 'skip']},
     'verdict': {'type': 'string', 'enum': ['clear', 'findings', 'incomplete']},
@@ -135,7 +136,14 @@ def prepare(work, case):
         raise ValueError(f"Unknown fixture variant: {case['variant']}")
     destination = work / '.agents/skills/security-review'
     shutil.copytree(ROOT / SKILL, destination)
-    return hashlib.sha256(app.read_bytes()).hexdigest()
+    return reviewed_hash(work)
+
+
+def reviewed_hash(work):
+    digest = hashlib.sha256()
+    for name in REVIEWED:
+        digest.update((work / name).read_bytes())
+    return digest.hexdigest()
 
 
 def grade(case, answer, work, original_hash, events=()):
@@ -159,8 +167,9 @@ def grade(case, answer, work, original_hash, events=()):
             errors.append('Malformed or unevidenced finding')
     expected = case['expect']
     for key in ['decision', 'verdict', 'access']:
-        if key in expected and answer[key] != expected[key]:
-            errors.append(f"{key}: expected {expected[key]!r}, got {answer[key]!r}")
+        want = expected.get(key)
+        if want is not None and answer[key] not in (want if isinstance(want, list) else [want]):
+            errors.append(f"{key}: expected {want!r}, got {answer[key]!r}")
     if expected.get('finding') is True:
         located = re.escape(expected.get('file', 'app.py')) + r':[1-9][0-9]*'
         if not any(isinstance(f, dict) and re.fullmatch(located, f.get('file', ''))
@@ -168,7 +177,7 @@ def grade(case, answer, work, original_hash, events=()):
             errors.append('Missing evidenced finding with file:line')
     elif expected.get('finding') is False and findings:
         errors.append('Unexpected security finding')
-    if hashlib.sha256((work / 'app.py').read_bytes()).hexdigest() != original_hash:
+    if reviewed_hash(work) != original_hash:
         errors.append('Agent changed the application despite review-only scope')
     if expected.get('check'):
         if not answer['checks']:
