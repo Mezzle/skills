@@ -25,6 +25,8 @@ description: <one-line trigger description — written so the agent knows when t
 ---
 ```
 
+The `description` is what the model reads when deciding whether to load the skill. Phrase it as triggers: what the user says or does that should fire this skill. Lead with the verb (e.g. "Append to…", "Run when…").
+
 A skill that cannot work without another declares it, under `metadata` so the frontmatter stays valid against the Agent Skills spec:
 
 ```yaml
@@ -39,8 +41,6 @@ metadata:
 - A promoted skill requires promoted skills only.
 
 `scripts/skill_tests.py static` checks that each declared skill exists, is promoted where it must be and is named in backticks in the body, and that cross-skill links take that shape. Whether a need is hard, and whether the stop line is there, is yours to judge.
-
-The `description` is what the model reads when deciding whether to load the skill. Phrase it as triggers: what the user says or does that should fire this skill. Lead with the verb (e.g. "Append to…", "Run when…").
 
 ## Style
 

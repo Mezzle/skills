@@ -38,12 +38,20 @@ SCHEMA = {'type': 'object', 'additionalProperties': False,
           'properties': FIELDS, 'required': list(FIELDS)}
 
 
+def local_links(path):
+    """Each relative Markdown link in a file, outside code fences, as (written, decoded path)."""
+    prose = re.sub(r'^```.*?^```', '', path.read_text(), flags=re.M | re.S)
+    for link in re.findall(r'\]\(([^)\s]+)\)', prose):
+        parsed = urllib.parse.urlsplit(link.strip('<>'))
+        if not parsed.scheme and parsed.path and not parsed.path.startswith('/'):
+            yield link, Path(urllib.parse.unquote(parsed.path))
+
+
 def dependency_checks(root, requires):
     """Hold each skill to its declared requirements and to links a flat install keeps."""
     errors = []
-    for skill, needed in sorted(requires.items()):
+    for skill, (needed, body) in sorted(requires.items()):
         relative = skill.relative_to(root)
-        body = (skill / 'SKILL.md').read_text()
         for name in needed:
             target = next((other for other in requires if other.name == name), None)
             if target is None or target == skill:
@@ -53,12 +61,7 @@ def dependency_checks(root, requires):
             elif f'`{name}`' not in body:
                 errors.append(f'{relative}: requires {name} but the body never names it')
         for path in skill.rglob('*.md'):
-            prose = re.sub(r'^```.*?^```', '', path.read_text(), flags=re.M | re.S)
-            for link in re.findall(r'\]\(([^)\s]+)\)', prose):
-                parsed = urllib.parse.urlsplit(link.strip('<>'))
-                if parsed.scheme or not parsed.path or parsed.path.startswith('/'):
-                    continue
-                written = Path(urllib.parse.unquote(parsed.path))
+            for link, written in local_links(path):
                 target = Path(os.path.normpath(path.parent / written))
                 if target.is_relative_to(skill):
                     continue
@@ -107,9 +110,10 @@ def static_checks(root):
             for key in ('requires', 'requires-external'):
                 if not isinstance(extra.get(key, ''), str):
                     raise ValueError(f'metadata.{key} must be a space-separated string')
-            requires[path.parent] = extra.get('requires', '').split()
+            body = text[match.end():]
+            requires[path.parent] = (extra.get('requires', '').split(), body)
             for needed in extra.get('requires-external', '').split():
-                if f'`{needed}`' not in text:
+                if f'`{needed}`' not in body:
                     errors.append(f'{relative}: requires-external {needed} is not named in the body')
         except (ValueError, KeyError, TypeError, yaml.YAMLError) as exc:
             errors.append(f'{relative}: {exc}')
@@ -119,12 +123,8 @@ def static_checks(root):
     for path in root.rglob('*.md'):
         if any(part in {'.git', 'node_modules', '.eval-results', '.venv'} for part in path.parts):
             continue
-        prose = re.sub(r'^```.*?^```', '', path.read_text(), flags=re.M | re.S)
-        for target in re.findall(r'\]\(([^)\s]+)\)', prose):
-            parsed = urllib.parse.urlsplit(target.strip('<>'))
-            if parsed.scheme or not parsed.path or parsed.path.startswith('/'):
-                continue
-            if not (path.parent / urllib.parse.unquote(parsed.path)).exists():
+        for target, written in local_links(path):
+            if not (path.parent / written).exists():
                 errors.append(f'{path.relative_to(root)}: broken link {target}')
     for path in (root / 'examples').glob('*.yaml'):
         try:

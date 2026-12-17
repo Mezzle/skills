@@ -10,7 +10,7 @@ A loose idea has arrived, too big for one agent session, and wrapped in fog: the
 
 The destination varies per effort, and naming it is the first act of charting: it shapes every ticket. It might be a spec to hand off and iterate on, a decision to lock before planning starts, or a change made in place like a data-structure migration. The map is domain-agnostic: engineering work, course content, whatever fits the shape.
 
-Tickets resolve through the `grilling`, `domain-modeling`, `research` and `prototype` skills. If one is not installed, stop before charting and name it.
+Tickets resolve through the `grilling`, `domain-modeling`, `research` and `prototype` skills. If one is not installed, stop before starting and name it.
 
 ## Plan, don't do
 

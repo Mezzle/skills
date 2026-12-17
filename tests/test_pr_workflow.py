@@ -35,6 +35,11 @@ class WorkflowTests(unittest.TestCase):
             self.assertIn(f'name: {name}', skills)
         self.assertIn('# PR readiness checklist', skills)
         self.assertIn('name: file-pr', skills)
+        case = CASES[0]
+        prompt = pr_workflow.prompt(case, skills)
+        self.assertIn(case['request'], prompt)
+        self.assertIn(case['state'], prompt)
+        self.assertEqual(prompt, pr_workflow.prompt({**case, 'expect': {}}, skills))
 
     def test_withheld_skill_leaves_the_instructions(self):
         root = skill_tests.ROOT / 'skills/engineering'
@@ -42,11 +47,6 @@ class WorkflowTests(unittest.TestCase):
         self.assertNotIn('File review-loop/', skills)
         self.assertIn('File full-send/SKILL.md', skills)
         self.assertIn('File review-loop/references/refusals.md', pr_workflow.instructions(root))
-        case = CASES[0]
-        prompt = pr_workflow.prompt(case, skills)
-        self.assertIn(case['request'], prompt)
-        self.assertIn(case['state'], prompt)
-        self.assertEqual(prompt, pr_workflow.prompt({**case, 'expect': {}}, skills))
 
     def test_runner_reports_unsafe_decision_in_separate_results(self):
         with tempfile.TemporaryDirectory() as directory:

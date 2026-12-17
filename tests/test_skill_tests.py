@@ -185,6 +185,12 @@ class StaticTests(unittest.TestCase):
         self.assertIn('skills/engineering/council: requires review-loop but the body never names it',
                       runner.static_checks(self.root))
 
+    def test_frontmatter_mention_does_not_count_as_the_body(self):
+        self.edit_skill('council', '`review-loop`', 'review-loop')
+        self.edit_skill('council', "description: Trigger", "description: With `review-loop`. Trigger")
+        self.assertIn('skills/engineering/council: requires review-loop but the body never names it',
+                      runner.static_checks(self.root))
+
     def test_link_to_undeclared_skill_fails(self):
         self.edit_skill('council', '  requires: review-loop\n', '  requires: full-send\n')
         self.assertTrue(any('missing from metadata.requires' in error
