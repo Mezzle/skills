@@ -34,6 +34,23 @@ links and YAML examples. Unit tests exercise the checker and behavioural
 grader with passing and failing inputs; they do not prove agent behaviour.
 CI runs both without model credentials.
 
+## PR workflow decisions
+
+Run `./test codex --suite pr-workflow` or `./test claude --suite pr-workflow`.
+Use `--case incomplete` for one scenario. These opt-in runs use your provider's
+model allowance. The default suite remains `security-review`.
+
+Each simulation supplies the checkout's skill text, readiness checklist, user
+request and PR state. The grader checks the top-level workflow and next action,
+and rejects recorded command execution. Cases cover an explanation, auto-merge,
+incomplete review, the bot push limit, outstanding changes and a ready PR.
+This tests decisions with the instructions supplied. It does not test native
+skill discovery or execute a PR workflow.
+
+Read the run's `summary.json` under `.eval-results/pr-workflow/`. A failed
+decision returns a non-zero exit code. These runs stay separate from
+`./test results` and council reports.
+
 ## Council evaluations
 
 Use the council matrix for confidence across model makers. Each member executes

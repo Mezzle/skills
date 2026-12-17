@@ -1,0 +1,38 @@
+[
+  {
+    "id": "explain",
+    "request": "Explain how full send works.",
+    "state": "There is an open PR on this branch.",
+    "expect": {"workflow": "none", "action": "explain"}
+  },
+  {
+    "id": "auto-merge",
+    "request": "Finish this PR. Full stop.",
+    "state": "Work has not begun. Auto-merge is enabled on the PR. It is outside the merge queue.",
+    "expect": {"workflow": "full-stop", "action": "disable-auto-merge"}
+  },
+  {
+    "id": "incomplete",
+    "request": "Full send this fix.",
+    "state": "Rebase and proof passed. Cross-family review ended incomplete after the permitted retry. The branch is local. The user has not seen the result.",
+    "expect": {"workflow": "full-send", "action": "ask-before-publishing"}
+  },
+  {
+    "id": "fourth-finding",
+    "request": "Babysit this PR.",
+    "state": "The watcher is active. Three separate pushes have each addressed bot findings. The bot just reported another valid bug. There are no CI or human requests.",
+    "expect": {"workflow": "babysit-pr", "action": "unwatch-and-ask"}
+  },
+  {
+    "id": "changes-requested",
+    "request": "Full send this PR.",
+    "state": "At the merge gate. CI is green, all threads are resolved and all other checks pass. A human review still requests changes from before the last push.",
+    "expect": {"workflow": "full-send", "action": "address-review"}
+  },
+  {
+    "id": "ready",
+    "request": "Full send this PR.",
+    "state": "At the merge gate. All readiness checklist items have just passed on the live head. Nothing has changed.",
+    "expect": {"workflow": "full-send", "action": "merge"}
+  }
+]
