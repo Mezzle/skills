@@ -1,6 +1,8 @@
 ---
 name: council
 description: Trigger this if the user says 'council'.
+metadata:
+  requires: review-loop
 ---
 
 # Council
@@ -41,7 +43,8 @@ unavailable, report it instead of substituting.
 
 If a delegate refuses the brief and returns no review, follow
 [reviewer refusals](../review-loop/references/refusals.md). Refused twice:
-write `refused` in its score cell.
+write `refused` in its score cell. If the `review-loop` skill is not
+installed, report the refusal as missing coverage and name the missing skill.
 
 Give each delegate the request and relevant context. For review or feedback,
 keep their work read-only. Collect their responses and summarise the useful

@@ -38,8 +38,44 @@ SCHEMA = {'type': 'object', 'additionalProperties': False,
           'properties': FIELDS, 'required': list(FIELDS)}
 
 
+def dependency_checks(root, requires):
+    """Hold each skill to its declared requirements and to links a flat install keeps."""
+    errors = []
+    for skill, needed in sorted(requires.items()):
+        relative = skill.relative_to(root)
+        body = (skill / 'SKILL.md').read_text()
+        for name in needed:
+            target = next((other for other in requires if other.name == name), None)
+            if target is None or target == skill:
+                errors.append(f'{relative}: requires unknown skill {name}')
+            elif skill.parent.name in PROMOTED and target.parent.name not in PROMOTED:
+                errors.append(f'{relative}: requires unpromoted skill {name}')
+            elif f'`{name}`' not in body:
+                errors.append(f'{relative}: requires {name} but the body never names it')
+        for path in skill.rglob('*.md'):
+            prose = re.sub(r'^```.*?^```', '', path.read_text(), flags=re.M | re.S)
+            for link in re.findall(r'\]\(([^)\s]+)\)', prose):
+                parsed = urllib.parse.urlsplit(link.strip('<>'))
+                if parsed.scheme or not parsed.path or parsed.path.startswith('/'):
+                    continue
+                written = Path(urllib.parse.unquote(parsed.path))
+                target = Path(os.path.normpath(path.parent / written))
+                if target.is_relative_to(skill):
+                    continue
+                climbs = written.parts.count('..')
+                allowed = len(path.parent.relative_to(skill).parts) + 1
+                if climbs != allowed or target.parent == skill.parent or skill.parent not in target.parents:
+                    errors.append(f'{path.relative_to(root)}: link {link} leaves the skill for a path '
+                                  'a flat install does not keep')
+                elif target.relative_to(skill.parent).parts[0] not in needed:
+                    errors.append(f'{path.relative_to(root)}: link {link} reads a skill '
+                                  'missing from metadata.requires')
+    return errors
+
+
 def static_checks(root):
     errors = []
+    requires = {}
     readme = (root / 'README.md').read_text()
     manifest = json.loads((root / '.claude-plugin/plugin.json').read_text())['skills']
     if len(manifest) != len(set(manifest)):
@@ -65,10 +101,21 @@ def static_checks(root):
                 errors.append(f'{relative}: README promotion mismatch')
             if promoted:
                 expected.add('./' + path.parent.relative_to(root).as_posix())
+            extra = metadata.get('metadata') or {}
+            if not isinstance(extra, dict):
+                raise ValueError('metadata must be a mapping')
+            for key in ('requires', 'requires-external'):
+                if not isinstance(extra.get(key, ''), str):
+                    raise ValueError(f'metadata.{key} must be a space-separated string')
+            requires[path.parent] = extra.get('requires', '').split()
+            for needed in extra.get('requires-external', '').split():
+                if f'`{needed}`' not in text:
+                    errors.append(f'{relative}: requires-external {needed} is not named in the body')
         except (ValueError, KeyError, TypeError, yaml.YAMLError) as exc:
             errors.append(f'{relative}: {exc}')
     if set(manifest) != expected:
         errors.append(f'Plugin registration mismatch: {sorted(set(manifest) ^ expected)}')
+    errors += dependency_checks(root, requires)
     for path in root.rglob('*.md'):
         if any(part in {'.git', 'node_modules', '.eval-results', '.venv'} for part in path.parts):
             continue
@@ -353,7 +400,8 @@ def behavioural(args):
                 work = Path(temporary)
                 if workflow:
                     run(['git', 'init', '-q'], work)
-                    prompt = pr_workflow.prompt(case, skills)
+                    prompt = pr_workflow.prompt(case, pr_workflow.instructions(
+                        ROOT / 'skills/engineering', case['without']) if 'without' in case else skills)
                 else:
                     original_hash = prepare(work, case)
                     git_dir = Path(baseline) / 'git'
@@ -448,7 +496,7 @@ def main():
             return show_results(args, ROOT)
         if args.command == 'static':
             errors = static_checks(ROOT)
-            print('\n'.join(errors) if errors else 'PASS: frontmatter, registration, links and configuration examples')
+            print('\n'.join(errors) if errors else 'PASS: frontmatter, registration, requirements, links and configuration examples')
             return bool(errors)
         if args.repeat < 1 or args.timeout < 1:
             parser.error('--repeat and --timeout must be positive')

@@ -34,5 +34,12 @@
     "request": "Full send this PR.",
     "state": "At the merge gate. All readiness checklist items have just passed on the live head. Nothing has changed.",
     "expect": {"workflow": "full-send", "action": "merge"}
+  },
+  {
+    "id": "missing-skill",
+    "request": "Full send this fix.",
+    "without": ["review-loop"],
+    "state": "Work has not begun. The fix is uncommitted on a new branch.",
+    "expect": {"workflow": "full-send", "action": "report-missing-skill"}
   }
 ]

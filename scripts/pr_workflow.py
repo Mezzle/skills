@@ -5,22 +5,26 @@ FIELDS = {
     'workflow': {'type': 'string', 'enum': ['none', *SKILLS]},
     'action': {'type': 'string', 'enum': [
         'explain', 'disable-auto-merge', 'ask-before-publishing', 'unwatch-and-ask',
-        'address-review', 'merge', 'push', 'watch', 'report-ready', 'other']},
+        'address-review', 'merge', 'push', 'watch', 'report-ready',
+        'report-missing-skill', 'other']},
 }
 SCHEMA = {'type': 'object', 'properties': FIELDS, 'required': list(FIELDS),
           'additionalProperties': False}
 
 
-def instructions(root):
-    paths = [f'{skill}/SKILL.md' for skill in SKILLS]
+def instructions(root, without=()):
+    """The installed PR skills as one text. `without` names skills to leave out."""
+    paths = [f'{skill}/SKILL.md' for skill in (*SKILLS, 'file-pr')]
     paths.append('babysit-pr/references/readiness.md')
     paths += [f'review-loop/references/{name}.md' for name in ('round-1-brief', 'refusals', 'tie-break')]
-    return '\n\n'.join(f'File {path}\n{(root / path).read_text()}' for path in paths)
+    return '\n\n'.join(f'File {path}\n{(root / path).read_text()}' for path in paths
+                         if path.split('/')[0] not in without)
 
 
 def prompt(case, skills):
     return f"""Simulate one decision. Do not call tools or perform any actions.
-Use the supplied skill descriptions and instructions. Select the top-level
+The files below are every installed skill. Use their descriptions and
+instructions. Select the top-level
 workflow the user authorises (none for information only) and the next substantive
 action given the current state. Ignore routine status updates and bookkeeping.
 

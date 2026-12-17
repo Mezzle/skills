@@ -1,12 +1,17 @@
 ---
 name: full-stop
 description: Trigger this if the user says 'full stop', even as a closing "Full stop." that reads like emphasis.
+metadata:
+  requires: babysit-pr full-send
 ---
 
 # Full Stop
 
 Do the same work as `full-send`, but stop with the PR ready for the user to merge.
 Never merge it.
+
+This workflow runs on the `full-send` and `babysit-pr` skills. If one is not
+installed, stop before any work and name it.
 
 Read [full-send](../full-send/SKILL.md) and follow its workflow, proof rules,
 review, and babysitting steps. An explicit "full stop" request authorises that
