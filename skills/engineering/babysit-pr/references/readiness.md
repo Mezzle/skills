@@ -23,8 +23,8 @@ pass.
 - All approvals required by the target branch are satisfied. Check GitHub's
   review decision and applicable rules. A missing decision alone proves
   neither that approval is required nor that it was granted.
-- Any security review the user requested covers the current behaviour and
-  has no open material findings.
+- Any security review the user requested finished without `incomplete`,
+  covers the current behaviour and has no open material findings.
 - The branch is up to date with its target and GitHub confirms mergeability
   under branch protection. If base commits since the last green run touch
   this PR's files, update the branch and get a new green run.
