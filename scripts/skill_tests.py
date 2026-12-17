@@ -16,7 +16,7 @@ import urllib.parse
 import yaml
 
 import pr_workflow
-from eval_results import show_results
+from eval_results import RECORD, SUITES, fingerprint, show_results
 
 ROOT = Path(__file__).resolve().parents[1]
 PROMOTED = {'engineering', 'productivity', 'misc'}
@@ -331,10 +331,7 @@ def behavioural(args):
     schema = pr_workflow.SCHEMA if workflow else SCHEMA
     if workflow:
         skills = pr_workflow.instructions(ROOT / 'skills/engineering')
-        skill_bytes = skills.encode()
-    else:
-        skill_bytes = (ROOT / SKILL / 'SKILL.md').read_bytes()
-    skill_hash = hashlib.sha256(skill_bytes).hexdigest()
+    skill_hash = fingerprint(suite, ROOT)
     cases = json.loads((ROOT / f'tests/cases/{suite}.json').read_text())
     if args.case:
         cases = [case for case in cases if case['id'] in args.case]
@@ -432,6 +429,8 @@ def main():
     results.add_argument('--history', action='store_true', help='Also list earlier case attempts')
     results.add_argument('--json', action='store_true', help='Print a machine-readable report')
     results.add_argument('--check', action='store_true', help='Exit non-zero for failed, missing or stale evaluations')
+    results.add_argument('--suite', choices=list(SUITES), help='Limit the report, check and record to one suite')
+    results.add_argument('--record', action='store_true', help=f'Append a row per suite and provider to {RECORD}')
     live = sub.add_parser('behaviour', help='Runs the selected CLI using its existing login and model allowance')
     live.add_argument('--suite', choices=['security-review', 'pr-workflow'], default='security-review')
     live.add_argument('--provider', choices=['codex', 'claude'], default='codex')

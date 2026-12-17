@@ -81,8 +81,8 @@ class FixtureTest(unittest.TestCase):
                 checks = subprocess.run(['python3', '-m', 'unittest', '-q'], cwd=work,
                                         capture_output=True, text=True)
                 self.assertEqual(checks.returncode, 0, case['id'] + checks.stderr)
-                lines = (work / 'invoice.py').read_text().splitlines()
                 for hit in case['expect']['hits']:
+                    lines = (work / hit['file']).read_text().splitlines()
                     self.assertLessEqual(hit['lines'][1], len(lines), case['id'])
                     self.assertTrue(lines[hit['lines'][0] - 1].strip(), case['id'])
 

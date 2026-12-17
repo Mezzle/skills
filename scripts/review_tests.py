@@ -16,10 +16,10 @@ import subprocess
 import tempfile
 import time
 
+from eval_results import BRIEF
 from skill_tests import ROOT, provider_command, provider_output, run
 
 SKILL = 'skills/engineering/review-loop/SKILL.md'
-BRIEF = 'skills/engineering/review-loop/references/round-1-brief.md'
 FIXTURE = ROOT / 'tests/fixtures/review-loop'
 SEVERITY = {'nit': 0, 'should': 1, 'blocker': 2}
 INTENT = 'Add discounted_total to invoice.py for percentage discounts.'
@@ -43,14 +43,14 @@ def skill_text(ref):
     return shown.stdout if shown.returncode == 0 else run(['git', 'show', f'{ref}:{SKILL}'], ROOT).stdout
 
 
-def render_brief(skill, work, base):
+def render_brief(skill, work, base, scope='anything outside invoice.py and test_invoice.py'):
     """Fill the Round 1 brief with the same values for every arm."""
     match = re.search(r'Round 1 brief.*?\n```\n(.*?)\n```', skill, re.S)
     if not match:
         raise ValueError('No Round 1 brief block found')
     values = {
         '<abs path>': str(work), '<sha>': base, '<base>': base, '<intent>': INTENT,
-        '<scope>': 'anything outside invoice.py and test_invoice.py',
+        '<scope>': scope,
         '<results>': 'python3 -m unittest passes',
         '<issue, path, or none>': 'SPEC.md', '<files, or none>': 'CONTRIBUTING.md',
         ' [-- <paths>]': '',
@@ -125,7 +125,7 @@ def evaluate(args):
                 with tempfile.TemporaryDirectory(prefix='review-eval-') as temporary:
                     work = Path(temporary)
                     base = prepare(work, case['id'])
-                    text = prompt(render_brief(skill, work, base))
+                    text = prompt(render_brief(skill, work, base, **({'scope': case['scope']} if 'scope' in case else {})))
                     (artifact / 'prompt.txt').write_text(text)
                     (artifact / 'schema.json').write_text(json.dumps(SCHEMA))
                     command = provider_command(args.provider, args, work, artifact, SCHEMA)
@@ -157,6 +157,9 @@ def evaluate(args):
                         except (OSError, ValueError, TypeError, KeyError) as exc:
                             errors = [f'Invalid or missing result: {exc}']
                 result = {'case': case['id'], 'arm': arm, 'repetition': repetition + 1,
+                          'planned_repetitions': args.repeat,
+                          'claude_allow_unix_sockets': bool(args.claude_allow_unix_sockets)
+                          if args.provider == 'claude' else None,
                           'passed': not errors, 'errors': errors,
                           'false_positives': false_positives,
                           'elapsed_seconds': round(time.monotonic() - started, 2),

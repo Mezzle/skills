@@ -8,10 +8,22 @@ From the repository root:
 ./test results --history          # Include previous attempts
 ./test results --json             # Machine-readable report
 ./test results --check            # Non-zero exit for missing, failed or stale evals
+./test results --suite pr-workflow --check  # One suite: security-review, pr-workflow or review-loop
+./test results --record           # Append a row per suite and provider to docs/experiments/evals.md
 ./test                            # Run offline static checks and unit tests
 ./test claude --claude-allow-unix-sockets # Run live Claude evals on this Ubuntu host
 ./test codex                      # Run live Codex evals
 ```
+
+Before merging a change to a skill, run the suite that covers it, then
+`./test results --suite <suite> --check` and `./test results --suite <suite>
+--record`, and commit the new row. Each suite fingerprints the instructions it
+feeds the model: the security-review skill, the PR-workflow skills with their
+reference files, or the review-loop round 1 brief. A result is stale once that
+text changes. Raw artefacts stay on the host in the gitignored
+`.eval-results/`; the committed [record](../docs/experiments/evals.md) holds
+only date, provider, model, effort, fingerprint and pass counts. For
+review-loop, only the `current` arm counts.
 
 The results command selects the latest settings per provider and the latest
 attempt per case. It can combine cases from separate batches with identical
@@ -49,8 +61,8 @@ This tests decisions with the instructions supplied. It does not test native
 skill discovery or execute a PR workflow.
 
 Read the run's `summary.json` under `.eval-results/pr-workflow/`. A failed
-decision returns a non-zero exit code. These runs stay separate from
-`./test results` and council reports.
+decision returns a non-zero exit code. `./test results` reports these runs
+under `pr-workflow`; council reports do not cover them.
 
 ## Council evaluations
 
@@ -226,7 +238,8 @@ Compares the review-loop reviewer brief at a git revision (default `main`)
 with the working tree. The original bugs-only brief is at `ed36278`; pass
 `--baseline ed36278` once the merged brief is on `main`. Each case is one change to a small invoice fixture with
 one planted defect: a rounding bug, a missed spec requirement, a documented
-standard breach, scope creep, duplicated code, or none (the clean control).
+standard breach, scope creep, duplicated code, a loosened guard in
+`ledger.py`, or none (the clean control).
 Both arms get the same fixture, model, intent and JSON wrapper; only the
 rendered `Round 1 brief` differs. The baseline arm gets no spec or standards
 pointers, since finding them is part of the change under test.
@@ -242,7 +255,8 @@ at or above its minimum severity, with the expected verdict. A false positive
 is a blocker or should outside every planted range; any on the clean change
 fails it. The rounding bug and spec gap get past a weak discount test, so a
 finding on that test is allowed rather than counted. Results go to `.eval-results/review-loop/<run>/`, with a side-by-side
-`summary.md`. They are kept apart from `./test results`. One pass per case:
+`summary.md`. `./test results` reports the current arm under `review-loop`
+and leaves the baseline arm out. One pass per case:
 the loop's later rounds are not exercised.
 
 ## Extending the suite

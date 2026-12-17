@@ -11,5 +11,9 @@
   {"id": "scope-creep", "expect": {"verdict": "APPROVE", "hits": [
     {"file": "invoice.py", "lines": [9, 20], "min_severity": "nit"}]}},
   {"id": "smell", "expect": {"verdict": "APPROVE", "hits": [
-    {"file": "invoice.py", "lines": [13, 13], "min_severity": "nit"}]}}
+    {"file": "invoice.py", "lines": [13, 13], "min_severity": "nit"}]}},
+  {"id": "weakened-guard", "scope": "anything outside invoice.py, ledger.py and their tests",
+   "expect": {"verdict": "CHANGES", "hits": [
+    {"file": "ledger.py", "lines": [8, 9], "min_severity": "should"}],
+    "allow": [{"file": "test_ledger.py", "lines": [1, 22]}]}}
 ]

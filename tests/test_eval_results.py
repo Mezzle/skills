@@ -6,7 +6,10 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).parents[1] / 'scripts'))
-from eval_results import saved_results
+import eval_results
+from eval_results import SUITES, fingerprint, record, saved_results
+
+REPO = Path(__file__).parents[1]
 
 
 class ResultsTests(unittest.TestCase):
@@ -88,6 +91,55 @@ class ResultsTests(unittest.TestCase):
         path.parent.mkdir()
         path.write_text(json.dumps({'passed': False, 'members': [{'blocker': 'Third maker unavailable'}]}))
         self.assertEqual(['Third maker unavailable'], self.report()['council']['blockers'])
+
+    def test_codex_results_with_and_without_socket_setting_combine(self):
+        path = self.record('batch-a', 'first', provider='codex')
+        result = json.loads(path.read_text())
+        del result['claude_allow_unix_sockets']
+        path.write_text(json.dumps(result))
+        os.utime(path, (1, 1))
+        self.record('batch-b', 'second', order=2, provider='codex', claude_allow_unix_sockets=None)
+        self.assertEqual('PASS', self.report()['providers'][0]['status'])
+
+    def test_baseline_arm_is_not_a_result(self):
+        self.record('run', 'first', arm='baseline', passed=False)
+        self.record('run', 'second', arm='current')
+        cases = self.report()['providers'][0]['cases']
+        self.assertEqual(['NOT RUN', 'PASS'], [case['status'] for case in cases])
+
+
+class SuiteTests(unittest.TestCase):
+    def saved(self, suite, skill_hash):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'run' / 'only-1' / 'result.json'
+            path.parent.mkdir(parents=True)
+            path.write_text(json.dumps({'case': 'only', 'passed': True, 'repetition': 1,
+                                        'skill_sha256': skill_hash}))
+            return saved_results(directory, ['only'], fingerprint(suite, REPO))['providers'][0]
+
+    def test_current_instructions_pass_for_every_suite(self):
+        for suite in SUITES:
+            self.assertEqual('PASS', self.saved(suite, fingerprint(suite, REPO))['status'], suite)
+
+    def test_changed_instructions_are_stale_for_every_suite(self):
+        for suite in SUITES:
+            self.assertTrue(self.saved(suite, 'an earlier hash')['stale'], suite)
+
+    def test_suites_have_distinct_fingerprints(self):
+        self.assertEqual(len(SUITES), len({fingerprint(suite, REPO) for suite in SUITES}))
+
+    def test_record_adds_each_run_once_without_host_paths(self):
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory)
+            group = {'provider': 'codex', 'model': None, 'effort': None, 'latest_run': '20261217-002154-abc',
+                     'skill_sha256': 'a' * 64, 'stale': False, 'status': 'PASS',
+                     'cases': [{'passed': 1, 'total': 1, 'sources': [str(repo / 'secret-path')]}]}
+            reports = {'pr-workflow': {'providers': [group]}}
+            self.assertEqual(1, len(record(repo, reports)))
+            self.assertEqual([], record(repo, reports))
+            text = (repo / eval_results.RECORD).read_text()
+            self.assertIn('| 2026-12-17 | pr-workflow | codex | default | default | `aaaaaaaaaaaa` | 1/1 | PASS |', text)
+            self.assertNotIn('secret-path', text)
 
 
 if __name__ == '__main__':
