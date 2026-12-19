@@ -40,6 +40,7 @@ your next turn.
 Adapted from Theo Browne's [tstack](https://github.com/t3dotgg/tstack) (MIT, see [NOTICE](NOTICE)).
 
 - [babysit-pr](skills/engineering/babysit-pr/SKILL.md) — watch a PR through CI and review bots, fix the real findings.
+- [chestertons-fence](skills/engineering/chestertons-fence/SKILL.md) — find out why odd code exists before removing it, and label the choices the next reader would question.
 - [council](skills/engineering/council/SKILL.md) — get review from three models on different providers, loop until they agree, for at most three rounds.
 - [file-pr](skills/engineering/file-pr/SKILL.md) — file a short PR that leads with the problem, shows the change in a visual, proves it works with before-and-after evidence (screenshots for visible changes), and gives merge danger. The description shape is adapted from Matt Pocock's [`pr`](https://github.com/mattpocock/skills) skill (MIT, see [NOTICE](NOTICE)).
 - [frontier-models](skills/engineering/frontier-models/SKILL.md) — check the current models from the major labs before naming, choosing or configuring one, from a dated local snapshot refreshed against each lab's own pages.

@@ -2,6 +2,7 @@
   "name": "mezzle-skills",
   "skills": [
     "./skills/engineering/babysit-pr",
+    "./skills/engineering/chestertons-fence",
     "./skills/engineering/council",
     "./skills/engineering/file-pr",
     "./skills/engineering/frontier-models",
