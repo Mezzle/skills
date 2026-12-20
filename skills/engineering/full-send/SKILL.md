@@ -93,8 +93,10 @@ cannot select its access programme; select it explicitly on the rest. If
 none remains, the security review is `incomplete`.
 
 Answer its findings as `review-loop` does, and send fixes back for its
-rechecks. Its result goes to readiness. A later change that alters a
-security assumption goes back to the same reviewer before pushing.
+rechecks. Its result goes to readiness. Before each later push, repeat the
+gate for changes since its last answer. If it changes from no to yes, draw a
+security reviewer and finish the review. If a review already ran, send any
+change that alters a security assumption to the same reviewer before pushing.
 
 ## Review coverage
 
