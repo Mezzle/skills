@@ -85,12 +85,14 @@ merge gate straight away.
 Run `security-review` on the rebased diff, on a reviewer drawn at random
 from the security reviewers, with `bash -c 'echo $((RANDOM % <n>))'`:
 
-- GPT with Daybreak Blue access.
-- Claude with CVP Defense Access, such as Claude Mythos.
+- GPT models with Daybreak Blue access, such as GPT Sol and GPT Luna.
+- Claude models labelled CVP Defense Access, such as Mythos, Opus and Sonnet.
 
-Drop the author's family while another remains. Drop any whose route
-cannot select its access programme; select it explicitly on the rest. If
-none remains, the security review is `incomplete`.
+Use currently available models, not just these examples. Drop the author's
+family while another remains. Keep only routes that can select the access
+programme or a model labelled with it. Select the programme or labelled model
+explicitly, and verify the access on the actual run. If none remains, or the
+run cannot verify the required access, the security review is `incomplete`.
 
 Answer its findings as `review-loop` does, and send fixes back for its
 rechecks. Its result goes to readiness. Before each later push, repeat the
