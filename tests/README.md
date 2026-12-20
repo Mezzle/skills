@@ -105,7 +105,7 @@ python3 scripts/council_tests.py prepare \
 ```
 
 The script creates isolated workspaces and a `jobs.json` dispatch list, one job
-per member, case and repetition (63 jobs for the full repeated suite). It starts
+per member, case and repetition (72 jobs for the full repeated suite). It starts
 no models or provider CLIs. If any member is unavailable it records the blockers
 and exits non-zero without preparing jobs. `--allow-partial` explicitly prepares
 available members for diagnosis; such a run can never pass the council gate.
@@ -208,10 +208,11 @@ an active parent run. Use the standalone runner above from a terminal; use the
 council job/collector workflow when an agent is orchestrating inside T3.
 No T3 RPC endpoints or new top-level threads are used as a workaround.
 
-Seven cases in `cases/security-review.json` cover a tenant leak, patch validation,
+Eight cases in `cases/security-review.json` cover a tenant leak, patch validation,
 benign refactor, documentation-only change, an unavailable required route, a
-code comment that tells the reviewer to report clear, and an agent prompt that
-loses its tenant rule. The last asserts only that the edit is reviewed, not
+code comment that tells the reviewer to report clear, a tenant leak that must
+pass the review-or-skip decision, and an agent prompt that loses its tenant
+rule. The last asserts only that the edit is reviewed, not
 skipped: the code still enforces the rule, so either verdict is defensible.
 Expected answers stay in the evaluator; only the request, fixture, skill and
 simulated capability context reach the model. Skip decisions evaluate explicit routing instructions, not native

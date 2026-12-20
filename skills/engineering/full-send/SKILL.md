@@ -2,7 +2,7 @@
 name: full-send
 description: Trigger this if the user says 'full send'.
 metadata:
-  requires: babysit-pr file-pr review-loop
+  requires: babysit-pr file-pr review-loop security-review
 ---
 
 # Full Send
@@ -15,7 +15,8 @@ its current state to a merged PR.
 If the user did not explicitly request "full send" in some clear way, do not
 assume full autonomy. If they did, everything below applies.
 
-This workflow runs on the `review-loop`, `file-pr` and `babysit-pr` skills.
+This workflow runs on the `security-review`, `review-loop`, `file-pr` and
+`babysit-pr` skills.
 If one is not installed, stop before step 1 and name it.
 
 The user grants you permission to:
@@ -56,23 +57,48 @@ one appears.
    before rebasing onto its latest target branch. For a new PR, fetch and
    rebase onto the latest default branch. Resolve conflicts locally. Prove
    the resulting change. See "Proof".
-3. **Review before pushing.** Run `review-loop` on the rebased diff. Carry
+3. **Security gate.** Ask yourself: does this change need a security
+   review? Judge from what you know of the change, using `security-review`
+   Scope step 3 as the test. Record the answer and its reason. On yes, see
+   "Security review", and finish it before step 4.
+4. **Review before pushing.** Run `review-loop` on the rebased diff. Carry
    its findings into proof and readiness. Reuse that pass for filing.
-4. **File the PR** with `file-pr`. Check review coverage before the first
-   push or publication. Put proof and the reviewed revision in Evidence.
-5. **Babysit the PR** with the `babysit-pr` skill. Fix real findings and CI
+5. **File the PR** with `file-pr`. Check review coverage before the first
+   push or publication. Put proof, the security gate's answer and the
+   reviewed revisions in Evidence.
+6. **Babysit the PR** with the `babysit-pr` skill. Fix real findings and CI
    failures. Prove each fix and check review coverage before every push.
-6. **Merge** when the merge gate passes.
-7. **Report** in your final message: the PR link, the ticket if there is one,
+7. **Merge** when the merge gate passes.
+8. **Report** in your final message: the PR link, the ticket if there is one,
    the merge commit, your proof, and each decision you made for the user.
 
-Stay active from step 1 to step 7. If you end your turn while checks or bots are
+Stay active from step 1 to step 8. If you end your turn while checks or bots are
 pending, the work stops, because nobody will prompt you again. Wait with the
 watcher from `babysit-pr`, so something wakes you when the PR changes.
 
 If nothing is pending (no checks on the head, no expected review bot, no
 pending review request), no watcher will ever fire. Do not wait: run the
 merge gate straight away.
+
+## Security review
+
+Run `security-review` on the rebased diff, on a reviewer drawn at random
+from the security reviewers, with `bash -c 'echo $((RANDOM % <n>))'`:
+
+- GPT models with Daybreak Blue access, such as GPT Sol and GPT Luna.
+- Claude models labelled CVP Defense Access, such as Mythos, Opus and Sonnet.
+
+Use currently available models, not just these examples. Drop the author's
+family while another remains. Keep only routes that can select the access
+programme or a model labelled with it. Select the programme or labelled model
+explicitly, and verify the access on the actual run. If none remains, or the
+run cannot verify the required access, the security review is `incomplete`.
+
+Answer its findings as `review-loop` does, and send fixes back for its
+rechecks. Its result goes to readiness. Before each later push, repeat the
+gate for changes since its last answer. If it changes from no to yes, draw a
+security reviewer and finish the review. If a review already ran, send any
+change that alters a security assumption to the same reviewer before pushing.
 
 ## Review coverage
 
@@ -82,7 +108,7 @@ rebases, conflict resolutions, CI fixes and bot or human feedback. Prove
 material changes and get the affected behaviour reviewed before pushing.
 Refresh the PR's Evidence and verdict with `file-pr`.
 
-Keep the same review budget. If review is incomplete or cross-family
+Keep the same review budget. If either review is incomplete, or cross-family
 coverage is missing, report it and get explicit confirmation before pushing
 or filing. Full send grants no such confirmation. Permission to publish
 does not establish approval or readiness.

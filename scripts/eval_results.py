@@ -6,7 +6,7 @@ from pathlib import Path
 import pr_workflow
 
 BRIEF = 'skills/engineering/review-loop/references/round-1-brief.md'
-SECURITY = 'skills/in-progress/security-review/SKILL.md'
+SECURITY = 'skills/engineering/security-review/SKILL.md'
 # Suite name -> where its runs are saved under the output directory.
 SUITES = {'security-review': '.', 'pr-workflow': 'pr-workflow', 'review-loop': 'review-loop'}
 RECORD = 'docs/experiments/evals.md'
