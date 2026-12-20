@@ -96,7 +96,7 @@ From each lab, keep only its highest-ranked remaining line on the
 [Artificial Analysis Intelligence
 Index](https://artificialanalysis.ai/leaderboards/models). When that line is
 Fable and Mythos, run Mythos: Fable does not carry CVP Defense Access. If
-you cannot tell the author's line, drop the lab's highest-ranked line. A line
+you cannot tell the author's line, drop the author's whole lab. A line
 the index does not list ranks below every listed line; break ties with the
 same random draw.
 Select the programme or labelled model explicitly, and verify the access on
