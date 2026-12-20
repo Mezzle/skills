@@ -95,7 +95,10 @@ Opus. Claude Fable and Claude Mythos are one line. Drop the author's line.
 From each lab, keep only its highest-ranked remaining line on the
 [Artificial Analysis Intelligence
 Index](https://artificialanalysis.ai/leaderboards/models). When that line is
-Fable and Mythos, run Mythos: Fable does not carry CVP Defense Access.
+Fable and Mythos, run Mythos: Fable does not carry CVP Defense Access. If
+you cannot tell the author's line, drop the lab's highest-ranked line. A line
+the index does not list ranks below every listed line; break ties with the
+same random draw.
 Select the programme or labelled model explicitly, and verify the access on
 the actual run. If none remains, or the run cannot verify the required
 access, the security review is `incomplete`.
