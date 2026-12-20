@@ -66,8 +66,9 @@ assumption reopens the findings it touches.
 
 Review on the model and route the request names, else the current one. When
 you wrote the change under review, hand the review to a fresh subagent that
-gets this skill and the scope but none of your history, on another model
-family where a route runs one. It reviews read-only and starts no subagents.
+gets this skill and the scope but none of your history, on the model the
+caller names, else on another model family where a route runs one. It
+reviews read-only and starts no subagents.
 With no subagent route, review inline and report it as self-reviewed.
 
 A required model, route or access programme that you cannot show ran is
