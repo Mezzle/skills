@@ -97,8 +97,8 @@ From each lab, keep only its highest-ranked remaining line on the
 Index](https://artificialanalysis.ai/leaderboards/models). When that line is
 Fable and Mythos, run Mythos: Fable does not carry CVP Defense Access. If
 you cannot tell the author's line, drop the author's whole lab. A line
-the index does not list ranks below every listed line; break ties with the
-same random draw.
+the index does not list ranks below every listed line. Break a tie within a
+lab with the same random draw, so each lab keeps one line.
 Select the programme or labelled model explicitly, and verify the access on
 the actual run. If none remains, or the run cannot verify the required
 access, the security review is `incomplete`.
