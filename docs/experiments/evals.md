@@ -9,3 +9,7 @@ first 12 characters of the SHA-256 of the instructions the suite fed the model.
 | 2026-12-17 | security-review | codex | default | default | `1620c6909009` | 7/7 | PASS |
 | 2026-12-17 | pr-workflow | codex | default | default | `e53e4e091295` | 6/6 | PASS |
 | 2026-12-17 | review-loop | codex | default | default | `854f3e150b20` | 7/7 | PASS |
+| 2026-12-20 | security-review | claude | opus | high | `8ca00945f3a6` | 8/8 | PASS |
+| 2026-12-20 | security-review | codex | default | default | `8ca00945f3a6` | 8/8 | PASS |
+| 2026-12-20 | pr-workflow | claude | opus | high | `2371f7be86be` | 7/7 | PASS |
+| 2026-12-20 | pr-workflow | codex | default | default | `2371f7be86be` | 7/7 | PASS |
