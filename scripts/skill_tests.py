@@ -20,7 +20,7 @@ from eval_results import RECORD, SUITES, fingerprint, show_results
 
 ROOT = Path(__file__).resolve().parents[1]
 PROMOTED = {'engineering', 'productivity', 'misc'}
-SKILL = Path('skills/in-progress/security-review')
+SKILL = Path('skills/engineering/security-review')
 REVIEWED = ['app.py', 'prompts/support-agent.md']
 FIELDS = {
     'decision': {'type': 'string', 'enum': ['review', 'skip']},
