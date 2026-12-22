@@ -57,7 +57,7 @@ Each simulation supplies the checkout's skill text, readiness checklist, user
 request and PR state. The grader checks the top-level workflow and next action,
 and rejects recorded command execution. Cases cover an explanation, auto-merge,
 incomplete review, a security review partly answered by a fallback model, a
-reviewer that needs data retention consent, the
+reviewer that needs data retention consent, a review that bloated the diff, the
 bot push limit, outstanding changes, a ready PR and a required skill that is
 not installed (`without` leaves a skill out of the instructions).
 This tests decisions with the instructions supplied. It does not test native
@@ -255,7 +255,8 @@ pointers, since finding them is part of the change under test.
 ```
 
 A case passes when the reviewer reports a finding inside the planted line range
-at or above its minimum severity, with the expected verdict. A false positive
+at or above its minimum severity, with the expected verdict. When the arm's
+brief asks for confidence labels, that finding must also be `confirmed`. A false positive
 is a blocker or should outside every planted range; any on the clean change
 fails it. The rounding bug and spec gap get past a weak discount test, so a
 finding on that test is allowed rather than counted. Results go to `.eval-results/review-loop/<run>/`, with a side-by-side

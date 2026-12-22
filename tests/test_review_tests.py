@@ -31,6 +31,13 @@ class GradeTest(unittest.TestCase):
         errors, _ = suite.grade(CASES['bug'], {'verdict': 'CHANGES', 'findings': [finding(14, 'nit')]})
         self.assertTrue(any('Missed' in error for error in errors))
 
+    def test_labelled_answer_must_confirm_the_planted_bug(self):
+        def answer(**label):
+            return {'verdict': 'CHANGES', 'findings': [{**finding(14), **label}]}
+        self.assertEqual(suite.grade(CASES['bug'], answer(confidence='confirmed'), True), ([], 0))
+        self.assertTrue(suite.grade(CASES['bug'], answer(confidence='plausible'), True)[0])
+        self.assertIn('Malformed finding', suite.grade(CASES['bug'], answer(), True)[0])
+
     def test_accepts_path_prefix(self):
         answer = {'verdict': 'CHANGES', 'findings': [finding(13, file='./invoice.py')]}
         self.assertEqual(suite.grade(CASES['standards'], answer), ([], 0))

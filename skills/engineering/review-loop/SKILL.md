@@ -125,9 +125,17 @@ round.
 ## 3. Answer findings
 
 Check each finding and severity yourself. Another path, rare case, or
-small cost is a nit, whatever label it came with. Log a severity you
-lower as `disagree:` with the reason. It stays open at its old severity
-until the reviewer accepts the change.
+small cost is a nit, whatever label it came with, except on risky ground
+(security, permissions, auth, data loss, state/concurrency), where impact
+decides. Log a severity you lower as `disagree:` with the reason. It stays
+open at its old severity until the reviewer accepts the change.
+
+A `plausible` finding is different. Check it before you change code for it,
+even when the verdict is APPROVE. If the check shows a real defect, treat it
+as confirmed. Otherwise change nothing, log it `declined:` with what you
+checked, and it is closed: it needs no acceptance and no round. A plausible
+blocker or should on risky ground gets no such pass. Answer it like a
+confirmed one.
 
 - Agree: smallest fix. Prefer delete or narrow over new lock, cache,
   helper, or option. Fix the case that happened. Add one focused test
@@ -136,8 +144,13 @@ until the reviewer accepts the change.
 - Out of scope or nit: decline in one line. List as follow-up.
 - Smell: take the fix only if it shrinks the diff.
 
-Update the ledger. Re-run checks and `git diff --shortstat <base>`. If
-review grew the diff, cut first. Do not agree just to end the loop.
+Update the ledger. Re-run checks. Compare the size of the whole scoped change
+with its size before round 1: `git diff --shortstat <base> [-- <paths>]` plus
+the lines in untracked files, which that command leaves out. If review grew
+it, cut first. If the growth is still meaningfully more than confirmed
+findings needed, stop: no more fixes or rounds. Give the user the size before
+and after and what drove it, and ask how to go on. This is not approval. Do
+not agree just to end the loop.
 
 ## 4. Next round
 

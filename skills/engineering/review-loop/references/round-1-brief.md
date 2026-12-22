@@ -22,18 +22,28 @@ axes. Judge each on its own: a clean axis never offsets a failing one.
   Generality, Message Chains, Middle Man, Refused Bequest. A documented
   standard overrides a smell. Skip what tooling enforces.
 Hold to the smallest change. Other paths, rare cases, small perf, extra
-compat: nits.
+compat: nits. The exception is risky ground: security, permissions, auth, data
+loss and state/concurrency. Rate a rare case there by its impact.
+Ask for a test only when you name the realistic regression and why existing
+checks miss it, and never for UI polish or a nit.
 blocker = intended case wrong, or a spec requirement missing or wrong.
 should = real bug callers will hit, in intent, or a documented-standard breach.
 nit = smells, scope creep, the rest.
-Only nits: APPROVE, unless there are a lot of them.
+Label how sure you are of each finding:
+confirmed = you can show it. For wrong behaviour, trace or run the failing path
+and state the input and the wrong result. For anything else, quote the spec
+line, rule or code that shows it.
+plausible = it could be true but you have not shown it. Try to settle it
+first; if you can't, say what would.
+CHANGES needs a confirmed blocker or should, a plausible one on risky ground,
+or a lot of nits. Otherwise APPROVE, and still list every finding.
 Reply with every axis section, in this order, "none" if it has no findings:
 VERDICT: APPROVE or CHANGES
 Bugs:
-B1 [blocker|should|nit] <file>:<line> <claim>. Fix: <suggestion>
+B1 [blocker|should|nit] [confirmed|plausible] <file>:<line> <claim>. Fix: <suggestion>
 Spec (<spec source, or "intent only: no spec">):
-SP1 [blocker|should|nit] <file>:<line> <claim>. Fix: <suggestion>
+SP1 [blocker|should|nit] [confirmed|plausible] <file>:<line> <claim>. Fix: <suggestion>
 Standards:
-ST1 [blocker|should|nit] <file>:<line> <claim>. Fix: <suggestion>
+ST1 [blocker|should|nit] [confirmed|plausible] <file>:<line> <claim>. Fix: <suggestion>
 Ids are stable across rounds; the prefix names the axis.
 ```
