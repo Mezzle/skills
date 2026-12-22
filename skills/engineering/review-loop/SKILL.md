@@ -125,16 +125,17 @@ round.
 ## 3. Answer findings
 
 Check each finding and severity yourself. Another path, rare case, or
-small cost is a nit, whatever label it came with. Log a severity you
+small cost is a nit, whatever label it came with, except on risky ground
+(security, permissions, auth, data loss, state/concurrency), where impact
+decides. Log a severity you
 lower as `disagree:` with the reason. It stays open at its old severity
 until the reviewer accepts the change.
 
 Check a `plausible` finding before you change code for it, even when the
 verdict is APPROVE. If the check shows a real defect, treat it as confirmed.
 Otherwise change nothing, log what you checked, and it blocks nothing. A
-plausible blocker or should about security, permissions, auth, data loss or
-state/concurrency gets no such pass: answer it like a confirmed one, and it
-stays open until the reviewer accepts.
+plausible blocker or should on risky ground gets no such pass: answer it like
+a confirmed one, and it stays open until the reviewer accepts.
 
 - Agree: smallest fix. Prefer delete or narrow over new lock, cache,
   helper, or option. Fix the case that happened. Add one focused test

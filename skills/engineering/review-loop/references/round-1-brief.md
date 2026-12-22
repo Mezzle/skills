@@ -22,10 +22,10 @@ axes. Judge each on its own: a clean axis never offsets a failing one.
   Generality, Message Chains, Middle Man, Refused Bequest. A documented
   standard overrides a smell. Skip what tooling enforces.
 Hold to the smallest change. Other paths, rare cases, small perf, extra
-compat: nits. Ask for a test only when you name the realistic regression and
-why existing checks miss it. Never ask for one on UI polish or nits, or on a
-rare case unless it touches security, permissions, auth, data loss or
-state/concurrency.
+compat: nits. The exception is risky ground: security, permissions, auth, data
+loss and state/concurrency. Rate a rare case there by its impact.
+Ask for a test only when you name the realistic regression and why existing
+checks miss it, and never for UI polish or a nit.
 blocker = intended case wrong, or a spec requirement missing or wrong.
 should = real bug callers will hit, in intent, or a documented-standard breach.
 nit = smells, scope creep, the rest.
@@ -35,8 +35,7 @@ rule it breaks. State the input and the wrong result.
 plausible = it could be true but you have not shown it. Try to settle it
 first; if you can't, say what would.
 Only nits: APPROVE, unless there are a lot of them. Plausible findings alone:
-APPROVE and still list them, unless one is a blocker or should about security,
-permissions, auth, data loss or state/concurrency.
+APPROVE and still list them, unless one is a blocker or should on risky ground.
 Reply with every axis section, in this order, "none" if it has no findings:
 VERDICT: APPROVE or CHANGES
 Bugs:
