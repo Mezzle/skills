@@ -80,12 +80,11 @@ The monitor is the Monitor tool (`timeout_ms: 3600000`).
 ## Reviews
 
 Act on new checks and comments since the latest push. Older human change
-requests still count until cleared: address them yourself before you ask the
-user. Verify every bot finding against the source before changing code. Fix
-real findings and CI failures, and distinguish repository failures from
-infrastructure flakes. Answer a bot's false positive, or a bot finding not
-worth addressing, with a written reason and resolve its thread. Use the
-`leaving-pr-comments` skill for every comment.
+requests still count until cleared. Verify every bot finding against the
+source before changing code. Fix real findings and CI failures, and
+distinguish repository failures from infrastructure flakes. Answer a bot's
+false positive, or a bot finding not worth addressing, with a written reason
+and resolve its thread. Use the `leaving-pr-comments` skill for every comment.
 
 When a fix changes behaviour, update the PR description as `file-pr`
 describes before you request the bots again.
