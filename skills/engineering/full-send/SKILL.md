@@ -92,6 +92,10 @@ Use currently available models, not just these examples. Keep only routes
 that can select the access programme or a model labelled with it. Treat each
 model line, all its versions, as one model: GPT Sol, Claude Fable, Claude
 Opus. Claude Fable and Claude Mythos are one line. Drop the author's line.
+Access belongs to a version, not a line, and a newer version may lack it: a
+version is covered when its lab states that the programme covers it and a
+route can run it with that access. An accepted or echoed programme setting
+does not prove coverage. Drop every line with no covered version.
 From each lab, keep only its highest-ranked remaining line on the
 [Artificial Analysis Intelligence
 Index](https://artificialanalysis.ai/leaderboards/models). When that line is
@@ -99,9 +103,14 @@ Fable and Mythos, run Mythos: Fable does not carry CVP Defense Access. If
 you cannot tell the author's line, drop the author's whole lab. A line
 the index does not list ranks below every listed line. Break a tie within a
 lab with the same random draw, so each lab keeps one line.
+Run the drawn line's newest covered version.
 Select the programme or labelled model explicitly, and verify the access on
-the actual run. If none remains, or the run cannot verify the required
-access, the security review is `incomplete`.
+the actual run. The security review is `incomplete` if any of these holds:
+
+- No line remains.
+- The run cannot verify the required access.
+- The run cannot show that the selected version answered every part of the
+  review. A fallback model answering any part means it cannot.
 
 Answer its findings as `review-loop` does, and send fixes back for its
 rechecks. Its result goes to readiness. Before each later push, repeat the
