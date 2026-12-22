@@ -50,9 +50,10 @@ not a reason to keep a PR alive.
 
 ## Rebase without losing intent
 
-Rebase onto the fetched base, and resolve each conflict to keep the PR's intent
-and the base branch's newer invariants. If a conflict reveals a product or
-architecture disagreement, reconsider the disposition instead of guessing.
+Create a safe local branch or disposable worktree at the recorded head SHA.
+Rebase it onto the fetched base, and resolve each conflict to keep the PR's
+intent and the base branch's newer invariants. If a conflict reveals a product
+or architecture disagreement, reconsider the disposition instead of guessing.
 Check `git range-diff` and the final diff: no intended behaviour lost, no
 already-landed behaviour brought back.
 
