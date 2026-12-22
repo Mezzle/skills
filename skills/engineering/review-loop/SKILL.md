@@ -138,8 +138,9 @@ blocker or should on risky ground gets no such pass. Answer it like a
 confirmed one.
 
 - Agree: smallest fix. Prefer delete or narrow over new lock, cache,
-  helper, or option. Fix the case that happened. Add one focused test
-  that fails without the fix, if intent needs it.
+  helper, or option. Fix the case that happened. Keep a new test only
+  if it guards a realistic regression that existing checks miss, or the repo
+  asks for one.
 - Disagree: say why, with evidence (file:line, test, output).
 - Out of scope or nit: decline in one line. List as follow-up.
 - Smell: take the fix only if it shrinks the diff.
