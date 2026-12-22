@@ -55,7 +55,11 @@ findings, disagreements, and recommended next steps.
 
 For a code review, ask each delegate for a score out of 10, and to end with
 one line, `VERDICT: score=<n>/10 blocking=<n>`, where blocking counts the
-findings it would not merge without. Check the count against the findings
+findings it would not merge without. Have it label each finding `confirmed`
+or `plausible`, and hold back test requests, as the
+[round 1 brief](../review-loop/references/round-1-brief.md) defines. A
+missing test it may not ask for costs no score, and a `plausible` finding
+counts as blocking only where that brief says it can. Check the count against the findings
 you took from that delegate. If it declared more, re-read its reply for the
 missing ones. If the counts still differ, or you drop or rate lower any of
 its blockers, give the reason in the summary. If a delegate returned a
@@ -97,7 +101,9 @@ still open, each delegate's last score, and that the approach may need
 rethinking. The user decides what happens next.
 
 Do not let repeated reviews result in scope creep. It is your job to fight to
-keep scope limited.
+keep scope limited. Check a `plausible` finding before you change code for it.
+If review fixes make the diff meaningfully bigger than confirmed blockers
+needed, stop and ask the user before another fix or round.
 
 ## T3 Code
 

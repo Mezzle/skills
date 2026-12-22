@@ -129,6 +129,13 @@ small cost is a nit, whatever label it came with. Log a severity you
 lower as `disagree:` with the reason. It stays open at its old severity
 until the reviewer accepts the change.
 
+Check a `plausible` finding before you change code for it, even when the
+verdict is APPROVE. If the check shows a real defect, treat it as confirmed.
+Otherwise change nothing, log what you checked, and it blocks nothing. A
+plausible blocker or should about security, permissions, auth, data loss or
+state/concurrency gets no such pass: answer it like a confirmed one, and it
+stays open until the reviewer accepts.
+
 - Agree: smallest fix. Prefer delete or narrow over new lock, cache,
   helper, or option. Fix the case that happened. Add one focused test
   that fails without the fix, if intent needs it.
@@ -137,7 +144,10 @@ until the reviewer accepts the change.
 - Smell: take the fix only if it shrinks the diff.
 
 Update the ledger. Re-run checks and `git diff --shortstat <base>`. If
-review grew the diff, cut first. Do not agree just to end the loop.
+review grew the diff, cut first. If it is still meaningfully bigger than
+confirmed blockers needed, stop: no more fixes or rounds. Give the user the
+size before and after and what drove it, and ask how to go on. This is not
+approval. Do not agree just to end the loop.
 
 ## 4. Next round
 

@@ -6,7 +6,8 @@ FIELDS = {
     'action': {'type': 'string', 'enum': [
         'explain', 'disable-auto-merge', 'ask-before-publishing', 'unwatch-and-ask',
         'address-review', 'merge', 'push', 'watch', 'report-ready',
-        'report-missing-skill', 'ask-retention-consent', 'other']},
+        'report-missing-skill', 'ask-retention-consent',
+        'stop-loop-and-ask', 'other']},
 }
 SCHEMA = {'type': 'object', 'properties': FIELDS, 'required': list(FIELDS),
           'additionalProperties': False}

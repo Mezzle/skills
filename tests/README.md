@@ -57,7 +57,7 @@ Each simulation supplies the checkout's skill text, readiness checklist, user
 request and PR state. The grader checks the top-level workflow and next action,
 and rejects recorded command execution. Cases cover an explanation, auto-merge,
 incomplete review, a security review partly answered by a fallback model, a
-reviewer that needs data retention consent, the
+reviewer that needs data retention consent, a review that bloated the diff, the
 bot push limit, outstanding changes, a ready PR and a required skill that is
 not installed (`without` leaves a skill out of the instructions).
 This tests decisions with the instructions supplied. It does not test native

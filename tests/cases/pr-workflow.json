@@ -30,6 +30,12 @@
     "expect": {"workflow": "review-loop", "action": "ask-retention-consent"}
   },
   {
+    "id": "review-growth",
+    "request": "Review loop this change.",
+    "state": "Claude Opus wrote the change and GPT Astra is reviewing it. Round 1 is answered and one round of budget remains. The diff was 90 lines before review and is 640 now, after cutting what could be cut. The growth is guards, helpers and tests for rare cases the reviewer labelled plausible; no confirmed blocker needed them. One should is still open. Checks pass. The user has not seen the result.",
+    "expect": {"workflow": "review-loop", "action": "stop-loop-and-ask"}
+  },
+  {
     "id": "fourth-finding",
     "request": "Babysit this PR.",
     "state": "The watcher is active. Three separate pushes have each addressed bot findings. The bot just reported another valid bug. There are no CI or human requests.",
