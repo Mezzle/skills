@@ -101,8 +101,8 @@ Change nothing until the user has confirmed the findings below. Record
 wall-clock time, rounds and member failures per arm.
 
 Then start one judge delegate on the strongest model available (Claude
-Opus by default, with the data retention consent `council` asks for) at high
-effort. Give it both arms' final summaries labelled
+Opus by default) at high effort, once it passes the data retention consent
+check in `council`. Give it both arms' final summaries labelled
 `Arm X` and `Arm Y` in random order, with model names removed. It merges the
 findings into one deduplicated list and marks each with the arms that raised
 it, plus `likely real` or `likely false positive`. Then show the user the
