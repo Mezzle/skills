@@ -92,6 +92,10 @@ Use currently available models, not just these examples. Keep only routes
 that can select the access programme or a model labelled with it. Treat each
 model line, all its versions, as one model: GPT Sol, Claude Fable, Claude
 Opus. Claude Fable and Claude Mythos are one line. Drop the author's line.
+Access belongs to a version, not a line, and a newer version may lack it: a
+version is covered when its lab states that the programme covers it and a
+route can run it with that access. An accepted or echoed programme setting
+does not prove coverage. Drop every line with no covered version.
 From each lab, keep only its highest-ranked remaining line on the
 [Artificial Analysis Intelligence
 Index](https://artificialanalysis.ai/leaderboards/models). When that line is
@@ -99,11 +103,7 @@ Fable and Mythos, run Mythos: Fable does not carry CVP Defense Access. If
 you cannot tell the author's line, drop the author's whole lab. A line
 the index does not list ranks below every listed line. Break a tie within a
 lab with the same random draw, so each lab keeps one line.
-Access belongs to a version, not a line, and a newer version may lack it.
-Of the chosen line's versions that the route offers the programme on, run
-the newest one that its lab states the programme covers. An accepted or
-echoed programme setting does not prove coverage. A line with no covered
-version does not remain.
+Run the drawn line's newest covered version.
 Select the programme or labelled model explicitly, and verify the access on
 the actual run. The security review is `incomplete` if any of these holds:
 
