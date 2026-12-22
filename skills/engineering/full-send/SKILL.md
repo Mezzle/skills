@@ -105,9 +105,12 @@ the newest one that its lab states the programme covers. An accepted or
 echoed programme setting does not prove coverage. A line with no covered
 version does not remain.
 Select the programme or labelled model explicitly, and verify the access on
-the actual run. If none remains, or the run cannot verify the required
-access or show that the selected version answered every part of the review,
-with no fallback model, the security review is `incomplete`.
+the actual run. The security review is `incomplete` if any of these holds:
+
+- No line remains.
+- The run cannot verify the required access.
+- The run cannot show that the selected version answered every part of the
+  review. A fallback model answering any part fails this.
 
 Answer its findings as `review-loop` does, and send fixes back for its
 rechecks. Its result goes to readiness. Before each later push, repeat the
