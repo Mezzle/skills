@@ -99,9 +99,14 @@ Fable and Mythos, run Mythos: Fable does not carry CVP Defense Access. If
 you cannot tell the author's line, drop the author's whole lab. A line
 the index does not list ranks below every listed line. Break a tie within a
 lab with the same random draw, so each lab keeps one line.
+Access belongs to a version, not a line, and a newer version may lack it.
+Run the newest version of the line that its lab says the programme covers
+and the route offers it on. Choose the line first; never move to another
+line for a newer version.
 Select the programme or labelled model explicitly, and verify the access on
-the actual run. If none remains, or the run cannot verify the required
-access, the security review is `incomplete`.
+the actual run. If none remains, the run cannot verify the required access,
+or a fallback model answered any part of the review, the security review is
+`incomplete`.
 
 Answer its findings as `review-loop` does, and send fixes back for its
 rechecks. Its result goes to readiness. Before each later push, repeat the

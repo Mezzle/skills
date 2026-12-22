@@ -23,19 +23,19 @@ Pick the members in this order:
    cost per task](https://artificialanalysis.ai/#intelligence) chart. Consider
    only `high` and `xhigh` efforts; never `max`, which overthinks. Take the
    cheapest model and effort within 1 point of that maker's best score.
-   Snapshot, 22 November 2026:
+   Snapshot, 22 December 2026 (index v5.1):
 
    | Maker | Pick | Index | Cost per task | Passed over |
    | --- | --- | --- | --- | --- |
-   | Anthropic | Claude Fable (high) | 62 | $9.08 | Fable xhigh 62, $14.83; Opus xhigh 57, $6.05 |
-   | OpenAI | GPT Astra (xhigh) | 62 | $2.52 | Astra high 60, $2.07; Sol xhigh 56, $0.65 |
-   | Google | Gemini Neon (high) | 60 | $3.74 | Neon xhigh 61, $6.44; Carbon high 60, $7.76 |
+   | Anthropic | Claude Opus (high) | 61.2 | $2.20 | Opus xhigh 62.0, $3.48; Fable xhigh 59.0, $18.26 |
+   | OpenAI | GPT Astra (xhigh) | 58.9 | $3.37 | Astra high 57.6, $2.39; Sol xhigh 51.8, $0.73 |
+   | Google | Gemini Neon (xhigh) | 59.1 | $7.52 | Neon high 56.8, $4.39; Carbon high 55.1, $8.80 |
 
    If a maker has released a model since the snapshot, check the chart again.
 
 Claude Fable requires 30-day data retention. Get explicit consent before
 sending it code or data. If consent is declined or unavailable, use Claude
-Opus at `xhigh` and report the fallback.
+Opus at `high` and report the fallback.
 
 Start one delegate per model in parallel with the harness's subagent tools.
 If you cannot reach three makers, or a named or configured member is
