@@ -53,7 +53,8 @@ you.
 3. For logic, run a test that pins the behaviour against base and head, so it
    fails on base for the expected reason. When none exists, write a throwaway
    one. Keep it only if it guards a realistic regression that existing checks
-   miss, or the repo asks for one.
+   miss, or the repo asks for one. Otherwise save its output for the PR and
+   delete it before any review or commit.
 4. When a check needs something you lack (a device, a credential, a paid
    service), ask the user before filing it under Not verified.
 
