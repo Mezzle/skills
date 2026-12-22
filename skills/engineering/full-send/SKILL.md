@@ -141,8 +141,10 @@ reproduction, a screenshot. Use the most direct proof the change allows:
 - Reproduce the original failure, apply the fix, then watch the same
   reproduction pass.
 - Run the checks that the repo's CI runs (typecheck, lint, tests).
-- Add one focused test that fails without the fix, when the behaviour has none
-  and the repo has a test setup.
+- When no existing check covers the behaviour, write a throwaway test that
+  fails without the fix. Keep it only if it guards a realistic regression that
+  existing checks miss, or the repo asks for one. Otherwise delete it before
+  the final commit and show its output in the PR.
 - For UI and runtime behaviour, run the app and look at the change. Green mocked
   tests do not prove that the user experience works. Capture before and after
   screenshots and host them with the `pr-screenshots` skill.

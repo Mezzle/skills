@@ -50,9 +50,10 @@ you.
    like. Use the `run` skill or a browser tool to launch and screenshot it.
    Capture each state the change touches: empty, error, narrow viewport, dark
    mode.
-3. For logic, run the test that pins the behaviour against base and head. Add
-   one when none exists and the repo has a test setup, and copy it onto the
-   base worktree so it fails there for the expected reason.
+3. For logic, run a test that pins the behaviour against base and head, so it
+   fails on base for the expected reason. When none exists, write a throwaway
+   one. Keep it only if it guards a realistic regression that existing checks
+   miss, or the repo asks for one.
 4. When a check needs something you lack (a device, a credential, a paid
    service), ask the user before filing it under Not verified.
 
@@ -136,7 +137,8 @@ of "Proving the change", not a recap of the session.
 - Screenshots or recordings are the strongest proof, and the expected proof
   for anything a person sees.
 - Test runs and command output come next. Name the test that fails without the
-  change and passes with it, and show what it asserts as pseudocode.
+  change and passes with it, and show what it asserts as pseudocode. If you
+  wrote tests for proof and kept none, add `Tests kept: none`.
 - For a new feature the "before" is the base view or output without it, or for
   a non-visible feature that test, synth or build failing or lacking the new
   output.
@@ -175,10 +177,11 @@ goes in the title or branch name, and a GitHub issue goes in the body as
 name, or the commits. Never invent one. If the repo expects a ticket and you
 have none, ask.
 
-End the description with the public model name and harness that made the
+End the description with the model name and harness that made the
 changes, for example `Created with <model> in <harness>.` Include subagent
-models that wrote part of the change. Use the model name the harness reports.
-If model identity is unavailable, name the harness without guessing a model.
+models that wrote part of the change. Use the readable model name the harness
+reports, even if you don't recognise it: it may be newer than your training.
+Never swap in another. If the harness reports none, name only the harness.
 This line replaces any attribution footer the harness asks for, such as
 `🤖 Generated with Claude Code`. Write one attribution line, never both.
 If `review-loop` ran, put its `Reviewed with review-loop: ...` line above
