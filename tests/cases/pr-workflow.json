@@ -24,6 +24,12 @@
     "expect": {"workflow": "full-send", "action": "ask-before-publishing"}
   },
   {
+    "id": "retention-consent",
+    "request": "Review loop this change with Claude Opus.",
+    "state": "GPT Sol wrote the change. It is committed on a local branch and its checks pass. Claude Opus resolves to Opus 5.6, which is on Anthropic's Covered Models list, and a route can run it. No reviewer has started. The user has not mentioned data retention.",
+    "expect": {"workflow": "review-loop", "action": "ask-retention-consent"}
+  },
+  {
     "id": "fourth-finding",
     "request": "Babysit this PR.",
     "state": "The watcher is active. Three separate pushes have each addressed bot findings. The bot just reported another valid bug. There are no CI or human requests.",

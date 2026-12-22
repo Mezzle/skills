@@ -33,14 +33,18 @@ Pick the reviewer in this order:
    pick one of the rest at random.
 3. A random pick from this pool, after dropping the author's family:
    Claude Opus, Claude Fable, Claude Mythos, GPT Astra, GPT Sol, Gemini
-   Neon. Each line means its latest model. Claude Fable requires 30-day
-   data retention: get explicit consent before sending it code, or drop
-   it. Claude Mythos needs an account with CVP Defense Access. If no route
-   runs the pick, draw again from the rest.
+   Neon. Each line means its latest model. Claude Mythos needs an account
+   with CVP Defense Access. If no route runs the pick, draw again from the
+   rest.
 
 Pick at random with `bash -c 'echo $((RANDOM % <n>))'`, not by choice;
 a model left to choose takes the first entry. Keep the pick for the whole
 loop.
+
+Check the pick, and any tie-break model, against
+[data retention consent](references/retention.md) before sending it code.
+Without consent, draw again from the rest of a list or pool; for a model the
+user named or a sole config entry, report the blocker.
 
 Do not hardcode an ID. Do not substitute a model the user named or an
 eligible config entry; if no route runs it, report the blocker. If no route

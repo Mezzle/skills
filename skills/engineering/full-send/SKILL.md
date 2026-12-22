@@ -95,7 +95,9 @@ Opus. Claude Fable and Claude Mythos are one line. Drop the author's line.
 Access belongs to a version, not a line, and a newer version may lack it: a
 version is covered when its lab states that the programme covers it and a
 route can run it with that access. An accepted or echoed programme setting
-does not prove coverage. Drop every line with no covered version.
+does not prove coverage. A version that needs
+[data retention consent](../review-loop/references/retention.md) you don't
+have doesn't count as covered. Drop every line with no covered version.
 From each lab, keep only its highest-ranked remaining line on the
 [Artificial Analysis Intelligence
 Index](https://artificialanalysis.ai/leaderboards/models). When that line is

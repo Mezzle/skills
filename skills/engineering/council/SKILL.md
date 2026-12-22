@@ -12,6 +12,9 @@ or feedback. Use one strong model from each of three different model makers,
 at the effort picked below. Two members can share a route: GPT and Gemini
 can both run through Copilot.
 
+This skill reads files from the `review-loop` skill. If that is not
+installed, stop and name it.
+
 Pick the members in this order:
 
 1. Members the user names in the request.
@@ -33,9 +36,10 @@ Pick the members in this order:
 
    If a maker has released a model since the snapshot, check the chart again.
 
-Claude Fable requires 30-day data retention. Get explicit consent before
-sending it code or data. If consent is declined or unavailable, use Claude
-Opus at `high` and report the fallback.
+Check each member against [data retention consent](../review-loop/references/retention.md)
+before sending it code or data. If consent is declined or unavailable, use
+that maker's best pick by step 3 among the models that need none, and report
+the fallback.
 
 Start one delegate per model in parallel with the harness's subagent tools.
 If you cannot reach three makers, or a named or configured member is
@@ -43,8 +47,7 @@ unavailable, report it instead of substituting.
 
 If a delegate refuses the brief and returns no review, follow
 [reviewer refusals](../review-loop/references/refusals.md). Refused twice:
-write `refused` in its score cell. If the `review-loop` skill is not
-installed, report the refusal as missing coverage and name the missing skill.
+write `refused` in its score cell.
 
 Give each delegate the request and relevant context. For review or feedback,
 keep their work read-only. Collect their responses and summarise the useful
