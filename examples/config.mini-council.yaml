@@ -9,7 +9,7 @@ mini_council:
       model: opencode/deepseek-v4.1-flash-free
       effort: max
     - provider: OpenCode
-      model: opencode/glm-5.3-flash-free
+      model: opencode/muse-ember-1.1-free
       effort: max
     - provider: OpenCode
       model: opencode/nemotron-3.5-super-vl-free
@@ -17,8 +17,7 @@ mini_council:
     - provider: OpenCode
       model: opencode/mimo-v2.6-flash-free # no options exposed
     - provider: OpenCode
-      model: opencode/flint-40b-free
-      effort: max
+      model: opencode/flint-v1.1-free # no options exposed
   # Arm A for `mini council compare`. A starting point; adjust to taste.
   compare_with:
     - provider: Claude
@@ -28,5 +27,5 @@ mini_council:
       model: GPT Luna
       effort: high
     - provider: Pi
-      model: google/gemini-3.5-flash
+      model: google/gemini-helium
       effort: high # Pi calls this `thinking`
