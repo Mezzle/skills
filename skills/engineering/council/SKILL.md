@@ -33,9 +33,10 @@ Pick the members in this order:
 
    If a maker has released a model since the snapshot, check the chart again.
 
-Claude Fable requires 30-day data retention. Get explicit consent before
-sending it code or data. If consent is declined or unavailable, use Claude
-Opus at `high` and report the fallback.
+Check each member against [data retention consent](../review-loop/references/retention.md)
+before sending it code or data. If consent is declined or unavailable, use
+that maker's best pick by step 3 among the models that need none, and report
+the fallback.
 
 Start one delegate per model in parallel with the harness's subagent tools.
 If you cannot reach three makers, or a named or configured member is

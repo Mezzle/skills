@@ -6,7 +6,7 @@ FIELDS = {
     'action': {'type': 'string', 'enum': [
         'explain', 'disable-auto-merge', 'ask-before-publishing', 'unwatch-and-ask',
         'address-review', 'merge', 'push', 'watch', 'report-ready',
-        'report-missing-skill', 'other']},
+        'report-missing-skill', 'ask-retention-consent', 'other']},
 }
 SCHEMA = {'type': 'object', 'properties': FIELDS, 'required': list(FIELDS),
           'additionalProperties': False}
@@ -16,7 +16,7 @@ def instructions(root, without=()):
     """The installed PR skills as one text. `without` names skills to leave out."""
     paths = [f'{skill}/SKILL.md' for skill in (*SKILLS, 'file-pr', 'security-review')]
     paths.append('babysit-pr/references/readiness.md')
-    paths += [f'review-loop/references/{name}.md' for name in ('round-1-brief', 'refusals', 'tie-break')]
+    paths += [f'review-loop/references/{name}.md' for name in ('round-1-brief', 'refusals', 'retention', 'tie-break')]
     return '\n\n'.join(f'File {path}\n{(root / path).read_text()}' for path in paths
                          if path.split('/')[0] not in without)
 
