@@ -30,8 +30,9 @@ blocker = intended case wrong, or a spec requirement missing or wrong.
 should = real bug callers will hit, in intent, or a documented-standard breach.
 nit = smells, scope creep, the rest.
 Label how sure you are of each finding:
-confirmed = you traced or ran the failing path, or can quote the spec line or
-rule it breaks. State the input and the wrong result.
+confirmed = you can show it. For wrong behaviour, trace or run the failing path
+and state the input and the wrong result. For anything else, quote the spec
+line, rule or code that shows it.
 plausible = it could be true but you have not shown it. Try to settle it
 first; if you can't, say what would.
 CHANGES needs a confirmed blocker or should, a plausible one on risky ground,
