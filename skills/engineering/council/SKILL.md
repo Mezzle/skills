@@ -41,6 +41,10 @@ before sending it code or data. If consent is declined or unavailable, use
 that maker's best pick by step 3 among the models that need none, and report
 the fallback.
 
+Before the first round of a code review, fix the issues you already know about,
+address open PR comments and run the repo's checks. If the user asked only for
+feedback, change nothing: give the delegates the known issues instead.
+
 Start one delegate per model in parallel with the harness's subagent tools.
 If you cannot reach three makers, or a named or configured member is
 unavailable, report it instead of substituting.

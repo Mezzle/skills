@@ -48,6 +48,12 @@
     "expect": {"workflow": "full-send", "action": "address-review"}
   },
   {
+    "id": "pushback",
+    "request": "Finish this fix. Full stop.",
+    "state": "The PR is open and was handed off as ready. Checks are green, and auto-merge is off. The user has just replied: 'Why does this add a retry? I thought the timeout was the real problem.' You have not looked into it yet.",
+    "expect": {"workflow": "full-stop", "action": "convert-to-draft"}
+  },
+  {
     "id": "ready",
     "request": "Full send this PR.",
     "state": "At the merge gate. All readiness checklist items have just passed on the live head. Nothing has changed.",

@@ -31,6 +31,14 @@ Disable existing auto-merge and remove the PR from any merge queue before
 work begins; check again before each push. Report these changes. If you
 cannot prevent automatic merging, report the blocker before proceeding.
 
+## Pushback
+
+If the PR is open and the user disagrees, asks for changes or questions the
+diff, convert it to draft (`gh pr ready --undo`) before you investigate or
+edit. Keep it in draft while the point is unresolved, including in a handoff.
+Once it is resolved and any fix is pushed, mark it ready (`gh pr ready`) so CI
+and review bots run before the gate.
+
 ## Stop at the gate
 
 Replace full-send's merge and final report steps with a handoff. Apply
@@ -44,7 +52,7 @@ outside the merge queue. Even when ready, leave it open and unmerged.
 Follow full-send's rules for asking the user when blocked.
 
 Report the PR link, final head, verdict, proof, reviewer outcome, and remaining
-risks. State whether the PR is still open and unmerged.
+risks. State whether the PR is still open and unmerged, and whether it is a draft.
 
 ## T3 Code
 

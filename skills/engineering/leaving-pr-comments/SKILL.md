@@ -15,8 +15,9 @@ note callout:
 Actual comment starts here.
 ```
 
-Use the verified public name of the model that wrote the comment, and the
-user's name or GitHub login.
+Use the readable name the harness reports for the model that wrote the comment,
+and the user's name or GitHub login. Keep a name you don't recognise: it may be
+newer than your training. Never swap in another.
 
 If the harness does not expose a model name, use the harness name. Do not guess.
 
