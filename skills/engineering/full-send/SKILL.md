@@ -110,7 +110,7 @@ the actual run. The security review is `incomplete` if any of these holds:
 - No line remains.
 - The run cannot verify the required access.
 - The run cannot show that the selected version answered every part of the
-  review. A fallback model answering any part fails this.
+  review. A fallback model answering any part means it cannot.
 
 Answer its findings as `review-loop` does, and send fixes back for its
 rechecks. Its result goes to readiness. Before each later push, repeat the
