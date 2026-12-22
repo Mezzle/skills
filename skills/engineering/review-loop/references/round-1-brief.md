@@ -22,9 +22,10 @@ axes. Judge each on its own: a clean axis never offsets a failing one.
   Generality, Message Chains, Middle Man, Refused Bequest. A documented
   standard overrides a smell. Skip what tooling enforces.
 Hold to the smallest change. Other paths, rare cases, small perf, extra
-compat: nits. Do not ask for tests on rare cases, UI polish or nits. Ask for a
-test only when you name the realistic regression and why existing checks miss
-it.
+compat: nits. Ask for a test only when you name the realistic regression and
+why existing checks miss it. Never ask for one on UI polish or nits, or on a
+rare case unless it touches security, permissions, auth, data loss or
+state/concurrency.
 blocker = intended case wrong, or a spec requirement missing or wrong.
 should = real bug callers will hit, in intent, or a documented-standard breach.
 nit = smells, scope creep, the rest.
