@@ -34,8 +34,8 @@ confirmed = you traced or ran the failing path, or can quote the spec line or
 rule it breaks. State the input and the wrong result.
 plausible = it could be true but you have not shown it. Try to settle it
 first; if you can't, say what would.
-Only nits: APPROVE, unless there are a lot of them. Plausible findings alone:
-APPROVE and still list them, unless one is a blocker or should on risky ground.
+CHANGES needs a confirmed blocker or should, a plausible one on risky ground,
+or a lot of nits. Otherwise APPROVE, and still list every finding.
 Reply with every axis section, in this order, "none" if it has no findings:
 VERDICT: APPROVE or CHANGES
 Bugs:

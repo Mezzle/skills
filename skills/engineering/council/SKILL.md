@@ -102,8 +102,8 @@ rethinking. The user decides what happens next.
 
 Do not let repeated reviews result in scope creep. It is your job to fight to
 keep scope limited. Check a `plausible` finding before you change code for it.
-If review fixes make the diff meaningfully bigger than confirmed blockers
-needed, stop and ask the user before another fix or round.
+If review fixes make the change, untracked files included, meaningfully bigger
+than confirmed findings needed, stop and ask the user before another fix or round.
 
 ## T3 Code
 

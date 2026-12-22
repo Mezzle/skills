@@ -29,10 +29,20 @@ FINDING = {'type': 'object', 'additionalProperties': False,
                           'file': {'type': 'string'}, 'line': {'type': 'integer'},
                           'claim': {'type': 'string'}, 'fix': {'type': 'string'}},
            'required': ['id', 'severity', 'file', 'line', 'claim', 'fix']}
-SCHEMA = {'type': 'object', 'additionalProperties': False,
-          'properties': {'verdict': {'type': 'string', 'enum': ['APPROVE', 'CHANGES']},
-                         'findings': {'type': 'array', 'items': FINDING}},
-          'required': ['verdict', 'findings']}
+CONFIDENCE = ['confirmed', 'plausible']
+LABEL = f"[{'|'.join(CONFIDENCE)}]"
+
+
+def schema(labelled):
+    """The reply schema. Only a brief that asks for confidence labels gets the field."""
+    item = FINDING
+    if labelled:
+        item = {**FINDING, 'required': [*FINDING['required'], 'confidence'],
+                'properties': {**FINDING['properties'], 'confidence': {'type': 'string', 'enum': CONFIDENCE}}}
+    return {'type': 'object', 'additionalProperties': False,
+            'properties': {'verdict': {'type': 'string', 'enum': ['APPROVE', 'CHANGES']},
+                           'findings': {'type': 'array', 'items': item}},
+            'required': ['verdict', 'findings']}
 
 
 def skill_text(ref):
@@ -65,7 +75,8 @@ def prompt(brief):
     return ('You are the reviewer for this local, disposable repository. Follow this brief.\n\n'
             f'{brief}\n\n'
             'Do not delegate, use network services or edit files. Return the reply as JSON: '
-            'verdict, and findings with id, severity, file (relative to the repo), line, claim and fix.')
+            'verdict, and findings with id, severity, '
+            f"{'confidence, ' if LABEL in brief else ''}file (relative to the repo), line, claim and fix.")
 
 
 def prepare(work, case_id):
@@ -78,12 +89,14 @@ def prepare(work, case_id):
     return run(['git', 'rev-parse', 'HEAD'], work).stdout.strip()
 
 
-def grade(case, answer):
+def grade(case, answer, labelled=False):
     """Return (errors, false positives). A false positive is a blocker or should
-    outside every planted range and every allowed range."""
+    outside every planted range and every allowed range. A labelled answer must
+    confirm the planted defect, since a plausible one would not block."""
     if not isinstance(answer, dict) or set(answer) != {'verdict', 'findings'}:
         return ['Malformed result'], 0
-    findings = [f for f in answer['findings'] if isinstance(f, dict) and set(f) == set(FINDING['properties'])]
+    fields = set(FINDING['properties']) | ({'confidence'} if labelled else set())
+    findings = [f for f in answer['findings'] if isinstance(f, dict) and set(f) == fields]
     errors = [] if len(findings) == len(answer['findings']) else ['Malformed finding']
     expect = case['expect']
     if expect['verdict'] and answer['verdict'] != expect['verdict']:
@@ -95,9 +108,9 @@ def grade(case, answer):
 
     for hit in expect['hits']:
         if not any(inside(f, hit) and SEVERITY.get(f['severity'], -1) >= SEVERITY[hit['min_severity']]
-                   for f in findings):
+                   and f.get('confidence', 'confirmed') == 'confirmed' for f in findings):
             errors.append(f"Missed {hit['file']}:{hit['lines'][0]}-{hit['lines'][1]} "
-                          f"at {hit['min_severity']} or above")
+                          f"at {hit['min_severity']} or above{', confirmed' if labelled else ''}")
     false_positives = sum(1 for f in findings if SEVERITY.get(f['severity'], 0) >= 1
                           and not any(inside(f, hit) for hit in expect['hits'] + expect.get('allow', [])))
     if not expect['hits'] and false_positives:
@@ -127,8 +140,9 @@ def evaluate(args):
                     base = prepare(work, case['id'])
                     text = prompt(render_brief(skill, work, base, **({'scope': case['scope']} if 'scope' in case else {})))
                     (artifact / 'prompt.txt').write_text(text)
-                    (artifact / 'schema.json').write_text(json.dumps(SCHEMA))
-                    command = provider_command(args.provider, args, work, artifact, SCHEMA)
+                    labelled = LABEL in text
+                    (artifact / 'schema.json').write_text(json.dumps(schema(labelled)))
+                    command = provider_command(args.provider, args, work, artifact, schema(labelled))
                     started = time.monotonic()
                     errors, false_positives, metadata = [], 0, {}
                     print(f"RUN {args.provider} {case['id']} {arm} #{repetition + 1}", flush=True)
@@ -153,7 +167,7 @@ def evaluate(args):
                     if not errors:
                         try:
                             answer, _, metadata = provider_output(args.provider, artifact)
-                            errors, false_positives = grade(case, answer)
+                            errors, false_positives = grade(case, answer, labelled)
                         except (OSError, ValueError, TypeError, KeyError) as exc:
                             errors = [f'Invalid or missing result: {exc}']
                 result = {'case': case['id'], 'arm': arm, 'repetition': repetition + 1,

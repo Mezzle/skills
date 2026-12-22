@@ -255,7 +255,8 @@ pointers, since finding them is part of the change under test.
 ```
 
 A case passes when the reviewer reports a finding inside the planted line range
-at or above its minimum severity, with the expected verdict. A false positive
+at or above its minimum severity, with the expected verdict. When the arm's
+brief asks for confidence labels, that finding must also be `confirmed`. A false positive
 is a blocker or should outside every planted range; any on the clean change
 fails it. The rounding bug and spec gap get past a weak discount test, so a
 finding on that test is allowed rather than counted. Results go to `.eval-results/review-loop/<run>/`, with a side-by-side
