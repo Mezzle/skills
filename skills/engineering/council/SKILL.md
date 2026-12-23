@@ -12,11 +12,11 @@ or feedback. Use one strong model from each of three different model makers,
 the author's included. Two members can share a route: GPT and Gemini can both
 run through Copilot.
 
-Pick and run them with the `cross-lab` skill, spreading the work over the
-author's lab and the two others with the best ranked models, or the best
-three when no author lab is known. The config key is `council`, a list of all
-three members. The review rules come from the `review-loop` skill. If either
-is not installed, stop and name it.
+Pick and run them with the `cross-lab` skill, spreading the work. Members the
+user names come first, then the `council` config list, which holds all three.
+The ranking fills any seat left: the author's lab, then the other labs with
+the best ranked models. The review rules come from the `review-loop` skill. If
+either skill is not installed, stop and name it.
 
 Rank members before checking retention consent, then ask for any that is
 missing. If it is declined or unavailable, even for a named or configured

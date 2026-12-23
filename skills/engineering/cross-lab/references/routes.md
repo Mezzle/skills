@@ -24,21 +24,22 @@ run whatever the permission mode.
 ## Google: Antigravity CLI
 
 It starts any MCP server the repo's `.agents` defines, and no flag stops it. So
-run it from a copy without that directory:
+run it from a copy without that directory. `<copy>` is a new empty directory
+outside the repo, and the brief goes inside it:
 
 ```sh
-git archive HEAD | tar -x --exclude .agents -C <empty directory>
+git archive HEAD | tar -x -C <copy> &&
+  find <copy> -iname .agents -prune -exec rm -rf {} + &&
+  cd <copy> &&
+  agy --mode plan --model <model> --effort <effort> \
+    -p "Report only. Do not write a plan or ask for approval. Follow the brief in <brief file>." \
+    > <report file>
 ```
 
-```sh
-agy --mode plan --model <model> --effort <effort> --add-dir <brief directory> \
-  -p "Report only. Do not write a plan or ask for approval. Follow the brief in <brief file>." \
-  > <report file>
-```
-
+- Never attach the original repo with `--add-dir`: that starts its servers too.
 - Keep `--mode plan`. Without it the agent writes files, even with `--sandbox`.
 - Keep the "Report only" wording. Without it the agent can exit 0 with a plan
   to approve, which is a failed run.
 - Point it at the brief file. Text passed to `-p` shows in the process list.
-- It can't run commands unattended, so paste the output of `git diff` and the
-  like into the brief.
+- It can't run commands unattended, and the copy holds only committed files. So
+  paste the `git diff` output and any untracked files into the brief.

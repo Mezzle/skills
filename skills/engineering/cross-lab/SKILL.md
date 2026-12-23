@@ -54,7 +54,7 @@ PR's own claim doesn't settle it. If you can't tell, the author is unknown:
 drop your own lab. Models from the author labs are not eligible.
 
 **To spread** work, run one subagent per lab, the author's included. Every
-lab is eligible, and each choice below is made within one lab.
+lab is eligible, and the ranking picks within a lab, not across them.
 
 Take the first of these that gives a model:
 
