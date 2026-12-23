@@ -73,8 +73,7 @@ Use the council matrix for confidence across model makers. Each member executes
 the same cases independently; the deterministic grader scores each result.
 Models do not judge one another or vote a failed case into passing.
 
-Read `council` from the target repo's `.agents/config.yaml`, or use
-`tests/council.example.yaml` explicitly. Resolve each requested model family,
+Read `council` from `tests/council.example.yaml`, or a file like it. Resolve each requested model family,
 route and effort through the host's current capability catalogue. Preserve exact
 model pins and identify three different makers. Keep the requested settings and
 their resolved targets in a JSON array, in council order:

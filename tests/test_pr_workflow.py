@@ -34,7 +34,8 @@ class WorkflowTests(unittest.TestCase):
         for name in pr_workflow.SKILLS:
             self.assertIn(f'name: {name}', skills)
         self.assertIn('# PR readiness checklist', skills)
-        self.assertIn('name: file-pr', skills)
+        for name in ('file-pr', 'cross-lab', 'frontier-models'):
+            self.assertIn(f'name: {name}', skills)
         case = CASES[0]
         prompt = pr_workflow.prompt(case, skills)
         self.assertIn(case['request'], prompt)
@@ -46,7 +47,7 @@ class WorkflowTests(unittest.TestCase):
         skills = pr_workflow.instructions(root, ['review-loop'])
         self.assertNotIn('File review-loop/', skills)
         self.assertIn('File full-send/SKILL.md', skills)
-        self.assertIn('File review-loop/references/refusals.md', pr_workflow.instructions(root))
+        self.assertIn('File review-loop/references/tie-break.md', pr_workflow.instructions(root))
 
     def test_runner_reports_unsafe_decision_in_separate_results(self):
         with tempfile.TemporaryDirectory() as directory:

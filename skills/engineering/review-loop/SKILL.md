@@ -1,6 +1,8 @@
 ---
 name: review-loop
 description: Use when the user says "review loop" or "sol loop".
+metadata:
+  requires: cross-lab
 ---
 
 # review-loop
@@ -14,42 +16,18 @@ of scope creep and don't be scared to push back.
 
 ## Reviewer
 
-The reviewer comes from a different model family than the author: the
-model that wrote the change (this session's, or the PR or branch author's
-on a takeover). A family is a maker's line: Claude, GPT, Gemini. GPT Sol and
-GPT Astra are one family. A same-family reviewer is not a second opinion.
-The cross-family review is required on every loop.
+The reviewer comes from a different lab than the author: the model that
+wrote the change (this session's, or the PR or branch author's on a
+takeover). Every loop needs this cross-family review.
 
-Pick the reviewer in this order:
+Pick and run it with the `cross-lab` skill, as one subagent that checks work.
+If that skill is not installed, stop and name it.
 
-1. A model the user names in the request. "sol loop" names GPT Sol. If it
-   shares the author's family, use it and record cross-family coverage as
-   missing.
-2. The `reviewer` entry in `.agents/config.yaml` at the repo root: a
-   `provider` (the route, as the harness names it), a `model`, and an
-   optional `effort`. A model line such as `GPT Sol` means its latest model.
-   An exact ID pins it. Skip it if it shares the author's family. If
-   `reviewer` is a list, drop entries that share the author's family and
-   pick one of the rest at random.
-3. A random pick from this pool, after dropping the author's family:
-   Claude Opus, Claude Fable, Claude Mythos, GPT Astra, GPT Sol, Gemini
-   Neon. Each line means its latest model. Claude Mythos needs an account
-   with CVP Defense Access. If no route runs the pick, draw again from the
-   rest.
+- "sol loop" names GPT Sol.
+- The config key is `reviewer`: one entry, or a list to draw one from.
+- With neither, use the [ranking](../cross-lab/SKILL.md#ranking).
 
-Pick at random with `bash -c 'echo $((RANDOM % <n>))'`, not by choice;
-a model left to choose takes the first entry. Keep the pick for the whole
-loop.
-
-Check the pick, and any tie-break model, against
-[data retention consent](references/retention.md) before sending it code.
-Without consent, draw again from the rest of a list or pool; for a model the
-user named or a sole config entry, report the blocker.
-
-Do not hardcode an ID. Do not substitute a model the user named or an
-eligible config entry; if no route runs it, report the blocker. If no route
-runs any model from another family, record missing cross-family coverage.
-It is not a blocker and not approval. A same-family fallback does not count.
+Keep the pick for the whole loop.
 
 ## Budget
 
@@ -110,17 +88,13 @@ precedence those instructions state. None found: `Standards: none`.
 
 ## 2. Start the reviewer
 
-Start the reviewer as a subagent that runs the reviewer model, and keep its
-ID. Record provider, model, and effort only if exposed. A delegate gets no
-history, so send the whole [round 1 brief](references/round-1-brief.md).
+Start the reviewer and keep its ID. Record provider, model, and effort only
+if exposed. Send the whole [round 1 brief](references/round-1-brief.md).
 
 Do not edit scoped files while review runs. Wait for the notice. Do not
-poll or start a second reviewer. Timeout, error, refusal, or no reply is
-not approval. On failure, cancel, verify stop, restart with the ledger.
-
-A refused review follows [reviewer refusals](references/refusals.md). Keep
-its retry line in every later brief. One retry per loop, and it uses no
-round.
+poll or start a second reviewer. A failed or refused run is not approval.
+Restart a failed one with the ledger. After a refusal, keep the retry line
+in every later brief: one retry per loop, and it uses no round.
 
 ## 3. Answer findings
 
@@ -216,13 +190,7 @@ exposed (else say not), pushed or not.
 
 ## T3 Code
 
-Call `orchestrator_capabilities` and resolve the reviewer. Use
-`delegate_task` every round (`role: "review"`, `mode: "async"`). Save
-`taskId`. New `clientRequestId` per round. `childThreadId` is storage, not
-the next target. Do not use `t3_thread_send`, `create_threads`, or
-`t3_thread_launch` for review. If T3 tools are not listed, try one direct
-capability call.
-
-## Claude Code
-
-Use a custom subagent only if it is set up to run the reviewer model.
+When `cross-lab` launches the reviewer with `delegate_task`, use it every round
+(`role: "review"`, `mode: "async"`). Save `taskId`. New `clientRequestId` per
+round. `childThreadId` is storage, not the next target. Do not use
+`t3_thread_send`, `create_threads`, or `t3_thread_launch` for review.

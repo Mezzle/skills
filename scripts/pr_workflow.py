@@ -15,9 +15,10 @@ SCHEMA = {'type': 'object', 'properties': FIELDS, 'required': list(FIELDS),
 
 def instructions(root, without=()):
     """The installed PR skills as one text. `without` names skills to leave out."""
-    paths = [f'{skill}/SKILL.md' for skill in (*SKILLS, 'file-pr', 'security-review')]
+    paths = [f'{skill}/SKILL.md' for skill in (*SKILLS, 'cross-lab', 'frontier-models', 'file-pr', 'security-review')]
     paths.append('babysit-pr/references/readiness.md')
-    paths += [f'review-loop/references/{name}.md' for name in ('round-1-brief', 'refusals', 'retention', 'tie-break')]
+    paths += [f'review-loop/references/{name}.md' for name in ('round-1-brief', 'tie-break')]
+    paths += [f'cross-lab/references/{name}.md' for name in ('refusals', 'routes')]
     return '\n\n'.join(f'File {path}\n{(root / path).read_text()}' for path in paths
                          if path.split('/')[0] not in without)
 

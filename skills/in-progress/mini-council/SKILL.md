@@ -2,7 +2,7 @@
 name: mini-council
 description: Trigger this if the user says 'mini council'.
 metadata:
-  requires: council
+  requires: council cross-lab
 ---
 
 # Mini council
@@ -12,8 +12,10 @@ instead of answering once. Same job as `council` (review or feedback on the
 user's request), cheaper members, more chat. When the user says
 `mini council`, this skill applies and `council` does not.
 
-Its refusal retry, PR handling, fix-and-review loop and scope guard come
-from the `council` skill. If that is not installed, stop and name it.
+Its PR handling, fix-and-review loop and scope guard come from the `council`
+skill, and its refusal retry and consent check from `cross-lab`. Launch every
+member and the judge as `cross-lab` says. If either is not installed, stop and
+name it.
 
 ## Members
 
@@ -21,7 +23,7 @@ Pick in this order:
 
 1. Members the user names in the request.
 2. The `mini_council.members` list in `.agents/config.yaml`. Same entry shape
-   as `council`: `provider`, `model`, optional `effort`.
+   as `reviewer`: `provider`, `model`, optional `effort`.
 3. Every free model in the catalogue, one per model family, up to five.
 
 All members can share one route; diversity comes from model families, not
@@ -31,7 +33,7 @@ configured `effort` as `variant`; without one, use the highest offered. Some
 free models expose no options; send none.
 
 Free tiers rate-limit and drop out. Report every member that fails. A member
-that refuses the brief gets one retry as `council` describes; if it refuses
+that refuses the brief gets one retry as `cross-lab` describes; if it refuses
 again, it has failed. Carry on while three or more remain; below three, stop
 and report.
 
@@ -102,7 +104,7 @@ wall-clock time, rounds and member failures per arm.
 
 Then start one judge delegate on the strongest model available (Claude
 Opus by default) at high effort, once it passes the data retention consent
-check in `council`. Give it both arms' final summaries labelled
+check in `cross-lab`. Give it both arms' final summaries labelled
 `Arm X` and `Arm Y` in random order, with model names removed. It merges the
 findings into one deduplicated list and marks each with the arms that raised
 it, plus `likely real` or `likely false positive`. Then show the user the
@@ -115,4 +117,4 @@ if it is checked out, else give it in the final reply. Use the table there.
 ## T3 Code
 
 Find free models with `orchestrator_capabilities` and `search: "free"`; free
-IDs end in `-free`. Each delegate is a `delegate_task`.
+IDs end in `-free`.

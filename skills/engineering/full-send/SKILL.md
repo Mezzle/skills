@@ -2,7 +2,7 @@
 name: full-send
 description: Trigger this if the user says 'full send'.
 metadata:
-  requires: babysit-pr file-pr review-loop security-review
+  requires: babysit-pr cross-lab file-pr review-loop security-review
 ---
 
 # Full Send
@@ -15,8 +15,8 @@ its current state to a merged PR.
 If the user did not explicitly request "full send" in some clear way, do not
 assume full autonomy. If they did, everything below applies.
 
-This workflow runs on the `security-review`, `review-loop`, `file-pr` and
-`babysit-pr` skills.
+This workflow runs on the `security-review`, `review-loop`, `cross-lab`,
+`file-pr` and `babysit-pr` skills.
 If one is not installed, stop before step 1 and name it.
 
 The user grants you permission to:
@@ -96,7 +96,7 @@ Access belongs to a version, not a line, and a newer version may lack it: a
 version is covered when its lab states that the programme covers it and a
 route can run it with that access. An accepted or echoed programme setting
 does not prove coverage. A version that needs
-[data retention consent](../review-loop/references/retention.md) you don't
+[data retention consent](../cross-lab/SKILL.md#1-get-permission) you don't
 have doesn't count as covered. Drop every line with no covered version.
 From each lab, keep only its highest-ranked remaining line on the
 [Artificial Analysis Intelligence
@@ -190,6 +190,15 @@ question.
 ## Claude Code
 
 The question tool is `AskUserQuestion`.
+
+A model covered by CVP Defense Access has that label beside its name in the
+start-up header. To read it without a terminal, refresh the cache by running
+`claude -p --setting-sources user --strict-mcp-config "Say OK"` from an empty
+directory outside the repo, so the repo's hooks and MCP servers can't start.
+Then look for the model's `program_badge` in
+`~/.claude/cache/model-catalog/<orgId>-*-cc.badges.json`, with `orgId` from
+`claude auth status`. The cache is undocumented: a missing file or one past its
+`staleAt` shows no access.
 
 ## Codex
 
