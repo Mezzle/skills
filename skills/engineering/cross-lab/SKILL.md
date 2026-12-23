@@ -153,11 +153,11 @@ send the work to another address. So start one only if either holds:
   Plain instruction files and `.agents/config.yaml` don't count.
 
 Otherwise use the lab's CLI, even over a named `provider`, and say so. Either
-way, the user's own global config still runs.
+way, the user's own global config may still run.
 
 A delegate also has your session's access, so only its brief stops it writing.
-Tell it to report only. Compare `git rev-parse HEAD`, `git status`,
-`git diff HEAD` and the untracked files from before and after. If anything
+Tell it to report only. Compare `git rev-parse HEAD`,
+`git status --porcelain=v2`, `git diff HEAD` and the untracked files from before and after. If anything
 changed that you didn't change, stop and report it.
 
 `task_status` gives the model that answered as `executedModel`.
