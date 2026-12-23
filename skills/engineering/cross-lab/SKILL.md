@@ -96,8 +96,16 @@ choose takes the first entry.
 
 ## 3. Run it
 
-Use your harness's subagent tool if it can run the model. Otherwise use the
-lab's own CLI: [routes](references/routes.md) has the read-only commands.
+In T3 Code, follow [T3 Code](#t3-code). Elsewhere, take the first of these
+that runs the model:
+
+1. The lab's own agent. That is your harness's subagent tool for your own lab,
+   and the lab's CLI for another: [routes](references/routes.md) has the
+   read-only commands.
+2. Your harness's subagent tool, if it runs other labs' models.
+
+A `provider` the user or a config entry names replaces this order, in T3 Code
+too.
 
 A subagent starts with none of your history, skills or tracker access. Its
 brief carries the repo path, the commands to run and the text of any spec
@@ -120,9 +128,28 @@ its lab, the author labs, and the coverage or why it is missing.
 ## T3 Code
 
 Resolve models and routes with `orchestrator_capabilities`. Its plain list
-leaves some out, so `search` before you decide no route runs a model. When it
-has the model, start the subagent with `delegate_task` and set the effort in
-`target.options`. If these tools are not listed, try one direct call.
+leaves some out, so `search` before you decide a provider lacks a model. Start
+the subagent with `delegate_task`, and set the effort in `target.options`. If
+these tools are not listed, try one direct call.
+
+Several providers can list the same model. Take the first that is enabled and
+has it:
+
+1. The lab's own harness: Codex for GPT, Claude for Claude, Antigravity for
+   Gemini.
+2. Any other provider.
+3. The lab's CLI, from [routes](references/routes.md).
+
+A delegate has your session's access, so nothing but its brief stops it
+writing. Tell it to report only, and compare `git status` before and after.
+
+It also starts the hooks and MCP servers the checkout defines for its harness,
+with T3 Code's own access. Before you start one, look for them in `.claude/`,
+`.mcp.json`, `.agents/`, `.codex/` and the provider's own config, in any letter
+case. If the user didn't write or merge one you find, use the lab's CLI
+instead, even over a named `provider`, and say so.
+
+`task_status` gives the model that answered as `executedModel`.
 
 ## Claude Code
 

@@ -9,8 +9,7 @@ metadata:
 
 Bring in three delegates to help with the user's request, usually for review
 or feedback. Use one strong model from each of three different model makers,
-the author's included. Two members can share a route: GPT and Gemini can both
-run through Copilot.
+the author's included.
 
 Pick and run them with the `cross-lab` skill, spreading the work. Seat any
 members the user names in the request. The ranking fills the rest: the author's

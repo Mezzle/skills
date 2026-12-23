@@ -7,8 +7,11 @@ them from the root of the repo, with the brief in a file.
 
 ```sh
 codex exec --sandbox read-only --ephemeral --no-subagents \
-  -m <model> -c model_reasoning_effort=<effort> -o <report file> - < <brief file>
+  --ignore-user-config -m <model> -c model_reasoning_effort=<effort> -o <report file> - < <brief file>
 ```
+
+The user's config is where Codex records which repos it trusts. Without it,
+Codex starts none of the repo's own hooks and MCP servers. Login still works.
 
 ## Anthropic: Claude Code
 
