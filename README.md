@@ -18,8 +18,8 @@ cp -r skills/skills/<bucket>/<skill-name> ~/.claude/skills/
 ```
 
 Install the set where you can. A skill that cannot work alone lists the
-skills it needs under `metadata.requires` in its frontmatter (`full-send`,
-`full-stop`, `review-loop`, `council`), so a single-skill install or copy needs those too.
+skills it needs under `metadata.requires` in its frontmatter, so a
+single-skill install or copy needs those too.
 
 For an editable local installation in both Codex and Claude Code:
 

@@ -25,15 +25,20 @@ run whatever the permission mode.
 
 It starts any MCP server the repo's `.agents` defines, and no flag stops it. So
 run it from a copy without that directory. `<copy>` is a new empty directory
-outside the repo, and the brief goes inside it:
+outside the repo:
 
 ```sh
-git archive HEAD | tar -x -C <copy> &&
-  find <copy> -iname .agents -prune -exec rm -rf {} + &&
-  cd <copy> &&
-  agy --mode plan --model <model> --effort <effort> \
-    -p "Report only. Do not write a plan or ask for approval. Follow the brief in <brief file>." \
-    > <report file>
+git archive -o <copy>.tar HEAD && tar -xf <copy>.tar -C <copy> &&
+  find <copy> -iname .agents -prune -exec rm -rf {} +
+```
+
+If that succeeds, write the brief into `<copy>`, under a name the repo doesn't
+use, and run:
+
+```sh
+cd <copy> && agy --mode plan --model <model> --effort <effort> \
+  -p "Report only. Do not write a plan or ask for approval. Follow the brief in <brief file>." \
+  > <report file>
 ```
 
 - Never attach the original repo with `--add-dir`: that starts its servers too.
