@@ -177,7 +177,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='command', required=True)
     setup = sub.add_parser('prepare')
-    setup.add_argument('--config', type=Path, default=suite.ROOT / '.agents/config.yaml')
+    setup.add_argument('--config', type=Path, default=suite.ROOT / 'tests/council.example.yaml')
     setup.add_argument('--resolved', type=Path, required=True, help='Host-verified target resolutions JSON')
     setup.add_argument('--case', action='append')
     setup.add_argument('--repeat', type=int, default=1)

@@ -192,8 +192,10 @@ question.
 The question tool is `AskUserQuestion`.
 
 A model covered by CVP Defense Access has that label beside its name in the
-start-up header. To read it without a terminal, start any `claude -p` run to
-refresh the cache, then look for the model's `program_badge` in
+start-up header. To read it without a terminal, refresh the cache by running
+`claude -p --setting-sources user --strict-mcp-config "Say OK"` from an empty
+directory outside the repo, so the repo's hooks and MCP servers can't start.
+Then look for the model's `program_badge` in
 `~/.claude/cache/model-catalog/<orgId>-*-cc.badges.json`, with `orgId` from
 `claude auth status`. The cache is undocumented: a missing file or one past its
 `staleAt` shows no access.

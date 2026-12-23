@@ -24,23 +24,25 @@ run whatever the permission mode.
 ## Google: Antigravity CLI
 
 It starts any MCP server the repo's `.agents` defines, and no flag stops it. So
-run it from a copy without that directory. `<copy>` is a new empty directory
-outside the repo:
+run it from a copy without that directory. `<tmp>` is a new directory outside
+the repo that only you can read, from `mktemp -d`:
 
 ```sh
-git archive -o <copy>.tar HEAD && tar -xf <copy>.tar -C <copy> &&
-  find <copy> -iname .agents -prune -exec rm -rf {} +
+git archive -o <tmp>/repo.tar HEAD && mkdir <tmp>/copy &&
+  tar -xf <tmp>/repo.tar -C <tmp>/copy &&
+  find <tmp>/copy -iname .agents -prune -exec rm -rf {} +
 ```
 
-If that succeeds, write the brief into `<copy>`, under a name the repo doesn't
+If that succeeds, write the brief into `<tmp>/copy`, under a name the repo doesn't
 use, and run:
 
 ```sh
-cd <copy> && agy --mode plan --model <model> --effort <effort> \
+cd <tmp>/copy && agy --mode plan --model <model> --effort <effort> \
   -p "Report only. Do not write a plan or ask for approval. Follow the brief in <brief file>." \
   > <report file>
 ```
 
+- Delete `<tmp>` once you have the report.
 - Never attach the original repo with `--add-dir`: that starts its servers too.
 - Keep `--mode plan`. Without it the agent writes files, even with `--sandbox`.
 - Keep the "Report only" wording. Without it the agent can exit 0 with a plan
