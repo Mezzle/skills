@@ -116,4 +116,4 @@ if it is checked out, else give it in the final reply. Use the table there.
 ## T3 Code
 
 Find free models with `orchestrator_capabilities` and `search: "free"`; free
-IDs end in `-free`. Each delegate is a `delegate_task`.
+IDs end in `-free`. Launch each delegate as `cross-lab` says.

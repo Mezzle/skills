@@ -96,16 +96,17 @@ choose takes the first entry.
 
 ## 3. Run it
 
-In T3 Code, follow [T3 Code](#t3-code). Elsewhere, take the first of these
-that runs the model:
+Take the first of these that runs the model, unless your harness's section
+below gives its own order:
 
 1. The lab's own agent. That is your harness's subagent tool for your own lab,
    and the lab's CLI for another: [routes](references/routes.md) has the
    read-only commands.
 2. Your harness's subagent tool, if it runs other labs' models.
 
-A `provider` the user or a config entry names replaces this order, in T3 Code
-too.
+A `provider` the user or a config entry names replaces either order. Without
+one, a route that rejects the launch, say for lack of access, isn't a failed
+run: take the next.
 
 A subagent starts with none of your history, skills or tracker access. Its
 brief carries the repo path, the commands to run and the text of any spec
@@ -140,14 +141,22 @@ has it:
 2. Any other provider.
 3. The lab's CLI, from [routes](references/routes.md).
 
-A delegate has your session's access, so nothing but its brief stops it
-writing. Tell it to report only, and compare `git status` before and after.
+A delegate loads the checkout's config for its harness: settings, hooks,
+plugins, MCP servers. That config can run code with T3 Code's own access, or
+send the work to another address. So start one only if either holds:
 
-It also starts the hooks and MCP servers the checkout defines for its harness,
-with T3 Code's own access. Before you start one, look for them in `.claude/`,
-`.mcp.json`, `.agents/`, `.codex/` and the provider's own config, in any letter
-case. If the user didn't write or merge one you find, use the lab's CLI
-instead, even over a named `provider`, and say so.
+- The user or this session wrote all the work under review, in a repo the user
+  already runs agents in.
+- The checkout has no config for that harness, in any letter case. Look for
+  `.claude/`, `.mcp.json`, `.codex/`, `.agents/` and the provider's own files.
+  Plain instruction files and `.agents/config.yaml` don't count.
+
+Otherwise use the lab's CLI, even over a named `provider`, and say so.
+
+A delegate also has your session's access, so only its brief stops it writing.
+Tell it to report only. Compare `git status`, `git diff HEAD` and the untracked
+files from before and after. If anything changed that you didn't change, stop
+and report it.
 
 `task_status` gives the model that answered as `executedModel`.
 
