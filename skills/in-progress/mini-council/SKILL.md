@@ -13,8 +13,9 @@ user's request), cheaper members, more chat. When the user says
 `mini council`, this skill applies and `council` does not.
 
 Its PR handling, fix-and-review loop and scope guard come from the `council`
-skill, and its refusal retry and consent check from `cross-lab`. If either is
-not installed, stop and name it.
+skill, and its refusal retry and consent check from `cross-lab`. Launch every
+member and the judge as `cross-lab` says. If either is not installed, stop and
+name it.
 
 ## Members
 
@@ -116,4 +117,4 @@ if it is checked out, else give it in the final reply. Use the table there.
 ## T3 Code
 
 Find free models with `orchestrator_capabilities` and `search: "free"`; free
-IDs end in `-free`. Launch each delegate as `cross-lab` says.
+IDs end in `-free`.

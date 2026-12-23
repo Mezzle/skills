@@ -145,18 +145,20 @@ A delegate loads the checkout's config for its harness: settings, hooks,
 plugins, MCP servers. That config can run code with T3 Code's own access, or
 send the work to another address. So start one only if either holds:
 
-- The user or this session wrote all the work under review, in a repo the user
-  already runs agents in.
+- The user or this session wrote every change in the checkout, untracked files
+  and work outside the review included, on top of a default branch the user
+  already runs agents on.
 - The checkout has no config for that harness, in any letter case. Look for
   `.claude/`, `.mcp.json`, `.codex/`, `.agents/` and the provider's own files.
   Plain instruction files and `.agents/config.yaml` don't count.
 
-Otherwise use the lab's CLI, even over a named `provider`, and say so.
+Otherwise use the lab's CLI, even over a named `provider`, and say so. Either
+way, the user's own global config still runs.
 
 A delegate also has your session's access, so only its brief stops it writing.
-Tell it to report only. Compare `git status`, `git diff HEAD` and the untracked
-files from before and after. If anything changed that you didn't change, stop
-and report it.
+Tell it to report only. Compare `git rev-parse HEAD`, `git status`,
+`git diff HEAD` and the untracked files from before and after. If anything
+changed that you didn't change, stop and report it.
 
 `task_status` gives the model that answered as `executedModel`.
 
