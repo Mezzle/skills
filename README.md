@@ -66,7 +66,7 @@ The PR and review skills read `.agents/config.yaml` at the root of the repo they
 | `tracker` | file-pr, full-send, review-loop | `jira`, `github`, `linear`, or `none`. Without it, inferred from recent PRs. |
 | `review_bots.request` | file-pr, babysit-pr | Bots to request a review from on filing and after every push, e.g. `copilot`. |
 | `review_bots.wait_for` | babysit-pr | Bots that must review the head before the PR is ready. Without it, `pr-wait` works it out from the PR. |
-| `reviewer` | review-loop | `provider`, `model`, optional `effort`, or a list of them to pick from at random per loop. Entries that share the author's model family are skipped. Without it, a random pick from the default pool in [review-loop](skills/engineering/review-loop/SKILL.md#reviewer). |
+| `reviewer` | review-loop | `provider`, `model`, optional `effort`, or a list of them to pick from at random per loop. Entries that share the author's model family are skipped. Without it, the strongest model from another lab by the [ranking](skills/engineering/cross-lab/SKILL.md#ranking). |
 | `council` | council | A list of three `provider` / `model` / `effort` entries. Without it, the [ranking](skills/engineering/cross-lab/SKILL.md#ranking) picks one from each of three makers. |
 | `secrets` | secrets; inherited by full-send/full-stop | `manager`: `1password` or `bitwarden`, optional default `vault`. Without it, the user's instructions decide, else the agent asks. |
 

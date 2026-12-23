@@ -61,7 +61,7 @@ Take the first of these that gives a model:
    (the route, as the harness names it), a `model` and an optional `effort`.
    Skip an ineligible entry. When the caller wants one model from a list,
    drop the ineligible entries and [draw](#draw) from the rest.
-3. The caller's default, or the [ranking](#ranking) if it sets none.
+3. The [ranking](#ranking).
 
 A model line such as `GPT Sol` means its latest version, and an exact ID pins
 one. Resolve the version now, never from memory. With no effort given, use

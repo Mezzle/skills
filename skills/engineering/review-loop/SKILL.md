@@ -25,9 +25,7 @@ If that skill is not installed, stop and name it.
 
 - "sol loop" names GPT Sol.
 - The config key is `reviewer`: one entry, or a list to draw one from.
-- With neither, [draw](../cross-lab/SKILL.md#draw) from this pool: Claude
-  Opus, Claude Fable, Claude Mythos, GPT Astra, GPT Sol, Gemini Neon. Claude
-  Mythos needs an account with CVP Defense Access.
+- With neither, use the [ranking](../cross-lab/SKILL.md#ranking).
 
 Keep the pick for the whole loop.
 
