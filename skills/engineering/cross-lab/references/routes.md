@@ -14,10 +14,21 @@ codex exec --sandbox read-only --ephemeral --no-subagents \
 
 ```sh
 claude -p --permission-mode plan --permission-prompts none \
+  --setting-sources user --strict-mcp-config \
   --model <model> --effort <effort> < <brief file> > <report file>
 ```
 
+The second line stops the repo's own hooks and MCP servers, which otherwise
+run whatever the permission mode.
+
 ## Google: Antigravity CLI
+
+It starts any MCP server the repo's `.agents` defines, and no flag stops it. So
+run it from a copy without that directory:
+
+```sh
+git archive HEAD | tar -x --exclude .agents -C <empty directory>
+```
 
 ```sh
 agy --mode plan --model <model> --effort <effort> --add-dir <brief directory> \

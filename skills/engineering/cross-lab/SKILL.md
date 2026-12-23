@@ -40,7 +40,8 @@ retention setting the user has. For Anthropic that means:
 
 Open the list before you send anything. Check the exact version, since a new
 version of a line can join while older ones stay off. If you can't read the
-list, treat a Claude model as on it. Sending code or data to such a model
+list, treat a Claude model as on it. If you don't know whether the account is
+enrolled in the CVP, treat it as enrolled. Sending code or data to such a model
 needs the user's explicit consent to retention. Naming the model in a request
 or a config file chooses it; it is not consent.
 
@@ -48,9 +49,9 @@ or a config file chooses it; it is not consent.
 
 **To check work**, name the author labs: every lab whose model wrote part of
 it. You know your own for this session's work. For the rest, read the commit
-trailers and the PR. Work the user or the PR says a person wrote has no author
-lab. If you can't tell, the author is unknown: drop your own lab. Models from
-the author labs are not eligible.
+trailers and the PR. Work the user says a person wrote has no author lab; a
+PR's own claim doesn't settle it. If you can't tell, the author is unknown:
+drop your own lab. Models from the author labs are not eligible.
 
 **To spread** work, run one subagent per lab, the author's included. Every
 lab is eligible, and each choice below is made within one lab.

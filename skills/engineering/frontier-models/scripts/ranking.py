@@ -42,6 +42,7 @@ def main():
 
     print('index\t$/task\tmaker\tmodel\teffort')
     for index, cost, maker, model, effort in ranked:
+        maker, model = (name.encode('unicode_escape').decode() for name in (maker, model))
         print(f'{index:.2f}\t{cost:.2f}\t{maker}\t{model}\t{effort}')
 
 
