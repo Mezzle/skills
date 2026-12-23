@@ -12,23 +12,23 @@ or feedback. Use one strong model from each of three different model makers,
 the author's included. Two members can share a route: GPT and Gemini can both
 run through Copilot.
 
-Pick and run them with the `cross-lab` skill, spreading the work. Members the
-user names come first, then the `council` config list, which holds all three.
-The ranking fills any seat left: the author's lab, then the other labs with
-the best ranked models. The review rules come from the `review-loop` skill. If
-either skill is not installed, stop and name it.
+Pick and run them with the `cross-lab` skill, spreading the work. Seat any
+members the user names in the request. The ranking fills the rest: the author's
+lab, then the other labs with the best ranked models. `council` has no config
+entry. The review rules come from the `review-loop` skill. If either skill is
+not installed, stop and name it.
 
 Rank members before checking retention consent, then ask for any that is
-missing. If it is declined or unavailable, even for a named or configured
-member, use that maker's best pick among the models that need none, and
-report the fallback. This overrides what `cross-lab` does without consent.
+missing. If it is declined or unavailable, even for a named member, use that
+maker's best pick among the models that need none, and report the fallback.
+This overrides what `cross-lab` does without consent.
 
 Before the first round of a code review, fix the issues you already know about,
 address open PR comments and run the repo's checks. If the user asked only for
 feedback, change nothing: give the delegates the known issues instead.
 
 Start the delegates in parallel. If you cannot reach three makers, or a named
-or configured member is unavailable, report it instead of substituting.
+member is unavailable, report it instead of substituting.
 
 Give each delegate the request and relevant context. For review or feedback,
 keep their work read-only. Collect their responses and summarise the useful

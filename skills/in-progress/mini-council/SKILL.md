@@ -22,7 +22,7 @@ Pick in this order:
 
 1. Members the user names in the request.
 2. The `mini_council.members` list in `.agents/config.yaml`. Same entry shape
-   as `council`: `provider`, `model`, optional `effort`.
+   as `reviewer`: `provider`, `model`, optional `effort`.
 3. Every free model in the catalogue, one per model family, up to five.
 
 All members can share one route; diversity comes from model families, not

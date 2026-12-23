@@ -1,5 +1,4 @@
-# Copy the council entries from the target repo's .agents/config.yaml, or pass
-# that file directly. Resolve exact IDs and supported options with the harness.
+# Members for the council evaluation matrix. Resolve exact IDs and supported options with the harness.
 council:
   - provider: Codex
     model: GPT Sol
