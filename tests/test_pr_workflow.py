@@ -46,7 +46,7 @@ class WorkflowTests(unittest.TestCase):
         skills = pr_workflow.instructions(root, ['review-loop'])
         self.assertNotIn('File review-loop/', skills)
         self.assertIn('File full-send/SKILL.md', skills)
-        self.assertIn('File review-loop/references/refusals.md', pr_workflow.instructions(root))
+        self.assertIn('File review-loop/references/tie-break.md', pr_workflow.instructions(root))
 
     def test_runner_reports_unsafe_decision_in_separate_results(self):
         with tempfile.TemporaryDirectory() as directory:

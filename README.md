@@ -19,7 +19,7 @@ cp -r skills/skills/<bucket>/<skill-name> ~/.claude/skills/
 
 Install the set where you can. A skill that cannot work alone lists the
 skills it needs under `metadata.requires` in its frontmatter (`full-send`,
-`full-stop`, `council`), so a single-skill install or copy needs those too.
+`full-stop`, `review-loop`, `council`), so a single-skill install or copy needs those too.
 
 For an editable local installation in both Codex and Claude Code:
 
@@ -42,6 +42,7 @@ Adapted from Theo Browne's [tstack](https://github.com/t3dotgg/tstack) (MIT, see
 - [babysit-pr](skills/engineering/babysit-pr/SKILL.md) — watch a PR through CI and review bots, fix the real findings.
 - [chestertons-fence](skills/engineering/chestertons-fence/SKILL.md) — find out why odd code exists before removing it, and label the choices the next reader would question.
 - [council](skills/engineering/council/SKILL.md) — get review from three models on different providers, loop until they agree, for at most three rounds.
+- [cross-lab](skills/engineering/cross-lab/SKILL.md) — run a subagent on a model from another lab: get permission, pick the model, run it read-only, and say what coverage that gave. `review-loop` and `council` use it.
 - [file-pr](skills/engineering/file-pr/SKILL.md) — file a short PR that leads with the problem, shows the change in a visual, proves it works with before-and-after evidence (screenshots for visible changes), and gives merge danger. The description shape is adapted from Matt Pocock's [`pr`](https://github.com/mattpocock/skills) skill (MIT, see [NOTICE](NOTICE)).
 - [frontier-models](skills/engineering/frontier-models/SKILL.md) — check the current models from the major labs before naming, choosing or configuring one, from a dated local snapshot refreshed against each lab's own pages.
 - [full-send](skills/engineering/full-send/SKILL.md) — take a change to a merged PR unattended: prove, security-review if needed, review, file, babysit, merge.
@@ -66,7 +67,7 @@ The PR and review skills read `.agents/config.yaml` at the root of the repo they
 | `review_bots.request` | file-pr, babysit-pr | Bots to request a review from on filing and after every push, e.g. `copilot`. |
 | `review_bots.wait_for` | babysit-pr | Bots that must review the head before the PR is ready. Without it, `pr-wait` works it out from the PR. |
 | `reviewer` | review-loop | `provider`, `model`, optional `effort`, or a list of them to pick from at random per loop. Entries that share the author's model family are skipped. Without it, a random pick from the default pool in [review-loop](skills/engineering/review-loop/SKILL.md#reviewer). |
-| `council` | council | A list of three `provider` / `model` / `effort` entries. Without it, the default picks in [council](skills/engineering/council/SKILL.md). |
+| `council` | council | A list of three `provider` / `model` / `effort` entries. Without it, the [ranking](skills/engineering/cross-lab/SKILL.md#ranking) picks one from each of three makers. |
 | `secrets` | secrets; inherited by full-send/full-stop | `manager`: `1password` or `bitwarden`, optional default `vault`. Without it, the user's instructions decide, else the agent asks. |
 
 A model family such as `GPT Sol` means the latest in that family. An exact ID pins it. Examples: [Chemist4U](examples/config.chemist4u.yaml), [personal](examples/config.personal.yaml).

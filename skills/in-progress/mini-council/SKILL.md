@@ -2,7 +2,7 @@
 name: mini-council
 description: Trigger this if the user says 'mini council'.
 metadata:
-  requires: council
+  requires: council cross-lab
 ---
 
 # Mini council
@@ -13,7 +13,8 @@ user's request), cheaper members, more chat. When the user says
 `mini council`, this skill applies and `council` does not.
 
 Its refusal retry, PR handling, fix-and-review loop and scope guard come
-from the `council` skill. If that is not installed, stop and name it.
+from the `council` skill, and the consent check from `cross-lab`. If either is
+not installed, stop and name it.
 
 ## Members
 
@@ -102,7 +103,7 @@ wall-clock time, rounds and member failures per arm.
 
 Then start one judge delegate on the strongest model available (Claude
 Opus by default) at high effort, once it passes the data retention consent
-check in `council`. Give it both arms' final summaries labelled
+check in `cross-lab`. Give it both arms' final summaries labelled
 `Arm X` and `Arm Y` in random order, with model names removed. It merges the
 findings into one deduplicated list and marks each with the arms that raised
 it, plus `likely real` or `likely false positive`. Then show the user the

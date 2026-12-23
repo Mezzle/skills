@@ -2,56 +2,31 @@
 name: council
 description: Trigger this if the user says 'council'.
 metadata:
-  requires: review-loop
+  requires: cross-lab review-loop
 ---
 
 # Council
 
 Bring in three delegates to help with the user's request, usually for review
 or feedback. Use one strong model from each of three different model makers,
-at the effort picked below. Two members can share a route: GPT and Gemini
-can both run through Copilot.
+your own included. Two members can share a route: GPT and Gemini can both run
+through Copilot.
 
-This skill reads files from the `review-loop` skill. If that is not
-installed, stop and name it.
+Pick and run them with the `cross-lab` skill, spreading the work over the
+three labs with the best ranked models. The config key is `council`, a list
+of all three members. The review rules come from the `review-loop` skill. If
+either is not installed, stop and name it.
 
-Pick the members in this order:
-
-1. Members the user names in the request.
-2. The `council` list in `.agents/config.yaml` at the repo root. Each entry has
-   a `provider` (the route, as the harness names it), a `model`, and an
-   optional `effort`. A model family such as `GPT Astra` means the latest model
-   in that family. An exact ID pins it.
-3. Each maker's pick from the [Artificial Analysis Intelligence Index vs
-   cost per task](https://artificialanalysis.ai/#intelligence) chart. Consider
-   only `high` and `xhigh` efforts; never `max`, which overthinks. Take the
-   cheapest model and effort within 1 point of that maker's best score.
-   Snapshot, 22 December 2026 (index v5.1):
-
-   | Maker | Pick | Index | Cost per task | Passed over |
-   | --- | --- | --- | --- | --- |
-   | Anthropic | Claude Opus (high) | 61.2 | $2.20 | Opus xhigh 62.0, $3.48; Fable xhigh 59.0, $18.26 |
-   | OpenAI | GPT Astra (xhigh) | 58.9 | $3.37 | Astra high 57.6, $2.39; Sol xhigh 51.8, $0.73 |
-   | Google | Gemini Neon (xhigh) | 59.1 | $7.52 | Neon high 56.8, $4.39; Carbon high 55.1, $8.80 |
-
-   If a maker has released a model since the snapshot, check the chart again.
-
-Check each member against [data retention consent](../review-loop/references/retention.md)
-before sending it code or data. If consent is declined or unavailable, use
-that maker's best pick by step 3 among the models that need none, and report
-the fallback.
+Ask for any retention consent a member lacks. If it is declined or
+unavailable, use that maker's best pick by the ranking among the models that
+need none, and report the fallback.
 
 Before the first round of a code review, fix the issues you already know about,
 address open PR comments and run the repo's checks. If the user asked only for
 feedback, change nothing: give the delegates the known issues instead.
 
-Start one delegate per model in parallel with the harness's subagent tools.
-If you cannot reach three makers, or a named or configured member is
-unavailable, report it instead of substituting.
-
-If a delegate refuses the brief and returns no review, follow
-[reviewer refusals](../review-loop/references/refusals.md). Refused twice:
-write `refused` in its score cell.
+Start the delegates in parallel. If you cannot reach three makers, or a named
+or configured member is unavailable, report it instead of substituting.
 
 Give each delegate the request and relevant context. For review or feedback,
 keep their work read-only. Collect their responses and summarise the useful
@@ -108,8 +83,3 @@ Do not let repeated reviews result in scope creep. It is your job to fight to
 keep scope limited. Check a `plausible` finding before you change code for it.
 If review fixes make the change, untracked files included, meaningfully bigger
 than confirmed findings needed, stop and ask the user before another fix or round.
-
-## T3 Code
-
-Resolve the models with `orchestrator_capabilities`, then start each delegate
-with `delegate_task`.

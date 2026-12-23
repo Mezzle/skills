@@ -41,6 +41,6 @@ The snapshot lives at `${XDG_CACHE_HOME:-$HOME/.cache}/frontier-models/snapshot.
 | Z.ai (GLM) | [pricing](https://docs.z.ai/guides/overview/pricing) | — |
 | MiniMax | [models](https://platform.minimax.io/docs/guides/models-intro) | — |
 
-When a models page lacks prices, use the lab's pricing page beside it. Cross-lab: [Artificial Analysis leaderboard](https://artificialanalysis.ai/leaderboards/models) for quality, speed and price; the [OpenRouter models API](https://openrouter.ai/api/v1/models) (`created` is a Unix timestamp) as a second discovery list.
+When a models page lacks prices, use the lab's pricing page beside it. Cross-lab: [Artificial Analysis leaderboard](https://artificialanalysis.ai/leaderboards/models) for quality, speed and price, or `scripts/ranking.py` for its index at `high` and `xhigh` effort; the [OpenRouter models API](https://openrouter.ai/api/v1/models) (`created` is a Unix timestamp) as a second discovery list.
 
 Add a lab when its flagship enters the Artificial Analysis top ten; drop one that leaves it for a year. A URL that moves: find the new page and fix the row here.

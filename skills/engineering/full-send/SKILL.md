@@ -2,7 +2,7 @@
 name: full-send
 description: Trigger this if the user says 'full send'.
 metadata:
-  requires: babysit-pr file-pr review-loop security-review
+  requires: babysit-pr cross-lab file-pr review-loop security-review
 ---
 
 # Full Send
@@ -15,8 +15,8 @@ its current state to a merged PR.
 If the user did not explicitly request "full send" in some clear way, do not
 assume full autonomy. If they did, everything below applies.
 
-This workflow runs on the `security-review`, `review-loop`, `file-pr` and
-`babysit-pr` skills.
+This workflow runs on the `security-review`, `review-loop`, `cross-lab`,
+`file-pr` and `babysit-pr` skills.
 If one is not installed, stop before step 1 and name it.
 
 The user grants you permission to:
@@ -96,7 +96,7 @@ Access belongs to a version, not a line, and a newer version may lack it: a
 version is covered when its lab states that the programme covers it and a
 route can run it with that access. An accepted or echoed programme setting
 does not prove coverage. A version that needs
-[data retention consent](../review-loop/references/retention.md) you don't
+[data retention consent](../cross-lab/SKILL.md#1-get-permission) you don't
 have doesn't count as covered. Drop every line with no covered version.
 From each lab, keep only its highest-ranked remaining line on the
 [Artificial Analysis Intelligence

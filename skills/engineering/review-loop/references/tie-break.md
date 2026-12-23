@@ -1,11 +1,11 @@
 # Tie-break
 
 Stuck with a disputed blocker or should (a `disagree:` the reviewer has
-not accepted): ask one model from a third family, neither the author's
-nor the reviewer's, to rule on those ids only. An agreed fix still
-awaiting review is not disputed. Gemini Neon for a Claude author and a
-GPT reviewer. Not after a refusal, and not when no route runs a third
-family; say so in the report.
+not accepted): ask one model from a third lab, neither the author's nor
+the reviewer's, to rule on those ids only. Pick it by the
+[ranking](../../cross-lab/SKILL.md#ranking). An agreed fix still awaiting
+review is not disputed. Not after a refusal, and not when no route runs a
+third lab; say so in the report.
 Start it as in step 2: one pass, no retry, outside the round budget.
 
 ```

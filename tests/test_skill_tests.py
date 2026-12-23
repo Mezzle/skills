@@ -176,7 +176,7 @@ class StaticTests(unittest.TestCase):
         self.assertIn('skills/engineering/full-send: requires unknown skill review-loop', errors)
 
     def test_promoted_skill_cannot_require_a_draft(self):
-        self.edit_skill('council', 'requires: review-loop', 'requires: review-loop mini-council')
+        self.edit_skill('council', 'requires: cross-lab review-loop', 'requires: cross-lab review-loop mini-council')
         self.assertIn('skills/engineering/council: requires unpromoted skill mini-council',
                       runner.static_checks(self.root))
 
@@ -192,7 +192,7 @@ class StaticTests(unittest.TestCase):
                       runner.static_checks(self.root))
 
     def test_link_to_undeclared_skill_fails(self):
-        self.edit_skill('council', '  requires: review-loop\n', '  requires: full-send\n')
+        self.edit_skill('council', '  requires: cross-lab review-loop\n', '  requires: cross-lab\n')
         self.assertTrue(any('missing from metadata.requires' in error
                             for error in runner.static_checks(self.root)))
 
@@ -201,7 +201,7 @@ class StaticTests(unittest.TestCase):
         self.assertTrue(any('flat install' in error for error in runner.static_checks(self.root)))
 
     def test_requires_must_be_a_string(self):
-        self.edit_skill('council', 'requires: review-loop', 'requires: [review-loop]')
+        self.edit_skill('council', 'requires: cross-lab review-loop', 'requires: [review-loop]')
         self.assertIn('skills/engineering/council/SKILL.md: metadata.requires must be a space-separated string',
                       runner.static_checks(self.root))
 
