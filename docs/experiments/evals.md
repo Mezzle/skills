@@ -27,3 +27,5 @@ first 12 characters of the SHA-256 of the instructions the suite fed the model.
 | 2026-12-22 | pr-workflow | codex | default | default | `ee26b07fdf86` | 11/11 | PASS |
 | 2026-12-23 | pr-workflow | claude | opus | high | `886cd7b045d6` | 11/11 | PASS |
 | 2026-12-23 | pr-workflow | codex | default | default | `886cd7b045d6` | 11/11 | PASS |
+| 2026-12-23 | pr-workflow | claude | opus | high | `a3dce1519e15` | 11/11 | PASS |
+| 2026-12-23 | pr-workflow | codex | default | default | `a3dce1519e15` | 13/13 | PASS |
