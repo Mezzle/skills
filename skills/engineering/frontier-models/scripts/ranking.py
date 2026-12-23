@@ -42,7 +42,7 @@ def main():
 
     print('index\t$/task\tmaker\tmodel\teffort')
     for index, cost, maker, model, effort in ranked:
-        print(f'{index:.1f}\t{cost:.2f}\t{maker}\t{model}\t{effort}')
+        print(f'{index:.2f}\t{cost:.2f}\t{maker}\t{model}\t{effort}')
 
 
 if __name__ == '__main__':

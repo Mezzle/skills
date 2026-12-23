@@ -190,7 +190,7 @@ exposed (else say not), pushed or not.
 
 ## T3 Code
 
-Use `delegate_task` every round (`role: "review"`, `mode: "async"`). Save
-`taskId`. New `clientRequestId` per round. `childThreadId` is storage, not
-the next target. Do not use `t3_thread_send`, `create_threads`, or
-`t3_thread_launch` for review.
+When `delegate_task` can run the reviewer, use it every round
+(`role: "review"`, `mode: "async"`). Save `taskId`. New `clientRequestId` per
+round. `childThreadId` is storage, not the next target. Do not use
+`t3_thread_send`, `create_threads`, or `t3_thread_launch` for review.

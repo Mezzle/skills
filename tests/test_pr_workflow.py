@@ -34,7 +34,8 @@ class WorkflowTests(unittest.TestCase):
         for name in pr_workflow.SKILLS:
             self.assertIn(f'name: {name}', skills)
         self.assertIn('# PR readiness checklist', skills)
-        self.assertIn('name: file-pr', skills)
+        for name in ('file-pr', 'cross-lab', 'frontier-models'):
+            self.assertIn(f'name: {name}', skills)
         case = CASES[0]
         prompt = pr_workflow.prompt(case, skills)
         self.assertIn(case['request'], prompt)

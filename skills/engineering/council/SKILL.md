@@ -9,17 +9,18 @@ metadata:
 
 Bring in three delegates to help with the user's request, usually for review
 or feedback. Use one strong model from each of three different model makers,
-your own included. Two members can share a route: GPT and Gemini can both run
+the author's included. Two members can share a route: GPT and Gemini can both run
 through Copilot.
 
 Pick and run them with the `cross-lab` skill, spreading the work over the
-three labs with the best ranked models. The config key is `council`, a list
+author's lab and the two others with the best ranked models. The config key is `council`, a list
 of all three members. The review rules come from the `review-loop` skill. If
 either is not installed, stop and name it.
 
-Ask for any retention consent a member lacks. If it is declined or
-unavailable, use that maker's best pick by the ranking among the models that
-need none, and report the fallback.
+Rank members before checking retention consent, then ask for any that is
+missing. If it is declined or unavailable, even for a named or configured
+member, use that maker's best pick among the models that need none, and
+report the fallback. This overrides what `cross-lab` does without consent.
 
 Before the first round of a code review, fix the issues you already know about,
 address open PR comments and run the repo's checks. If the user asked only for

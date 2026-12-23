@@ -20,11 +20,14 @@ claude -p --permission-mode plan --permission-prompts none \
 ## Google: Antigravity CLI
 
 ```sh
-agy --mode plan --model <model> --effort <effort> -p "$(cat <brief file>)" > <report file>
+agy --mode plan --model <model> --effort <effort> --add-dir <brief directory> \
+  -p "Report only. Do not write a plan or ask for approval. Follow the brief in <brief file>." \
+  > <report file>
 ```
 
 - Keep `--mode plan`. Without it the agent writes files, even with `--sandbox`.
-- Start the brief with "Report only. Do not write a plan or ask for approval."
-  Otherwise it can exit 0 with a plan to approve, which is a failed run.
+- Keep the "Report only" wording. Without it the agent can exit 0 with a plan
+  to approve, which is a failed run.
+- Point it at the brief file. Text passed to `-p` shows in the process list.
 - It can't run commands unattended, so paste the output of `git diff` and the
   like into the brief.

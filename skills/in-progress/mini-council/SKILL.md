@@ -12,8 +12,8 @@ instead of answering once. Same job as `council` (review or feedback on the
 user's request), cheaper members, more chat. When the user says
 `mini council`, this skill applies and `council` does not.
 
-Its refusal retry, PR handling, fix-and-review loop and scope guard come
-from the `council` skill, and the consent check from `cross-lab`. If either is
+Its PR handling, fix-and-review loop and scope guard come from the `council`
+skill, and its refusal retry and consent check from `cross-lab`. If either is
 not installed, stop and name it.
 
 ## Members
@@ -32,7 +32,7 @@ configured `effort` as `variant`; without one, use the highest offered. Some
 free models expose no options; send none.
 
 Free tiers rate-limit and drop out. Report every member that fails. A member
-that refuses the brief gets one retry as `council` describes; if it refuses
+that refuses the brief gets one retry as `cross-lab` describes; if it refuses
 again, it has failed. Carry on while three or more remain; below three, stop
 and report.
 
